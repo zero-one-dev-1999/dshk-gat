@@ -38,3 +38,8 @@ export const organizationUrl = (id: string) => `${ORGANIZATIONS_URL}/${id}`
 export const organizationBlockUrl = (id: string) => `${organizationUrl(id)}/block`
 export const organizationUnblockUrl = (id: string) => `${organizationUrl(id)}/unblock`
 export const organizationAdminUrl = (id: string) => `${organizationUrl(id)}/admin`
+
+// Bildirishnomalar
+export const NOTIFICATIONS_URL = '/notifications'
+export const NOTIFICATIONS_READ_ALL_URL = '/notifications/read-all'
+export const notificationReadUrl = (id: string) => `${NOTIFICATIONS_URL}/${id}/read`

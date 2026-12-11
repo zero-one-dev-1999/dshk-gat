@@ -46,6 +46,8 @@ import { db } from '../db'
 import { nextApplicationNumber } from '../lib/applicationNumber'
 import { nextDocumentId } from '../lib/documentId'
 import { API, currentUser, problem } from '../lib/http'
+import { applicationEventNotifications } from '../lib/notificationFanout'
+import { notify } from '../lib/notify'
 import { permissionsOf } from '../lib/rolePermissions'
 
 const BASE = `${API}/applications`
@@ -386,6 +388,7 @@ export const applicationHandlers = [
     app.statusChangedAt = entry.at
     app.updatedAt = entry.at
     await saveApp(app)
+    await notify(applicationEventNotifications(app, entry, await db.all('users')))
     return HttpResponse.json(app)
   }),
 ]

@@ -304,4 +304,31 @@ describe('ilova oqimi', () => {
     expect(screen.getByText('applications.blockedResume')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'review.open' })).not.toBeInTheDocument()
   })
+
+  it("qo'ng'iroqchada o'qilmaganlar soni; xabar bosilsa arizaga o'tadi va o'qilgan bo'ladi", async () => {
+    const user = userEvent.setup()
+    const router = renderAt(paths.dashboard)
+    await signIn('markaz', 'Markaz@2026')
+
+    const bell = await screen.findByRole('button', { name: 'notifications.bellUnread' })
+    await user.click(bell)
+    const popup = await screen.findByRole('dialog')
+    const returned = await within(popup).findByRole('button', {
+      name: /notifications.types.APPLICATION_GIS_RETURNED.title/,
+    })
+    await user.click(returned)
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/applications/app-0007'))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it("bildirishnomalar sahifasi: o'qilmaganlar tabi, hammasini o'qilgan qilish", async () => {
+    const user = userEvent.setup()
+    renderAt(`${paths.notifications}?tab=unread`)
+    await signIn('markaz', 'Markaz@2026')
+
+    expect((await screen.findAllByRole('button', { name: /notifications.types/ })).length).toBeGreaterThan(0)
+    await user.click(screen.getAllByRole('button', { name: 'notifications.markAllRead' })[0])
+    expect(await screen.findByText('notifications.emptyUnread')).toBeInTheDocument()
+  })
 })

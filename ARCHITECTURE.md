@@ -188,6 +188,26 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 | POST  | `/employees/:id/decision`               | `{ decision: APPROVE / REJECT, comment? }`; rad etishda izoh majburiy (`COMMENT_REQUIRED`)               |
 | GET   | `/employees/:id/document`               | Vakolat hujjatini yuklab olish                                                                           |
 
+### Bildirishnomalar
+
+- Voqea sodir bo'lganda "server" xabarni kimga tegishli bo'lsa o'shalarga yozadi (`Mocks/lib/notificationFanout.ts`):
+  qabul qiluvchilar ruxsat va tashkilot bo'yicha aniqlanadi, amalni bajargan odamning o'ziga xabar bormaydi.
+  - Markazga: yangi ariza, GIS qaytardi, GIS tasdiqladi (yuklash), xodim tasdiqqa yuborildi.
+  - GIS ga: navbatga yangi ariza. Tashkilotga: qabul qilindi, qaytarildi, yuklandi, xodim tasdiqlandi/rad etildi,
+    blokdan chiqarildi; yangi admin — xush kelibsiz xabari.
+  - Muddat: bosqich muddati ertaga/bugun tugasa `DEADLINE_SOON`, o'tib ketsa `DEADLINE_OVERDUE` — ariza kimning
+    navbatida bo'lsa o'shanga (`DEADLINE_HOLDER`). Ro'yxat so'ralganda hisoblanadi, kalit bo'yicha takrorlanmaydi
+    (haqiqiy backend'da — rejalashtirilgan vazifa).
+- Matn serverdan kelmaydi: `type` + `params` dan foydalanuvchi tilida yig'iladi (`notifications.types.*`).
+- Qo'ng'iroqcha har 30 soniyada va oynaga qaytganda yangilanadi. Xabar bosilsa o'qilgan bo'ladi va tegishli
+  sahifa ochiladi (`notificationPath`). Har bir foydalanuvchida eng yangi 100 tasi saqlanadi.
+
+| Metod | Yo'l                           | Vazifasi                                                        |
+| ----- | ------------------------------ | --------------------------------------------------------------- |
+| GET   | `/notifications?unread=&size=` | Yangidan eskiga; `total` va `unread` (o'qilmaganlar soni) bilan |
+| POST  | `/notifications/:id/read`      | O'qilgan deb belgilash (boshqaning xabari — 404)                |
+| POST  | `/notifications/read-all`      | Hammasini o'qilgan qilish                                       |
+
 ### Filtrlar
 
 - Qo'shimcha filtrlar sahifa tepasida emas, filtr tugmasi ortidagi oynada (`FilterPopover`). Tugmadagi

@@ -1,14 +1,13 @@
-import { Bell, Menu } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 
 import LanguageSwitcher from '@/Components/common/LanguageSwitcher'
 import Brand from '@/Components/organisms/sidebar/Brand'
 import SidebarNav from '@/Components/organisms/sidebar/SidebarNav'
 import { Button } from '@/Components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/Components/ui/sheet'
-import { paths } from '@/Routes/paths'
+import NotificationBell from '@/Features/notifications/NotificationBell'
 
 import UserMenu from './UserMenu'
 
@@ -37,11 +36,7 @@ export default function AppHeader() {
 
       <div className="ml-auto flex items-center gap-1">
         <LanguageSwitcher />
-        <Button asChild variant="ghost" size="icon" aria-label={t('header.notifications')}>
-          <Link to={paths.notifications}>
-            <Bell />
-          </Link>
-        </Button>
+        <NotificationBell />
         <UserMenu />
       </div>
     </header>

@@ -32,6 +32,8 @@ import { SOATO_UNITS } from '../data/soato'
 import { db } from '../db'
 import { storeEmployeeDocument } from '../lib/employeeDocument'
 import { API, currentUser, problem } from '../lib/http'
+import { build, holders } from '../lib/notificationFanout'
+import { notify } from '../lib/notify'
 import { permissionsOf } from '../lib/rolePermissions'
 
 const BASE = `${API}/organizations`
@@ -168,6 +170,10 @@ function newAdmin(orgId: string, input: AdminInput, by: DbUser, at: string): DbU
   }
 }
 
+/** Yangi admin — xush kelibsiz xabari: xodim qo'shish endi uning vazifasi */
+const adminAssigned = (admin: DbUser, org: DbOrganization, at: string) =>
+  build([admin], 'ADMIN_ASSIGNED', { kind: 'ORGANIZATION', id: org.id }, { organization: org.name }, at)
+
 async function dropSessions(userIds: string[]): Promise<void> {
   const sessions = await db.all('sessions')
   await db.save(
@@ -257,7 +263,9 @@ export const organizationHandlers = [
       createdAt: now,
     }
     await saveOrg(org)
-    await db.save('users', [...(await db.all('users')), newAdmin(org.id, admin, user, now)])
+    const created = newAdmin(org.id, admin, user, now)
+    await db.save('users', [...(await db.all('users')), created])
+    await notify(adminAssigned(created, org, now))
     return respond(org, 201)
   }),
 
@@ -325,6 +333,15 @@ export const organizationHandlers = [
     Object.assign(org, { status: 'ACTIVE', blockReason: null, blockedAt: null, blockedById: null })
     await saveOrg(org)
     await setApplicationsBlocked(org, user, false, null)
+    await notify(
+      build(
+        holders(await db.all('users'), 'APPLICATION_READ_OWN', org.id),
+        'ORGANIZATION_UNBLOCKED',
+        { kind: 'ORGANIZATION', id: org.id },
+        { organization: org.name },
+        new Date().toISOString(),
+      ),
+    )
     return respond(org)
   }),
 
@@ -383,6 +400,7 @@ export const organizationHandlers = [
       )
       .filter((u) => u.id !== promoted.id)
     await db.save('users', [...updated, promoted])
+    await notify(adminAssigned(promoted, org, now))
     // Huquqlari o'zgardi — qayta kirsin
     await dropSessions([old?.id, promoted.id].filter((x): x is string => !!x))
     return respond(org)

@@ -35,6 +35,8 @@ import type { DbOrganization, DbUser } from '../data/seed'
 import { db } from '../db'
 import { employeeDocBlobId, storeEmployeeDocument } from '../lib/employeeDocument'
 import { API, currentUser, problem } from '../lib/http'
+import { employeeNotifications } from '../lib/notificationFanout'
+import { notify } from '../lib/notify'
 import { permissionsOf } from '../lib/rolePermissions'
 
 const BASE = `${API}/employees`
@@ -229,6 +231,16 @@ export const employeeHandlers = [
     }
     await applyAndSubmit(user, input, ctx)
     await saveUser(user)
+    await notify(
+      employeeNotifications(
+        user,
+        'EMPLOYEE_SUBMITTED',
+        await db.all('users'),
+        user.submittedAt!,
+        ctx.user.id,
+        ctx.orgs.find((o) => o.id === user.organizationId)?.name,
+      ),
+    )
     return respond(user, ctx, 201)
   }),
 
@@ -246,6 +258,16 @@ export const employeeHandlers = [
 
     await applyAndSubmit(user, input, ctx)
     await saveUser(user)
+    await notify(
+      employeeNotifications(
+        user,
+        'EMPLOYEE_SUBMITTED',
+        await db.all('users'),
+        user.submittedAt!,
+        ctx.user.id,
+        ctx.orgs.find((o) => o.id === user.organizationId)?.name,
+      ),
+    )
     // Login/parol o'zgargan bo'lishi mumkin — eski sessiyalar yopiladi
     const sessions = await db.all('sessions')
     await db.save(
@@ -278,6 +300,16 @@ export const employeeHandlers = [
     user.decidedById = ctx.user.id
     user.rejectReason = body.decision === 'REJECT' ? comment.slice(0, 1000) : null
     await saveUser(user)
+    await notify(
+      employeeNotifications(
+        user,
+        user.status === 'ACTIVE' ? 'EMPLOYEE_APPROVED' : 'EMPLOYEE_REJECTED',
+        await db.all('users'),
+        user.decidedAt!,
+        ctx.user.id,
+        ctx.orgs.find((o) => o.id === user.organizationId)?.name,
+      ),
+    )
     return respond(user, ctx)
   }),
 

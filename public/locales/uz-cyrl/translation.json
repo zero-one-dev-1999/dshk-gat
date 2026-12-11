@@ -220,8 +220,7 @@
     }
   },
   "placeholder": {
-    "title": "Тез орада",
-    "notifications": "Ариза ҳолати ўзгарганда ва муддат яқинлашганда хабарлар шу ерда кўринади."
+    "title": "Тез орада"
   },
   "applications": {
     "title": "Аризалар",
@@ -679,6 +678,84 @@
       "existingHint": "Ходим фақат администратор ролига ўтади, логин ва пароли ўзгармайди.",
       "confirm": "Алмаштириш",
       "done": "Администратор алмаштирилди"
+    }
+  },
+  "notifications": {
+    "title": "Билдиришномалар",
+    "subtitle": "Аризалар, ходимлар ва муддатлар бўйича сизга тегишли хабарлар.",
+    "markAllRead": "Ҳаммасини ўқилган қилиш",
+    "viewAll": "Барчасини кўриш",
+    "empty": "Ҳозирча хабар йўқ",
+    "emptyUnread": "Ўқилмаган хабар йўқ",
+    "emptyHint": "Ариза ҳолати ўзгарганда ёки муддат яқинлашганда шу ерда хабар пайдо бўлади.",
+    "unread": "Ўқилмаган",
+    "bellUnread": "Билдиришномалар: {{n}} та ўқилмаган",
+    "tabs": {
+      "all": "Барчаси",
+      "unread": "Ўқилмаган"
+    },
+    "days": {
+      "today": "Бугун",
+      "yesterday": "Кеча"
+    },
+    "more": "Яна кўрсатиш ({{n}})",
+    "types": {
+      "APPLICATION_SUBMITTED": {
+        "title": "Янги ариза келди",
+        "text": "{{number}} · {{organization}}: {{document}}"
+      },
+      "APPLICATION_GIS_RETURNED": {
+        "title": "ГИС аризани қайтарди",
+        "text": "{{number}} · {{actor}}: {{document}}"
+      },
+      "APPLICATION_GIS_APPROVED": {
+        "title": "Ариза юклашга тайёр",
+        "text": "{{number}} ГИС томонидан тасдиқланди — базага юкланг (1 иш куни)."
+      },
+      "EMPLOYEE_SUBMITTED": {
+        "title": "Ходим тасдиққа юборилди",
+        "text": "{{employee}} · {{organization}}. 2 иш куни ичида кўриб чиқинг."
+      },
+      "APPLICATION_IN_GIS": {
+        "title": "ГИС навбатига янги ариза",
+        "text": "{{number}} · {{document}}"
+      },
+      "APPLICATION_ACCEPTED": {
+        "title": "Ариза қабул қилинди",
+        "text": "{{number}} Марказ томонидан қабул қилинди ва ГИС текширувига юборилди."
+      },
+      "APPLICATION_RETURNED": {
+        "title": "Ариза қайтарилди",
+        "text": "{{number}} — {{actor}} тузатиш учун қайтарди."
+      },
+      "APPLICATION_PUBLISHED": {
+        "title": "Ариза базага юкланди",
+        "text": "{{number}} · {{document}} — жараён якунланди."
+      },
+      "EMPLOYEE_APPROVED": {
+        "title": "Ходим тасдиқланди",
+        "text": "{{employee}} энди тизимга кира олади."
+      },
+      "EMPLOYEE_REJECTED": {
+        "title": "Ходим рад этилди",
+        "text": "{{employee}} — сабабини кўриб, тузатиб қайта юборинг."
+      },
+      "ORGANIZATION_UNBLOCKED": {
+        "title": "Ташкилот блокдан чиқарилди",
+        "text": "{{organization}} — тўхтатилган аризалар давом этади."
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "Сиз ташкилот администраторисиз",
+        "text": "{{organization}}. Ходимларни қўшиб, Марказга тасдиққа юборишингиз мумкин."
+      },
+      "DEADLINE_SOON": {
+        "title": "Муддат тугаяпти",
+        "text": "{{number}} · «{{stage}}» босқичининг муддати тез орада тугайди."
+      },
+      "DEADLINE_OVERDUE": {
+        "title": "Муддат ўтиб кетди",
+        "text": "{{number}} · «{{stage}}» босқичининг муддати {{days}} иш куни ўтиб кетди."
+      }
     }
   }
 }

@@ -220,8 +220,7 @@
     }
   },
   "placeholder": {
-    "title": "Coming soon",
-    "notifications": "Messages about status changes and approaching deadlines will appear here."
+    "title": "Coming soon"
   },
   "applications": {
     "title": "Applications",
@@ -679,6 +678,84 @@
       "existingHint": "The employee only gets the administrator role; their username and password stay the same.",
       "confirm": "Replace",
       "done": "Administrator replaced"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Messages about applications, employees and deadlines that concern you.",
+    "markAllRead": "Mark all as read",
+    "viewAll": "View all",
+    "empty": "No notifications yet",
+    "emptyUnread": "No unread notifications",
+    "emptyHint": "Messages appear here when an application changes status or a deadline approaches.",
+    "unread": "Unread",
+    "bellUnread": "Notifications: {{n}} unread",
+    "tabs": {
+      "all": "All",
+      "unread": "Unread"
+    },
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "more": "Show more ({{n}})",
+    "types": {
+      "APPLICATION_SUBMITTED": {
+        "title": "New application received",
+        "text": "{{number}} · {{organization}}: {{document}}"
+      },
+      "APPLICATION_GIS_RETURNED": {
+        "title": "GIS returned an application",
+        "text": "{{number}} · {{actor}}: {{document}}"
+      },
+      "APPLICATION_GIS_APPROVED": {
+        "title": "Application ready to upload",
+        "text": "{{number}} was approved by GIS — upload it to the database (1 working day)."
+      },
+      "EMPLOYEE_SUBMITTED": {
+        "title": "Employee sent for approval",
+        "text": "{{employee}} · {{organization}}. Review within 2 working days."
+      },
+      "APPLICATION_IN_GIS": {
+        "title": "New application in the GIS queue",
+        "text": "{{number}} · {{document}}"
+      },
+      "APPLICATION_ACCEPTED": {
+        "title": "Application accepted",
+        "text": "{{number}} was accepted by the Center and sent for GIS review."
+      },
+      "APPLICATION_RETURNED": {
+        "title": "Application returned",
+        "text": "{{number}} — {{actor}} returned it for corrections."
+      },
+      "APPLICATION_PUBLISHED": {
+        "title": "Application uploaded to the database",
+        "text": "{{number}} · {{document}} — the process is complete."
+      },
+      "EMPLOYEE_APPROVED": {
+        "title": "Employee approved",
+        "text": "{{employee}} can now sign in."
+      },
+      "EMPLOYEE_REJECTED": {
+        "title": "Employee rejected",
+        "text": "{{employee}} — see the reason, fix and resubmit."
+      },
+      "ORGANIZATION_UNBLOCKED": {
+        "title": "Organization unblocked",
+        "text": "{{organization}} — suspended applications will continue."
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "You are the organization administrator",
+        "text": "{{organization}}. You can add employees and send them to the Center for approval."
+      },
+      "DEADLINE_SOON": {
+        "title": "Deadline approaching",
+        "text": "{{number}} · the \"{{stage}}\" stage deadline ends soon."
+      },
+      "DEADLINE_OVERDUE": {
+        "title": "Deadline missed",
+        "text": "{{number}} · the \"{{stage}}\" stage is {{days}} working day(s) overdue."
+      }
     }
   }
 }

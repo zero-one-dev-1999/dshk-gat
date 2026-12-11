@@ -10,8 +10,9 @@ import type { Application } from '@/Api/applications/types'
 
 import { SEED_ORGANIZATIONS, SEED_USERS, type DbOrganization, type DbUser } from './data/seed'
 import { SEED_APPLICATIONS } from './data/seedApplications'
+import { seedNotifications, type DbNotification } from './lib/notificationFanout'
 
-const SEED_VERSION = 6
+const SEED_VERSION = 7
 
 export interface DbSession {
   accessToken: string
@@ -25,6 +26,7 @@ interface Tables {
   users: DbUser[]
   sessions: DbSession[]
   applications: Application[]
+  notifications: DbNotification[]
 }
 
 const store = createStore('dshk-gat-mock', 'kv')
@@ -34,6 +36,8 @@ const seedTables = (): Tables => ({
   users: structuredClone(SEED_USERS),
   sessions: [],
   applications: structuredClone(SEED_APPLICATIONS),
+  // Ikki kundan eskilari o'qilgan — demo'da o'qilgan va o'qilmaganlar aralash ko'rinsin
+  notifications: seedNotifications(SEED_APPLICATIONS, SEED_USERS, SEED_ORGANIZATIONS, '2026-12-09T00:00:00Z'),
 })
 
 let ready: Promise<void> | null = null

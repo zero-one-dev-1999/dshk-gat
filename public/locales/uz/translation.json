@@ -220,8 +220,7 @@
     }
   },
   "placeholder": {
-    "title": "Tez orada",
-    "notifications": "Ariza holati o'zgarganda va muddat yaqinlashganda xabarlar shu yerda ko'rinadi."
+    "title": "Tez orada"
   },
   "applications": {
     "title": "Arizalar",
@@ -679,6 +678,84 @@
       "existingHint": "Xodim faqat administrator roliga o'tadi, login va paroli o'zgarmaydi.",
       "confirm": "Almashtirish",
       "done": "Administrator almashtirildi"
+    }
+  },
+  "notifications": {
+    "title": "Bildirishnomalar",
+    "subtitle": "Arizalar, xodimlar va muddatlar bo'yicha sizga tegishli xabarlar.",
+    "markAllRead": "Hammasini o'qilgan qilish",
+    "viewAll": "Barchasini ko'rish",
+    "empty": "Hozircha xabar yo'q",
+    "emptyUnread": "O'qilmagan xabar yo'q",
+    "emptyHint": "Ariza holati o'zgarganda yoki muddat yaqinlashganda shu yerda xabar paydo bo'ladi.",
+    "unread": "O'qilmagan",
+    "bellUnread": "Bildirishnomalar: {{n}} ta o'qilmagan",
+    "tabs": {
+      "all": "Barchasi",
+      "unread": "O'qilmagan"
+    },
+    "days": {
+      "today": "Bugun",
+      "yesterday": "Kecha"
+    },
+    "more": "Yana ko'rsatish ({{n}})",
+    "types": {
+      "APPLICATION_SUBMITTED": {
+        "title": "Yangi ariza keldi",
+        "text": "{{number}} · {{organization}}: {{document}}"
+      },
+      "APPLICATION_GIS_RETURNED": {
+        "title": "GIS arizani qaytardi",
+        "text": "{{number}} · {{actor}}: {{document}}"
+      },
+      "APPLICATION_GIS_APPROVED": {
+        "title": "Ariza yuklashga tayyor",
+        "text": "{{number}} GIS tomonidan tasdiqlandi — bazaga yuklang (1 ish kuni)."
+      },
+      "EMPLOYEE_SUBMITTED": {
+        "title": "Xodim tasdiqqa yuborildi",
+        "text": "{{employee}} · {{organization}}. 2 ish kuni ichida ko'rib chiqing."
+      },
+      "APPLICATION_IN_GIS": {
+        "title": "GIS navbatiga yangi ariza",
+        "text": "{{number}} · {{document}}"
+      },
+      "APPLICATION_ACCEPTED": {
+        "title": "Ariza qabul qilindi",
+        "text": "{{number}} Markaz tomonidan qabul qilindi va GIS tekshiruviga yuborildi."
+      },
+      "APPLICATION_RETURNED": {
+        "title": "Ariza qaytarildi",
+        "text": "{{number}} — {{actor}} tuzatish uchun qaytardi."
+      },
+      "APPLICATION_PUBLISHED": {
+        "title": "Ariza bazaga yuklandi",
+        "text": "{{number}} · {{document}} — jarayon yakunlandi."
+      },
+      "EMPLOYEE_APPROVED": {
+        "title": "Xodim tasdiqlandi",
+        "text": "{{employee}} endi tizimga kira oladi."
+      },
+      "EMPLOYEE_REJECTED": {
+        "title": "Xodim rad etildi",
+        "text": "{{employee}} — sababini ko'rib, tuzatib qayta yuboring."
+      },
+      "ORGANIZATION_UNBLOCKED": {
+        "title": "Tashkilot blokdan chiqarildi",
+        "text": "{{organization}} — to'xtatilgan arizalar davom etadi."
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "Siz tashkilot administratorisiz",
+        "text": "{{organization}}. Xodimlarni qo'shib, Markazga tasdiqqa yuborishingiz mumkin."
+      },
+      "DEADLINE_SOON": {
+        "title": "Muddat tugayapti",
+        "text": "{{number}} · «{{stage}}» bosqichining muddati tez orada tugaydi."
+      },
+      "DEADLINE_OVERDUE": {
+        "title": "Muddat o'tib ketdi",
+        "text": "{{number}} · «{{stage}}» bosqichining muddati {{days}} ish kuni o'tib ketdi."
+      }
     }
   }
 }
