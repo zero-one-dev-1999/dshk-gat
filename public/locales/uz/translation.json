@@ -64,7 +64,12 @@
     "FUTURE_DATE": "Sana kelajakda bo'lishi mumkin emas",
     "INVALID_DATE": "Sana noto'g'ri",
     "UNKNOWN_DOCUMENT_TYPE": "Bunday hujjat turi yo'q",
-    "UNKNOWN_SOATO": "Bunday hudud kodi yo'q"
+    "UNKNOWN_SOATO": "Bunday hudud kodi yo'q",
+    "INVALID_PHONE": "Telefon raqami noto'g'ri. Namuna: +998 90 123 45 67",
+    "INVALID_EMAIL": "Elektron pochta noto'g'ri",
+    "INVALID_USERNAME": "Login 3–32 belgi: lotin kichik harflari, raqam, . _ -; harf bilan boshlanadi",
+    "WEAK_PASSWORD": "Parol kamida 8 belgi, harf va raqamdan iborat bo'lsin",
+    "USERNAME_TAKEN": "Bu login band"
   },
   "errors": {
     "title": "Xatolik",
@@ -89,7 +94,11 @@
     "APPLICATION_NOT_EDITABLE": "Ariza yuborilgan — uni tahrirlab bo'lmaydi",
     "APPLICATION_NOT_DELETABLE": "Faqat yuborilmagan qoralamani o'chirish mumkin",
     "INVALID_TRANSITION": "Ariza holati o'zgargan. Sahifani yangilang",
-    "REASON_REQUIRED": "Kamida bitta qaytarish sababini tanlang"
+    "REASON_REQUIRED": "Kamida bitta qaytarish sababini tanlang",
+    "USER_PENDING": "Akkauntingiz hali Markaz tomonidan tasdiqlanmagan. Tasdiqlash 2 ish kuni ichida amalga oshiriladi",
+    "USER_REJECTED": "Akkauntingiz Markaz tomonidan rad etilgan. Tashkilot administratoriga murojaat qiling",
+    "USERNAME_TAKEN": "Bu login band",
+    "EMPLOYEE_NOT_EDITABLE": "Faol xodim ma'lumotlarini bu yerda o'zgartirib bo'lmaydi"
   },
   "header": {
     "language": "Til",
@@ -144,7 +153,7 @@
       },
       "employees": {
         "title": "Xodimlar",
-        "text": "Xodim qo'shish va rollarni berish"
+        "text": "Xodim qo'shish va Markazga tasdiqqa yuborish"
       },
       "organizations": {
         "title": "Tashkilotlar",
@@ -153,6 +162,10 @@
       "references": {
         "title": "Ma'lumotnomalar",
         "text": "Hujjat turlari, SOATO, qatlam talablari"
+      },
+      "employeeApprovals": {
+        "title": "Xodimlarni tasdiqlash",
+        "text": "Tashkilotlar yuborgan xodimlar"
       }
     }
   },
@@ -203,7 +216,6 @@
   },
   "placeholder": {
     "title": "Tez orada",
-    "employees": "Tashkilot administratori xodimlarni qo'shadi, rol beradi va bloklaydi.",
     "organizations": "Loyiha tashkilotlarini ro'yxatga olish va ularga administrator akkaunti berish.",
     "notifications": "Ariza holati o'zgarganda va muddat yaqinlashganda xabarlar shu yerda ko'rinadi."
   },
@@ -484,5 +496,92 @@
     "preview": "Ko'rish",
     "previewUnsupported": "Bu turdagi faylni brauzerda ko'rib bo'lmaydi. Uni yuklab oling.",
     "previewFailed": "Faylni ochib bo'lmadi. Uni yuklab olib ko'ring."
+  },
+  "employees": {
+    "title": "Xodimlar",
+    "subtitleManage": "Tashkilotingiz xodimlari. Yangi xodim Markaz tasdiqlagach ({{days}} ish kuni ichida) tizimga kira oladi.",
+    "subtitleApprove": "Loyiha tashkilotlari yuborgan xodimlar. Nizom bo'yicha {{days}} ish kuni ichida tasdiqlanadi yoki rad etiladi.",
+    "add": "Xodim qo'shish",
+    "searchPlaceholder": "F.I.Sh., login yoki lavozim",
+    "tabs": {
+      "ALL": "Barchasi",
+      "PENDING": "Tasdiq kutmoqda",
+      "ACTIVE": "Faol",
+      "REJECTED": "Rad etilgan"
+    },
+    "status": {
+      "PENDING": "Tasdiq kutmoqda",
+      "ACTIVE": "Faol",
+      "REJECTED": "Rad etilgan"
+    },
+    "columns": {
+      "employee": "Xodim",
+      "organization": "Tashkilot",
+      "contacts": "Aloqa",
+      "status": "Holat",
+      "date": "Muddat / sana"
+    },
+    "empty": {
+      "ALL": "Hali xodim qo'shilmagan",
+      "PENDING": "Tasdiq kutayotgan xodim yo'q",
+      "ACTIVE": "Faol xodim yo'q",
+      "REJECTED": "Rad etilgan xodim yo'q"
+    },
+    "emptyHint": "Xodim qo'shing — ma'lumotlari Markazga tasdiqqa yuboriladi.",
+    "fields": {
+      "fullName": "F.I.Sh.",
+      "position": "Lavozimi",
+      "phone": "Telefon",
+      "email": "Elektron pochta",
+      "username": "Login",
+      "password": "Boshlang'ich parol",
+      "newPassword": "Yangi parol",
+      "document": "Vakolat hujjati (tayinlash buyrug'i)",
+      "role": "Rol"
+    },
+    "hints": {
+      "username": "Lotin kichik harflari, raqam, . _ -",
+      "password": "Kamida 8 belgi, harf va raqam. Xodimga o'zingiz yetkazasiz.",
+      "passwordKeep": "Bo'sh qoldirilsa, parol o'zgarmaydi",
+      "document": "PDF, JPG yoki PNG, 10 MB gacha",
+      "documentKeep": "Yangi fayl tanlanmasa, avvalgi hujjat qoladi",
+      "role": "Ariza tayyorlash va Markazga yuborish. Tashkilot xodimiga boshqa rol berilmaydi."
+    },
+    "form": {
+      "createTitle": "Yangi xodim",
+      "createText": "Ma'lumotlar Markazga tasdiqqa yuboriladi. Markaz {{days}} ish kuni ichida ko'rib chiqadi.",
+      "editTitle": "Tuzatib qayta yuborish",
+      "editText": "O'zgarishlar Markazga qayta yuboriladi, tasdiqlash muddati ({{days}} ish kuni) yangidan boshlanadi.",
+      "submit": "Markazga yuborish",
+      "chooseFile": "Fayl tanlash",
+      "replaceFile": "Almashtirish",
+      "created": "Xodim Markazga tasdiqqa yuborildi",
+      "resent": "Markazga qayta yuborildi"
+    },
+    "detail": {
+      "submitted": "Yuborilgan",
+      "decided": "Qaror",
+      "rejectReason": "Rad etish sababi",
+      "noDocument": "Hujjat yo'q",
+      "edit": "Tuzatib qayta yuborish",
+      "pendingNote": "Markaz tasdiqlagach xodim tizimga kira oladi."
+    },
+    "decision": {
+      "approve": "Tasdiqlash",
+      "reject": "Rad etish",
+      "reasonLabel": "Rad etish sababi",
+      "reasonHint": "Tashkilot nimani tuzatishi kerakligini yozing",
+      "confirmReject": "Rad etish",
+      "approved": "Xodim tasdiqlandi — endi tizimga kira oladi",
+      "rejected": "Rad etildi — sabab tashkilotga ko'rsatiladi"
+    }
+  },
+  "filters": {
+    "title": "Filtr",
+    "titleActive": "Filtr: {{n}} ta faol",
+    "reset": "Tozalash",
+    "clear": "Tanlovni bekor qilish",
+    "allOrganizations": "Barcha tashkilotlar",
+    "searchOrganization": "Tashkilot nomini yozing..."
   }
 }

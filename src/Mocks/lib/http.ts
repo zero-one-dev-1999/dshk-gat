@@ -33,6 +33,6 @@ export async function currentUser(request: Request): Promise<DbUser | Response> 
   const session = (await db.all('sessions')).find((s) => s.accessToken === token)
   if (!session) return problem(401, 'UNAUTHORIZED')
   if (session.accessExpiresAt < Date.now()) return problem(401, 'TOKEN_EXPIRED')
-  const user = (await db.all('users')).find((u) => u.id === session.userId && u.active)
+  const user = (await db.all('users')).find((u) => u.id === session.userId && u.status === 'ACTIVE')
   return user ?? problem(401, 'UNAUTHORIZED')
 }

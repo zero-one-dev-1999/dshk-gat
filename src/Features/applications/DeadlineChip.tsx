@@ -5,13 +5,17 @@ import type { ApplicationListItem } from '@/Api/applications/types'
 import { formatDate } from '@/Lib/format'
 import { cn } from '@/Lib/utils'
 
-import { currentDeadline } from '@/Api/applications/deadlineRules'
+import { currentDeadline, type DeadlineInfo } from '@/Api/applications/deadlineRules'
 
-type Props = { app: Pick<ApplicationListItem, 'status' | 'approvedAt' | 'statusChangedAt'>; className?: string }
+/** Ariza berilsa muddat undan hisoblanadi; boshqa jarayonlar (xodim tasdig'i) tayyor `info` beradi */
+type Props = (
+  | { app: Pick<ApplicationListItem, 'status' | 'approvedAt' | 'statusChangedAt'>; info?: never }
+  | { info: DeadlineInfo | null; app?: never }
+) & { className?: string }
 
-export default function DeadlineChip({ app, className }: Props) {
+export default function DeadlineChip({ app, info: given, className }: Props) {
   const { t } = useTranslation()
-  const info = currentDeadline(app)
+  const info = app ? currentDeadline(app) : given
   if (!info) return <span className="text-muted-foreground">—</span>
 
   const { daysLeft } = info

@@ -11,8 +11,8 @@ export interface SidebarItem {
   section: 'main' | 'admin'
   /** Marshrutdagi ruxsat bilan bir xil bo'lishi shart (routes.test tekshiradi) */
   anyOf?: Permission[]
-  /** Yonida ish soni ko'rsatiladi: Markaz navbatidagi arizalar */
-  counter?: 'centerQueue'
+  /** Yonida ish soni ko'rsatiladi: Markaz navbatidagi arizalar / tasdiq kutayotgan xodimlar */
+  counter?: 'centerQueue' | 'employeeApprovals'
 }
 
 export const SIDEBAR_ITEMS: SidebarItem[] = [
@@ -33,7 +33,14 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     counter: 'centerQueue',
   },
   { key: 'references', path: paths.references, icon: BookOpen, section: 'main', anyOf: ['REFERENCE_READ'] },
-  { key: 'employees', path: paths.employees, icon: Users, section: 'admin', anyOf: ['EMPLOYEE_MANAGE'] },
+  {
+    key: 'employees',
+    path: paths.employees,
+    icon: Users,
+    section: 'admin',
+    anyOf: ['EMPLOYEE_MANAGE', 'EMPLOYEE_APPROVE'],
+    counter: 'employeeApprovals',
+  },
   {
     key: 'organizations',
     path: paths.organizations,

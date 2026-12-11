@@ -162,6 +162,35 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 - Markaz amallari faqat shu sahifada: ariza sahifasida Markaz uchun "Ko'rib chiqish" havolasi turadi.
 - Qoidalar: `Api/applications/reviewRules.ts`, muddatlar: `Api/applications/deadlineRules.ts`.
 
+### Xodimlarni ro'yxatdan o'tkazish (Nizom 19–21-bandlar, rahbar qarori 2026-12-11)
+
+- Tashkilot admini (`EMPLOYEE_MANAGE`) xodimni yaratadi: ma'lumotlar, login, boshlang'ich parol va vakolat
+  hujjati (tayinlash buyrug'i). Rol tanlanmaydi — yagona rol `ORG_EMPLOYEE` (ariza tayyorlash va yuborish).
+- Xodim `PENDING` holatida Markazga boradi. Markaz (`EMPLOYEE_APPROVE`, hozircha `SYSTEM_ADMIN`) 2 ish kuni
+  ichida tasdiqlaydi (`ACTIVE`) yoki sababini yozib rad etadi (`REJECTED`). Faqat `ACTIVE` tizimga kiradi:
+  login `USER_PENDING` / `USER_REJECTED` qaytaradi.
+- Admin kutayotgan yoki rad etilgan xodimni tuzatib qayta yuboradi: qaror o'chadi, muddat yangidan boshlanadi.
+- Sahifa `/employees` ikkala rolga bitta: admin o'z tashkilotini, Markaz loyiha tashkilotlarining xodimlarini
+  ko'radi. Qoidalar: `Api/employees/employeeRules.ts` (forma Zod sxemasi ham, mock server ham shundan).
+- Taxmin: login va parolni admin beradi. TZ (B1) bo'yicha ularni Markaz beradi, haqiqiy tizimda — OneID/ERI.
+
+| Metod | Yo'l                                    | Vazifasi                                                                                                 |
+| ----- | --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| GET   | `/employees?status=&q=&organizationId=` | Ro'yxat; kutayotganlar eng eski yuborilgani tepada                                                       |
+| GET   | `/employees/stats`                      | Ko'rinadigan xodimlar soni holat bo'yicha (`byStatus`), `organizationId` bilan ham                       |
+| POST  | `/employees`                            | Yaratish (multipart: maydonlar, `password`, `document`) → `PENDING`. Login band: 409 `USERNAME_TAKEN`    |
+| PUT   | `/employees/:id`                        | Tuzatib qayta yuborish; parol va hujjat berilmasa eskisi qoladi. Faol xodim: 403 `EMPLOYEE_NOT_EDITABLE` |
+| POST  | `/employees/:id/decision`               | `{ decision: APPROVE / REJECT, comment? }`; rad etishda izoh majburiy (`COMMENT_REQUIRED`)               |
+| GET   | `/employees/:id/document`               | Vakolat hujjatini yuklab olish                                                                           |
+
+### Filtrlar
+
+- Qo'shimcha filtrlar sahifa tepasida emas, filtr tugmasi ortidagi oynada (`FilterPopover`). Tugmadagi
+  belgi faol filtrlar sonini ko'rsatadi. Qiymat tanlanishi bilan qo'llanadi va URL'da saqlanadi.
+- Variantlari ko'p ro'yxatlar (tashkilotlar — yuzlab) uchun qidiruvli select: `SearchSelect` (cmdk).
+- `GET /organizations?type=` — filtrlar uchun qisqa ro'yxat; faqat barcha tashkilotlar bilan ishlaydigan
+  ruxsatlarga (`APPLICATION_READ_ALL`, `EMPLOYEE_APPROVE`, `ORGANIZATION_MANAGE`), aks holda 403.
+
 ### Xarita
 
 - ArcGIS Maps SDK (`@arcgis/core`) faqat xarita uchun; tugmalar va panel — shadcn. Calcite ishlatilmaydi.

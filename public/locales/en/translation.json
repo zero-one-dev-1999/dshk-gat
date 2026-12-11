@@ -64,7 +64,12 @@
     "FUTURE_DATE": "The date can't be in the future",
     "INVALID_DATE": "Invalid date",
     "UNKNOWN_DOCUMENT_TYPE": "Unknown document type",
-    "UNKNOWN_SOATO": "Unknown area code"
+    "UNKNOWN_SOATO": "Unknown area code",
+    "INVALID_PHONE": "Invalid phone number. Example: +998 90 123 45 67",
+    "INVALID_EMAIL": "Invalid email address",
+    "INVALID_USERNAME": "Username: 3–32 characters, lowercase Latin letters, digits, . _ -; starts with a letter",
+    "WEAK_PASSWORD": "Password must be at least 8 characters with letters and digits",
+    "USERNAME_TAKEN": "This username is taken"
   },
   "errors": {
     "title": "Error",
@@ -89,7 +94,11 @@
     "APPLICATION_NOT_EDITABLE": "The application has been submitted and can't be edited",
     "APPLICATION_NOT_DELETABLE": "Only a draft that was never submitted can be deleted",
     "INVALID_TRANSITION": "The application status has changed. Reload the page",
-    "REASON_REQUIRED": "Select at least one reason for return"
+    "REASON_REQUIRED": "Select at least one reason for return",
+    "USER_PENDING": "Your account has not been approved by the Center yet. Approval takes up to 2 working days",
+    "USER_REJECTED": "Your account was rejected by the Center. Contact your organization administrator",
+    "USERNAME_TAKEN": "This username is taken",
+    "EMPLOYEE_NOT_EDITABLE": "An active employee's details cannot be changed here"
   },
   "header": {
     "language": "Language",
@@ -144,7 +153,7 @@
       },
       "employees": {
         "title": "Employees",
-        "text": "Add employees and assign roles"
+        "text": "Add employees and send them to the Center for approval"
       },
       "organizations": {
         "title": "Organizations",
@@ -153,6 +162,10 @@
       "references": {
         "title": "References",
         "text": "Document types, SOATO, layer requirements"
+      },
+      "employeeApprovals": {
+        "title": "Approve employees",
+        "text": "Employees submitted by organizations"
       }
     }
   },
@@ -203,7 +216,6 @@
   },
   "placeholder": {
     "title": "Coming soon",
-    "employees": "The organization administrator adds employees, assigns roles and blocks them.",
     "organizations": "Register design organizations and give each one an administrator account.",
     "notifications": "Messages about status changes and approaching deadlines will appear here."
   },
@@ -484,5 +496,92 @@
     "preview": "View",
     "previewUnsupported": "This file type can't be opened in the browser. Download it instead.",
     "previewFailed": "Couldn't open the file. Try downloading it."
+  },
+  "employees": {
+    "title": "Employees",
+    "subtitleManage": "Your organization's employees. A new employee can sign in after the Center approves them (within {{days}} working days).",
+    "subtitleApprove": "Employees submitted by project organizations. Under the Regulation they are approved or rejected within {{days}} working days.",
+    "add": "Add employee",
+    "searchPlaceholder": "Name, username or position",
+    "tabs": {
+      "ALL": "All",
+      "PENDING": "Awaiting approval",
+      "ACTIVE": "Active",
+      "REJECTED": "Rejected"
+    },
+    "status": {
+      "PENDING": "Awaiting approval",
+      "ACTIVE": "Active",
+      "REJECTED": "Rejected"
+    },
+    "columns": {
+      "employee": "Employee",
+      "organization": "Organization",
+      "contacts": "Contacts",
+      "status": "Status",
+      "date": "Deadline / date"
+    },
+    "empty": {
+      "ALL": "No employees added yet",
+      "PENDING": "No employees awaiting approval",
+      "ACTIVE": "No active employees",
+      "REJECTED": "No rejected employees"
+    },
+    "emptyHint": "Add an employee — their details will be sent to the Center for approval.",
+    "fields": {
+      "fullName": "Full name",
+      "position": "Position",
+      "phone": "Phone",
+      "email": "Email",
+      "username": "Username",
+      "password": "Initial password",
+      "newPassword": "New password",
+      "document": "Authority document (appointment order)",
+      "role": "Role"
+    },
+    "hints": {
+      "username": "Lowercase Latin letters, digits, . _ -",
+      "password": "At least 8 characters, letters and digits. Pass it to the employee yourself.",
+      "passwordKeep": "Leave empty to keep the current password",
+      "document": "PDF, JPG or PNG, up to 10 MB",
+      "documentKeep": "If no new file is chosen, the previous document is kept",
+      "role": "Prepare applications and send them to the Center. No other role is given to organization employees."
+    },
+    "form": {
+      "createTitle": "New employee",
+      "createText": "The details will be sent to the Center for approval. The Center reviews them within {{days}} working days.",
+      "editTitle": "Fix and resubmit",
+      "editText": "Changes are sent to the Center again, and the approval period ({{days}} working days) restarts.",
+      "submit": "Send to the Center",
+      "chooseFile": "Choose file",
+      "replaceFile": "Replace",
+      "created": "Employee sent to the Center for approval",
+      "resent": "Resubmitted to the Center"
+    },
+    "detail": {
+      "submitted": "Submitted",
+      "decided": "Decision",
+      "rejectReason": "Rejection reason",
+      "noDocument": "No document",
+      "edit": "Fix and resubmit",
+      "pendingNote": "The employee can sign in once the Center approves them."
+    },
+    "decision": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "reasonLabel": "Rejection reason",
+      "reasonHint": "Explain what the organization needs to fix",
+      "confirmReject": "Reject",
+      "approved": "Employee approved — they can now sign in",
+      "rejected": "Rejected — the reason will be shown to the organization"
+    }
+  },
+  "filters": {
+    "title": "Filter",
+    "titleActive": "Filter: {{n}} active",
+    "reset": "Reset",
+    "clear": "Clear selection",
+    "allOrganizations": "All organizations",
+    "searchOrganization": "Type an organization name..."
   }
 }

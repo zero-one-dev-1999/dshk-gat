@@ -7,6 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/Components/ui/tooltip
 import { cn } from '@/Lib/utils'
 import { paths } from '@/Routes/paths'
 
+import EmployeeCounter from './EmployeeCounter'
 import QueueCounter from './QueueCounter'
 import { SIDEBAR_ITEMS, type SidebarItem } from './sidebarItems'
 
@@ -39,6 +40,7 @@ export default function SidebarNav({ collapsed = false, onNavigate }: SidebarNav
         <item.icon className="size-4.5 shrink-0" />
         {!collapsed && <span className="truncate">{t(`nav.${item.key}`)}</span>}
         {item.counter === 'centerQueue' && <QueueCounter collapsed={collapsed} />}
+        {item.counter === 'employeeApprovals' && <EmployeeCounter collapsed={collapsed} />}
       </NavLink>
     )
     return (

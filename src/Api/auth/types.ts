@@ -22,7 +22,10 @@ export const PERMISSIONS = [
   'APPLICATION_PUBLISH',
   'SPATIAL_REVIEW',
   'MODEL_3D_BUILD',
+  /** Tashkilot admini: o'z xodimlarini qo'shadi va Markazga tasdiqqa yuboradi */
   'EMPLOYEE_MANAGE',
+  /** Markaz: xodim arizalarini tasdiqlaydi yoki rad etadi (Nizomning 21-bandi) */
+  'EMPLOYEE_APPROVE',
   'ORGANIZATION_MANAGE',
 ] as const
 export type Permission = (typeof PERMISSIONS)[number]

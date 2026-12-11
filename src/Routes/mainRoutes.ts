@@ -37,7 +37,7 @@ export const MAIN_ROUTES: AppRoute[] = [
   { path: paths.applicationEdit, page: ApplicationEditPage, anyOf: ['APPLICATION_CREATE'] },
   { path: paths.review, page: ReviewQueuePage, anyOf: ['APPLICATION_REVIEW', 'APPLICATION_PUBLISH'] },
   { path: paths.reviewDetail, page: ReviewPage, anyOf: ['APPLICATION_REVIEW', 'APPLICATION_PUBLISH'] },
-  { path: paths.employees, page: EmployeesPage, anyOf: ['EMPLOYEE_MANAGE'] },
+  { path: paths.employees, page: EmployeesPage, anyOf: ['EMPLOYEE_MANAGE', 'EMPLOYEE_APPROVE'] },
   { path: paths.organizations, page: OrganizationsPage, anyOf: ['ORGANIZATION_MANAGE'] },
   { path: paths.references, page: ReferencesPage, anyOf: ['REFERENCE_READ'] },
   { path: paths.notifications, page: NotificationsPage },

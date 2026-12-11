@@ -8,6 +8,9 @@ import { Button } from '@/Components/ui/button'
 import { SEED_USERS } from '@/Mocks/data/seed'
 import { db } from '@/Mocks/db'
 
+/** Tasdiq kutayotgan / rad etilgan xodimlar kira olmaydi — ro'yxatda faqat faollari */
+const ACCOUNTS = SEED_USERS.filter((u) => u.status === 'ACTIVE')
+
 /** Yopiq holda turadi — login formasi asosiy, demo ro'yxat sahifani cho'zmasin */
 export default function DemoAccounts({ onPick }: { onPick: (username: string, password: string) => void }) {
   const { t } = useTranslation()
@@ -24,13 +27,13 @@ export default function DemoAccounts({ onPick }: { onPick: (username: string, pa
           <span className="flex items-center gap-2">
             <FlaskConical className="size-4 text-primary" />
             {t('auth.demoTitle')}
-            <Badge variant="secondary">{SEED_USERS.length}</Badge>
+            <Badge variant="secondary">{ACCOUNTS.length}</Badge>
           </span>
         </AccordionTrigger>
         <AccordionContent className="space-y-2">
           <p className="text-xs text-muted-foreground">{t('auth.demoHint')}</p>
           <ul className="grid gap-1.5">
-            {SEED_USERS.map((u) => (
+            {ACCOUNTS.map((u) => (
               <li key={u.id}>
                 <button
                   type="button"

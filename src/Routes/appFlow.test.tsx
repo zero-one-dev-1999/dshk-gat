@@ -188,4 +188,80 @@ describe('ilova oqimi', () => {
     // Mazmun jsdom'da tekshirilmaydi: MSW Blob'i jsdom Blob'iga to'g'ri o'tmaydi (brauzerda muammo yo'q)
     expect(within(dialog).getByRole('heading', { name: 'Tasdiqlash_qarori.pdf' })).toBeInTheDocument()
   })
+
+  it("Markaz kutayotgan xodimni tasdiqlaydi — u kutayotganlar ro'yxatidan chiqadi", async () => {
+    const user = userEvent.setup()
+    renderAt(paths.employees)
+    await signIn('admin', 'Admin@2026')
+
+    // Tasdiqlovchiga birinchi ochiladigan tab — kutayotganlar
+    await user.click(await screen.findByRole('button', { name: 'Aziz Rahimov' }))
+    const sheet = await screen.findByRole('dialog')
+    expect(within(sheet).getByText('Buyruq_45-K.pdf')).toBeInTheDocument()
+
+    // Sababsiz rad etib bo'lmaydi
+    await user.click(within(sheet).getByRole('button', { name: 'employees.decision.reject' }))
+    await user.click(within(sheet).getByRole('button', { name: 'employees.decision.confirmReject' }))
+    expect(await within(sheet).findByText('errors.COMMENT_REQUIRED')).toBeInTheDocument()
+    await user.click(within(sheet).getByRole('button', { name: 'common.cancel' }))
+
+    await user.click(within(sheet).getByRole('button', { name: 'employees.decision.approve' }))
+    expect(await within(sheet).findByText('employees.status.ACTIVE')).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Aziz Rahimov' })).not.toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Javlon Mirzayev' })).toBeInTheDocument()
+  })
+
+  it("tashkilot admini rad etilgan xodimning sababini ko'radi va tuzatish formasini ochadi", async () => {
+    const user = userEvent.setup()
+    renderAt(paths.employees)
+    await signIn('tashkilot', 'Tashkilot@2026')
+
+    // Boshqa tashkilot xodimi ko'rinmaydi
+    expect(await screen.findByRole('button', { name: 'Nodira Qosimova' })).toBeInTheDocument()
+    expect(screen.queryByText('Javlon Mirzayev')).not.toBeInTheDocument()
+    // Admin uchun filtr tugmasi yo'q — qidiruv sahifada ochiq
+    expect(screen.queryByRole('button', { name: 'filters.title' })).not.toBeInTheDocument()
+    expect(screen.getByRole('searchbox')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Nodira Qosimova' }))
+    const sheet = await screen.findByRole('dialog')
+    expect(within(sheet).getByText(/lavozimi ko'rsatilmagan/)).toBeInTheDocument()
+    expect(within(sheet).queryByRole('button', { name: 'employees.decision.approve' })).not.toBeInTheDocument()
+
+    await user.click(within(sheet).getByRole('button', { name: 'employees.detail.edit' }))
+    const form = await screen.findByRole('dialog', { name: 'employees.form.editTitle' })
+    expect(within(form).getByLabelText('employees.fields.username')).toHaveValue('nodira')
+    expect(within(form).getByText('Buyruq_39-K.pdf')).toBeInTheDocument()
+  })
+
+  it('tasdiqlanmagan xodim tizimga kira olmaydi', async () => {
+    renderAt(paths.signIn)
+    await signIn('aziz', 'Aziz@2026')
+    expect(await screen.findByText('errors.USER_PENDING')).toBeInTheDocument()
+  })
+
+  it("Markaz xodimlarni tashkilot bo'yicha filtrlaydi; filtr tugmasida faol filtrlar soni", async () => {
+    const user = userEvent.setup()
+    const router = renderAt(paths.employees)
+    await signIn('admin', 'Admin@2026')
+
+    expect(await screen.findByRole('button', { name: 'Aziz Rahimov' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'filters.title' }))
+    await user.click(await screen.findByRole('combobox'))
+    await user.type(await screen.findByPlaceholderText('filters.searchOrganization'), 'Hudud')
+    await user.click(await screen.findByRole('option', { name: /Hududloyiha/ }))
+
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Aziz Rahimov' })).not.toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Javlon Mirzayev' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'filters.titleActive' })).toBeInTheDocument()
+    expect(router.state.location.search).toContain('org=org-hududloyiha')
+
+    // Qidiruv ham filtr oynasida (tashkilot tanlangach oyna ochiq qoladi)
+    await user.type(await screen.findByLabelText('employees.columns.employee'), 'nomavjud')
+    expect(await screen.findByText('common.noData')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'filters.reset' }))
+    expect(await screen.findByRole('button', { name: 'Aziz Rahimov' })).toBeInTheDocument()
+    expect(router.state.location.search).not.toContain('org=')
+  })
 })

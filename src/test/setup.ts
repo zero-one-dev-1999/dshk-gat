@@ -39,6 +39,16 @@ if (typeof window !== 'undefined')
     }),
   })
 
+// jsdom'da yo'q: cmdk (qidiruvli select) ro'yxat o'lchamini kuzatadi va tanlangan bandga aylantiradi
+if (typeof window !== 'undefined') {
+  window.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  Element.prototype.scrollIntoView ??= () => {}
+}
+
 afterEach(() => {
   cleanup()
   if (typeof localStorage !== 'undefined') localStorage.clear()

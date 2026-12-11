@@ -32,7 +32,9 @@ export const authHandlers = [
 
     const user = (await db.all('users')).find((u) => u.username === body.username!.trim().toLowerCase())
     if (!user || user.password !== body.password) return problem(401, 'INVALID_CREDENTIALS')
-    if (!user.active) return problem(403, 'USER_BLOCKED')
+    // Markaz tasdiqlamaguncha (Nizom 21-band) yoki rad etilgan xodim kira olmaydi
+    if (user.status === 'PENDING') return problem(403, 'USER_PENDING')
+    if (user.status === 'REJECTED') return problem(403, 'USER_REJECTED')
 
     const session = newSession(user.id)
     const sessions = await db.all('sessions')

@@ -24,3 +24,13 @@ export const applicationUrl = (id: string) => `${APPLICATIONS_URL}/${id}`
 export const applicationActionsUrl = (id: string) => `${applicationUrl(id)}/actions`
 export const applicationFilesUrl = (id: string) => `${applicationUrl(id)}/files`
 export const applicationFileUrl = (id: string, fileId: string) => `${applicationFilesUrl(id)}/${fileId}`
+
+// Xodimlar (tashkilot admini qo'shadi, Markaz tasdiqlaydi)
+export const EMPLOYEES_URL = '/employees'
+export const EMPLOYEES_STATS_URL = '/employees/stats'
+export const employeeUrl = (id: string) => `${EMPLOYEES_URL}/${id}`
+export const employeeDocumentUrl = (id: string) => `${employeeUrl(id)}/document`
+export const employeeDecisionUrl = (id: string) => `${employeeUrl(id)}/decision`
+
+// Tashkilotlar
+export const ORGANIZATIONS_URL = '/organizations'

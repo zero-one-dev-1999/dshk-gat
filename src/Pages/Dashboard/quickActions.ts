@@ -1,4 +1,14 @@
-import { BookOpen, Building2, ClipboardCheck, FilePlus2, FileText, Layers3, Users, type LucideIcon } from 'lucide-react'
+import {
+  BookOpen,
+  Building2,
+  ClipboardCheck,
+  FilePlus2,
+  FileText,
+  Layers3,
+  UserCheck,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 
 import type { Permission } from '@/Api/auth/types'
 import { paths } from '@/Routes/paths'
@@ -19,5 +29,6 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { key: 'gis', path: paths.applications, icon: Layers3, permission: 'SPATIAL_REVIEW' },
   { key: 'organizations', path: paths.organizations, icon: Building2, permission: 'ORGANIZATION_MANAGE' },
   { key: 'employees', path: paths.employees, icon: Users, permission: 'EMPLOYEE_MANAGE' },
+  { key: 'employeeApprovals', path: paths.employees, icon: UserCheck, permission: 'EMPLOYEE_APPROVE' },
   { key: 'references', path: paths.references, icon: BookOpen, permission: 'REFERENCE_READ' },
 ]
