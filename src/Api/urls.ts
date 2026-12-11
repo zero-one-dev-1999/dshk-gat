@@ -1,0 +1,25 @@
+/** Barcha endpoint yo'llari. baseURL (`/api`) axiosInstance'da qo'shiladi. */
+
+// Autentifikatsiya
+export const AUTH_LOGIN_URL = '/auth/login'
+export const AUTH_REFRESH_URL = '/auth/refresh'
+export const AUTH_LOGOUT_URL = '/auth/logout'
+
+// Joriy foydalanuvchi
+export const ME_URL = '/me'
+export const ME_ACCESS_URL = '/me/access'
+
+// Ma'lumotnomalar
+export const REF_DOCUMENT_TYPES_URL = '/references/document-types'
+export const REF_SOATO_URL = '/references/soato'
+export const REF_LAYERS_URL = '/references/layers'
+
+/** 401 bo'lsa token yangilanmaydigan endpointlar */
+export const AUTH_URLS = [AUTH_LOGIN_URL, AUTH_REFRESH_URL, AUTH_LOGOUT_URL]
+
+// Arizalar
+export const APPLICATIONS_URL = '/applications'
+export const applicationUrl = (id: string) => `${APPLICATIONS_URL}/${id}`
+export const applicationActionsUrl = (id: string) => `${applicationUrl(id)}/actions`
+export const applicationFilesUrl = (id: string) => `${applicationUrl(id)}/files`
+export const applicationFileUrl = (id: string, fileId: string) => `${applicationFilesUrl(id)}/${fileId}`

@@ -1,0 +1,113 @@
+/**
+ * Ariza holatlari. Oqim (rahbar javoblari + Nizom):
+ *   Tashkilot: DRAFT → SUBMITTED
+ *   Markaz:    SUBMITTED → IN_GIS (qabul) | RETURNED (tashkilotga qaytarish)
+ *   GIS:       IN_GIS → APPROVED (tasdiq) | GIS_RETURNED (avval Markazga qaytadi)
+ *   Markaz:    GIS_RETURNED → IN_GIS (qayta yuborish) | RETURNED (tashkilotga)
+ *   Markaz:    APPROVED → PUBLISHED ("Yuklash" — bazaga yozish)
+ */
+import type { OrganizationRef } from '@/Api/auth/types'
+
+export const APPLICATION_STATUSES = [
+  'DRAFT',
+  'SUBMITTED',
+  'RETURNED',
+  'IN_GIS',
+  'GIS_RETURNED',
+  'APPROVED',
+  'PUBLISHED',
+] as const
+export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number]
+
+export const APPLICATION_ACTIONS = ['SUBMIT', 'ACCEPT', 'RETURN', 'GIS_APPROVE', 'GIS_RETURN', 'PUBLISH'] as const
+export type ApplicationAction = (typeof APPLICATION_ACTIONS)[number]
+
+/** Rahbar tasdiqlagan majburiy fayllar */
+export const FILE_KINDS = ['MAIN_DRAWING', 'EXPLANATORY_NOTE', 'APPROVAL_DOCUMENT'] as const
+export type FileKind = (typeof FILE_KINDS)[number]
+
+export interface ApplicationFile {
+  id: string
+  kind: FileKind
+  name: string
+  size: number
+  mimeType: string
+  uploadedAt: string
+}
+
+/** GeoJSON (RFC 7946), WGS-84. Ariza faqat loyiha chegarasini olib keladi */
+export type Position = [number, number]
+export type PolygonCoords = Position[][]
+export interface BoundaryGeometry {
+  type: 'MultiPolygon'
+  coordinates: PolygonCoords[]
+}
+
+export interface UserRef {
+  id: string
+  fullName: string
+}
+
+export interface HistoryEntry {
+  id: string
+  at: string
+  /** CREATE — qoralama yaratildi; qolganlari holat amallari */
+  action: ApplicationAction | 'CREATE'
+  fromStatus: ApplicationStatus | null
+  toStatus: ApplicationStatus
+  by: UserRef & { organizationName: string }
+  comment: string | null
+}
+
+/** Ariza formasidagi maydonlar (rahbar tasdiqlagan boshlang'ich ro'yxat) */
+export interface ApplicationFields {
+  documentName: string
+  documentTypeCode: string
+  soatoCode: string
+  /** YYYY-MM-DD */
+  approvedAt: string
+  decisionNumber: string
+}
+
+export interface Application extends ApplicationFields {
+  id: string
+  /** Ariza raqami (A-2026-0001). Hujjat ID'si emas — u faqat bazaga yuklanganda beriladi */
+  number: string
+  status: ApplicationStatus
+  organization: OrganizationRef
+  createdBy: UserRef
+  boundary: BoundaryGeometry | null
+  boundaryAreaHa: number | null
+  files: ApplicationFile[]
+  /** 3-ilova bo'yicha ID: TT–SOATO–YYYY–NNNN, PUBLISHED dan keyin */
+  documentId: string | null
+  createdAt: string
+  updatedAt: string
+  statusChangedAt: string
+  history: HistoryEntry[]
+}
+
+/** Ro'yxatda tarix va fayllar kerak emas */
+export type ApplicationListItem = Omit<Application, 'history' | 'files' | 'boundary'>
+
+export interface Page<T> {
+  items: T[]
+  total: number
+  page: number
+  size: number
+}
+
+export interface ApplicationListParams {
+  q?: string
+  status?: ApplicationStatus
+  page?: number
+  size?: number
+}
+
+/** Qoralama maydonlari bo'sh bo'lishi mumkin — to'liqlik yuborishda tekshiriladi */
+export type ApplicationDraftInput = Partial<ApplicationFields> & { boundary?: BoundaryGeometry | null }
+
+export interface ApplicationActionInput {
+  action: ApplicationAction
+  comment?: string
+}

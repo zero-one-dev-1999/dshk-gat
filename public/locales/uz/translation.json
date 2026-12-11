@@ -1,0 +1,399 @@
+{
+  "app": {
+    "name": "DSHK-GAT",
+    "fullName": "Davlat shaharsozlik geoaxborot tizimi",
+    "tagline": "Shaharsozlik hujjatlarini qabul qilish, tekshirish va yagona bazaga joylash"
+  },
+  "common": {
+    "loading": "Yuklanmoqda...",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "retry": "Qayta urinish",
+    "toHome": "Bosh sahifaga",
+    "search": "Qidirish...",
+    "noData": "Ma'lumot topilmadi",
+    "demo": "Demo"
+  },
+  "nav": {
+    "main": "Asosiy",
+    "admin": "Boshqaruv",
+    "dashboard": "Bosh sahifa",
+    "applications": "Arizalar",
+    "employees": "Xodimlar",
+    "organizations": "Tashkilotlar",
+    "references": "Ma'lumotnomalar",
+    "notifications": "Bildirishnomalar",
+    "collapse": "Menyuni yig'ish",
+    "expand": "Menyuni yoyish"
+  },
+  "roles": {
+    "SYSTEM_ADMIN": "Tizim administratori",
+    "CENTER_SPECIALIST": "Markaz mutaxassisi",
+    "GIS_SPECIALIST": "GIS mutaxassisi",
+    "ORG_ADMIN": "Tashkilot administratori",
+    "ORG_EMPLOYEE": "Tashkilot xodimi"
+  },
+  "status": {
+    "DRAFT": "Qoralama",
+    "SUBMITTED": "Markazda ko'rib chiqilmoqda",
+    "RETURNED": "Tuzatish uchun qaytarilgan",
+    "IN_GIS": "GIS tekshiruvida",
+    "GIS_RETURNED": "GIS qaytargan",
+    "APPROVED": "Yuklashga tayyor",
+    "PUBLISHED": "Bazaga joylangan"
+  },
+  "auth": {
+    "title": "Tizimga kirish",
+    "subtitle": "Login va parolingizni kiriting",
+    "username": "Login",
+    "password": "Parol",
+    "submit": "Kirish",
+    "showPassword": "Parolni ko'rsatish",
+    "hidePassword": "Parolni yashirish",
+    "logout": "Chiqish",
+    "oneIdNote": "Haqiqiy tizimda kirish OneID yoki elektron raqamli imzo orqali amalga oshiriladi.",
+    "demoTitle": "Demo akkauntlar",
+    "demoHint": "Backend hali ulanmagan — ma'lumotlar brauzerda saqlanadi. Akkauntni tanlang, forma to'ldiriladi.",
+    "resetDemo": "Demo ma'lumotlarni tiklash",
+    "resetDemoDone": "Demo ma'lumotlar boshlang'ich holatga qaytarildi"
+  },
+  "validation": {
+    "required": "Majburiy maydon",
+    "tooLong": "Juda uzun",
+    "FUTURE_DATE": "Sana kelajakda bo'lishi mumkin emas",
+    "INVALID_DATE": "Sana noto'g'ri",
+    "UNKNOWN_DOCUMENT_TYPE": "Bunday hujjat turi yo'q",
+    "UNKNOWN_SOATO": "Bunday hudud kodi yo'q"
+  },
+  "errors": {
+    "title": "Xatolik",
+    "INVALID_CREDENTIALS": "Login yoki parol noto'g'ri",
+    "USER_BLOCKED": "Foydalanuvchi bloklangan. Tashkilot administratoriga murojaat qiling",
+    "VALIDATION_FAILED": "Ma'lumotlar noto'g'ri to'ldirilgan",
+    "UNAUTHORIZED": "Sessiya tugagan, qaytadan kiring",
+    "TOKEN_EXPIRED": "Sessiya tugagan, qaytadan kiring",
+    "NETWORK": "Server bilan aloqa yo'q. Internetni tekshiring",
+    "UNKNOWN": "Kutilmagan xatolik yuz berdi",
+    "status": "Xato kodi: {{status}}",
+    "boundaryTitle": "Sahifada xatolik yuz berdi",
+    "boundaryHint": "Sahifani yangilab ko'ring. Muammo takrorlansa, administratorga murojaat qiling.",
+    "forbiddenTitle": "Ruxsat yo'q",
+    "forbiddenHint": "Bu bo'lim sizning rolingiz uchun ochiq emas.",
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundHint": "Manzil noto'g'ri yoki sahifa o'chirilgan.",
+    "NOT_FOUND": "Ma'lumot topilmadi",
+    "FORBIDDEN": "Bu amal uchun ruxsatingiz yo'q",
+    "COMMENT_REQUIRED": "Izoh yozish majburiy",
+    "SUBMIT_INCOMPLETE": "Ariza to'liq emas",
+    "APPLICATION_NOT_EDITABLE": "Ariza yuborilgan — uni tahrirlab bo'lmaydi",
+    "APPLICATION_NOT_DELETABLE": "Faqat yuborilmagan qoralamani o'chirish mumkin",
+    "INVALID_TRANSITION": "Ariza holati o'zgargan. Sahifani yangilang"
+  },
+  "header": {
+    "language": "Til",
+    "notifications": "Bildirishnomalar",
+    "userMenu": "Foydalanuvchi menyusi"
+  },
+  "dashboard": {
+    "greeting": "Xush kelibsiz, {{name}}",
+    "process": "Ariza jarayoni",
+    "processHint": "Shaharsozlik hujjati tasdiqlangandan keyin bazaga joylanguncha bo'lgan yo'l",
+    "yourStep": "Sizning bosqichingiz",
+    "deadline": "{{days}} ish kuni",
+    "quickActions": "Tezkor amallar",
+    "steps": {
+      "submit": {
+        "title": "Ariza yuborish",
+        "who": "Loyiha tashkiloti",
+        "text": "Hujjat ma'lumotlari, fayllar va hudud chegarasi (GeoJSON)"
+      },
+      "review": {
+        "title": "Ko'rib chiqish",
+        "who": "Markaz",
+        "text": "Ariza qabul qilinib, hujjatga ID beriladi yoki sababi bilan qaytariladi"
+      },
+      "gis": {
+        "title": "Tekshirish va 2D/3D",
+        "who": "GIS mutaxassisi",
+        "text": "Fazoviy tekshiruv, 2D/3D obyektlar, tasdiqlash yoki qaytarish"
+      },
+      "publish": {
+        "title": "Yuklash",
+        "who": "Markaz",
+        "text": "Ma'lumotlar yagona bazaga yoziladi"
+      }
+    },
+    "actions": {
+      "newApplication": {
+        "title": "Yangi ariza",
+        "text": "Tasdiqlangan hujjatni yuborish"
+      },
+      "applications": {
+        "title": "Arizalar",
+        "text": "Holat va muddatlarni kuzatish"
+      },
+      "review": {
+        "title": "Ko'rib chiqish navbati",
+        "text": "Markazga kelgan arizalar"
+      },
+      "gis": {
+        "title": "GIS navbati",
+        "text": "Tekshiruv kutayotgan arizalar"
+      },
+      "employees": {
+        "title": "Xodimlar",
+        "text": "Xodim qo'shish va rollarni berish"
+      },
+      "organizations": {
+        "title": "Tashkilotlar",
+        "text": "Loyiha tashkilotlari va ularning adminlari"
+      },
+      "references": {
+        "title": "Ma'lumotnomalar",
+        "text": "Hujjat turlari, SOATO, qatlam talablari"
+      }
+    }
+  },
+  "references": {
+    "title": "Ma'lumotnomalar",
+    "subtitle": "Normativ hujjatlardagi klassifikatorlar: 2-ilova (Talablar) va 3-ilova (ID tartibi)",
+    "tabs": {
+      "documentTypes": "Hujjat turlari",
+      "soato": "Hududlar (SOATO)",
+      "layers": "Qatlam talablari"
+    },
+    "code": "Kod",
+    "name": "Nomi",
+    "legalBasis": "Huquqiy asos",
+    "level": "Daraja",
+    "levels": {
+      "REGION": "Viloyat",
+      "DISTRICT": "Tuman",
+      "CITY": "Shahar"
+    },
+    "idFormat": "Hujjat ID formati",
+    "idFormatHint": "ID tizim tomonidan avtomatik beriladi va o'zgartirilmaydi. Yangi tahrir yangi ID oladi, eskisi arxivlanadi.",
+    "soatoNote": "Namunaviy ro'yxat: viloyat kodlari aniq, tuman kodlari taxminiy. Haqiqiy klassifikator backend orqali keladi.",
+    "coordinateSystem": "Koordinatalar tizimi",
+    "commonFields": "Umumiy maydonlar",
+    "commonFieldsHint": "Har bir qatlamda bo'lishi shart (1-jadval)",
+    "fields": "Maydonlar",
+    "fieldName": "Maydon",
+    "alias": "Tavsif",
+    "type": "Turi",
+    "domain": "Ruxsat etilgan qiymatlar",
+    "noFields": "Tarkibi hali belgilanmagan",
+    "sourceNote": "Manbadagi noaniqlik",
+    "source": "Manba",
+    "geometry": {
+      "Point": "Nuqta",
+      "Polyline": "Chiziq",
+      "Polygon": "Maydon",
+      "Table": "Jadval"
+    },
+    "groups": {
+      "MAIN": "Asosiy",
+      "TRANSPORT": "Transport",
+      "ENGINEERING": "Muhandislik tarmoqlari",
+      "GEOLOGY": "Geologiya",
+      "ENVIRONMENT": "Atrof-muhit"
+    }
+  },
+  "placeholder": {
+    "title": "Tez orada",
+    "employees": "Tashkilot administratori xodimlarni qo'shadi, rol beradi va bloklaydi.",
+    "organizations": "Loyiha tashkilotlarini ro'yxatga olish va ularga administrator akkaunti berish.",
+    "notifications": "Ariza holati o'zgarganda va muddat yaqinlashganda xabarlar shu yerda ko'rinadi."
+  },
+  "applications": {
+    "title": "Arizalar",
+    "subtitle": "Shaharsozlik hujjatlarini bazaga joylash uchun arizalar",
+    "new": "Yangi ariza",
+    "searchPlaceholder": "Raqam, hujjat nomi yoki qaror raqami",
+    "allStatuses": "Barcha holatlar",
+    "total_one": "Jami: {{count}}",
+    "total_other": "Jami: {{count}}",
+    "number": "Ariza",
+    "document": "Hujjat",
+    "status": "Holat",
+    "deadline": "Muddat",
+    "updatedAt": "Yangilangan",
+    "untitled": "Nomsiz qoralama",
+    "emptyTitle": "Hali ariza yo'q",
+    "emptyHint": "Tasdiqlangan shaharsozlik hujjatini bazaga joylash uchun yangi ariza yarating.",
+    "emptyFiltered": "Qidiruv yoki holat filtrini o'zgartirib ko'ring.",
+    "fields": {
+      "documentName": "Hujjat nomi",
+      "documentTypeCode": "Hujjat turi",
+      "soatoCode": "Hudud (SOATO)",
+      "approvedAt": "Tasdiqlangan sana",
+      "decisionNumber": "Qaror raqami"
+    },
+    "organization": "Tashkilot",
+    "createdBy": "Yaratgan",
+    "history": "Tarix",
+    "notFound": "Ariza topilmadi",
+    "notFoundHint": "Ariza o'chirilgan yoki uni ko'rishga ruxsatingiz yo'q.",
+    "backToList": "Arizalar ro'yxati",
+    "delete": "O'chirish",
+    "deleteTitle": "Qoralamani o'chirasizmi?",
+    "deleteText": "{{number}} qoralamasi va unga yuklangan fayllar butunlay o'chiriladi.",
+    "deleted": "{{number}} qoralamasi o'chirildi",
+    "continue": "To'ldirishni davom ettirish",
+    "editAndSubmit": "Tahrirlash va yuborish",
+    "returnReason": "Qaytarish sababi — {{who}}, {{org}}",
+    "documentIdAssigned": "Hujjat identifikatori:"
+  },
+  "holder": {
+    "ORGANIZATION": "Hozir loyiha tashkilotida",
+    "CENTER": "Hozir Markazda",
+    "GIS": "Hozir GIS mutaxassisida"
+  },
+  "deadline": {
+    "left_one": "{{count}} ish kuni qoldi",
+    "left_other": "{{count}} ish kuni qoldi",
+    "today": "Bugun tugaydi",
+    "overdue_one": "{{count}} ish kuni kechikdi",
+    "overdue_other": "{{count}} ish kuni kechikdi"
+  },
+  "wizard": {
+    "newHint": "Hujjat ma'lumotlarini kiriting — qoralama saqlanadi, keyin istalgan payt davom ettirasiz.",
+    "editTitle": "Ariza {{number}}",
+    "draftCreated": "{{number}} qoralamasi yaratildi",
+    "createAndNext": "Qoralama yaratish va davom etish",
+    "saveAndNext": "Saqlash va davom etish",
+    "next": "Keyingi",
+    "back": "Orqaga",
+    "steps": {
+      "details": {
+        "title": "Hujjat ma'lumotlari",
+        "hint": "Nomi, turi, hudud, qaror"
+      },
+      "files": {
+        "title": "Fayllar",
+        "hint": "Chizma, tushuntirish xati, qaror"
+      },
+      "boundary": {
+        "title": "Chegara",
+        "hint": "Xaritada chizish yoki GeoJSON"
+      },
+      "review": {
+        "title": "Tekshirish va yuborish",
+        "hint": "Markazga yuborish"
+      }
+    },
+    "details": {
+      "documentNamePlaceholder": "Masalan: Olmazor tumani ... hududining batafsil rejalashtirish loyihasi",
+      "decisionNumberPlaceholder": "Masalan: 1450-Q",
+      "choose": "Tanlang",
+      "deadline": "Markazga yuborish muddati: {{date}}",
+      "deadlinePassed": "Yuborish muddati o'tgan ({{date}}). Ariza baribir qabul qilinadi, lekin kechikish qayd etiladi."
+    },
+    "files": {
+      "intro": "Uchala fayl majburiy. Yuklangan: {{done}} / {{total}}. Fayl tanlanishi bilan saqlanadi.",
+      "dropHint": "Faylni shu yerga tashlang yoki tanlang",
+      "maxSize": "{{max}} MB gacha",
+      "choose": "Fayl tanlash",
+      "replace": "Almashtirish",
+      "remove": "O'chirish",
+      "download": "Yuklab olish",
+      "missing": "Yuklanmagan"
+    },
+    "review": {
+      "missingTitle_one": "Yuborish uchun {{count}} ta band yetishmaydi",
+      "missingTitle_other": "Yuborish uchun {{count}} ta band yetishmaydi",
+      "fix": "To'ldirish",
+      "ready": "Ariza to'liq yuborilgach, Markaz 3 ish kuni ichida ko'rib chiqadi.",
+      "late": "Hujjat tasdiqlanganiga 10 ish kunidan oshdi (muddat {{date}} edi). Kechikish arizada qayd etiladi.",
+      "submitted": "{{number}} arizasi Markazga yuborildi"
+    }
+  },
+  "fileKinds": {
+    "MAIN_DRAWING": "Asosiy chizma",
+    "EXPLANATORY_NOTE": "Tushuntirish xati",
+    "APPROVAL_DOCUMENT": "Tasdiqlovchi hujjat"
+  },
+  "fileErrors": {
+    "FILE_TYPE_NOT_ALLOWED": "Bu turdagi fayl qabul qilinmaydi. Ruxsat etilgan: {{extensions}}",
+    "FILE_TOO_LARGE": "Fayl hajmi {{max}} MB dan oshmasligi kerak",
+    "FILE_EMPTY": "Fayl bo'sh",
+    "APPLICATION_NOT_EDITABLE": "Ariza yuborilgan — fayllarni o'zgartirib bo'lmaydi",
+    "UPLOAD_FAILED": "Faylni yuklab bo'lmadi. Qayta urinib ko'ring"
+  },
+  "boundary": {
+    "intro": "Loyiha hududi chegarasini xaritada chizing yoki GeoJSON faylidan yuklang (WGS-84).",
+    "import": "GeoJSON yuklash",
+    "draw": "Chegara chizish",
+    "drawMore": "Yana qism qo'shish",
+    "clear": "Tozalash",
+    "undo": "Oxirgi nuqtani bekor qilish",
+    "drawHint": "Nuqtalarni bosib chizing, ikki marta bosib yakunlang",
+    "editHint": "Tahrirlash uchun chegarani bosing: nuqtalarni suring, Delete — tanlanganini o'chirish",
+    "area": "Maydoni",
+    "ha": "ga",
+    "parts": "Qismlar soni",
+    "errors": {
+      "INVALID_JSON": "Fayl JSON formatida emas",
+      "NO_POLYGON": "Faylda poligon (Polygon yoki MultiPolygon) topilmadi",
+      "NOT_WGS84": "Koordinatalar WGS-84 (gradus) da emas. Faylni EPSG:4326 ga o'tkazib, qayta yuklang",
+      "OUTSIDE_UZBEKISTAN": "Chegara O'zbekiston hududidan tashqarida. Koordinatalar tartibini (uzunlik, kenglik) tekshiring",
+      "INVALID_RING": "Poligon halqasi noto'g'ri: kamida 3 ta nuqta bo'lishi kerak"
+    }
+  },
+  "missing": {
+    "DOCUMENT_NAME": "Hujjat nomi",
+    "DOCUMENT_TYPE": "Hujjat turi",
+    "SOATO": "Hudud (SOATO)",
+    "APPROVED_AT": "Tasdiqlangan sana",
+    "DECISION_NUMBER": "Qaror raqami",
+    "FILE_MAIN_DRAWING": "Asosiy chizma",
+    "FILE_EXPLANATORY_NOTE": "Tushuntirish xati",
+    "FILE_APPROVAL_DOCUMENT": "Tasdiqlovchi hujjat",
+    "BOUNDARY": "Loyiha chegarasi"
+  },
+  "historyActions": {
+    "CREATE": "Qoralama yaratildi",
+    "SUBMIT": "Markazga yuborildi",
+    "ACCEPT": "Markaz qabul qildi, GIS tekshiruviga yuborildi",
+    "RETURN": "Tashkilotga qaytarildi",
+    "GIS_APPROVE": "GIS mutaxassisi tasdiqladi",
+    "GIS_RETURN": "GIS mutaxassisi Markazga qaytardi",
+    "PUBLISH": "Bazaga yuklandi"
+  },
+  "actions": {
+    "comment": "Izoh",
+    "optional": "ixtiyoriy",
+    "commentRequiredHint": "Nimani tuzatish kerakligini aniq yozing",
+    "done": "Bajarildi",
+    "SUBMIT": {
+      "title": "Arizani yuborish",
+      "text": "{{number}} arizasi Markazga yuboriladi. Yuborilgandan keyin uni tahrirlab bo'lmaydi.",
+      "confirm": "Markazga yuborish"
+    },
+    "ACCEPT": {
+      "title": "Arizani qabul qilish",
+      "text": "{{number}} arizasi qabul qilinadi, hujjatga ID beriladi va ariza GIS tekshiruviga yuboriladi.",
+      "confirm": "Qabul qilish"
+    },
+    "RETURN": {
+      "title": "Tashkilotga qaytarish",
+      "text": "{{number}} arizasi tuzatish uchun loyiha tashkilotiga qaytariladi.",
+      "confirm": "Qaytarish"
+    },
+    "GIS_APPROVE": {
+      "title": "Fazoviy ma'lumotlarni tasdiqlash",
+      "text": "{{number}} arizasi tasdiqlanib, Markazga yuklash uchun yuboriladi.",
+      "confirm": "Tasdiqlash"
+    },
+    "GIS_RETURN": {
+      "title": "Markazga qaytarish",
+      "text": "{{number}} arizasidagi kamchiliklar bilan Markazga qaytariladi.",
+      "confirm": "Markazga qaytarish"
+    },
+    "PUBLISH": {
+      "title": "Bazaga yuklash",
+      "text": "{{number}} arizasi ma'lumotlari yagona bazaga yoziladi.",
+      "confirm": "Yuklash"
+    }
+  }
+}

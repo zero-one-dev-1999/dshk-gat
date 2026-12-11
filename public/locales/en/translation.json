@@ -1,0 +1,399 @@
+{
+  "app": {
+    "name": "DSHK-GAT",
+    "fullName": "State Urban Planning Geoinformation System",
+    "tagline": "Intake, review and publication of urban planning documents in a single database"
+  },
+  "common": {
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Retry",
+    "toHome": "Go to home",
+    "search": "Search...",
+    "noData": "Nothing found",
+    "demo": "Demo"
+  },
+  "nav": {
+    "main": "Main",
+    "admin": "Administration",
+    "dashboard": "Home",
+    "applications": "Applications",
+    "employees": "Employees",
+    "organizations": "Organizations",
+    "references": "References",
+    "notifications": "Notifications",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu"
+  },
+  "roles": {
+    "SYSTEM_ADMIN": "System administrator",
+    "CENTER_SPECIALIST": "Center specialist",
+    "GIS_SPECIALIST": "GIS specialist",
+    "ORG_ADMIN": "Organization administrator",
+    "ORG_EMPLOYEE": "Organization employee"
+  },
+  "status": {
+    "DRAFT": "Draft",
+    "SUBMITTED": "Under Center review",
+    "RETURNED": "Returned for corrections",
+    "IN_GIS": "GIS check",
+    "GIS_RETURNED": "Returned by GIS",
+    "APPROVED": "Ready to publish",
+    "PUBLISHED": "Published"
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Enter your username and password",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "logout": "Sign out",
+    "oneIdNote": "In production, sign-in goes through OneID or a digital signature.",
+    "demoTitle": "Demo accounts",
+    "demoHint": "No backend yet — data is stored in your browser. Pick an account to fill the form.",
+    "resetDemo": "Reset demo data",
+    "resetDemoDone": "Demo data has been reset"
+  },
+  "validation": {
+    "required": "Required field",
+    "tooLong": "Too long",
+    "FUTURE_DATE": "The date can't be in the future",
+    "INVALID_DATE": "Invalid date",
+    "UNKNOWN_DOCUMENT_TYPE": "Unknown document type",
+    "UNKNOWN_SOATO": "Unknown area code"
+  },
+  "errors": {
+    "title": "Error",
+    "INVALID_CREDENTIALS": "Wrong username or password",
+    "USER_BLOCKED": "This user is blocked. Contact your organization administrator",
+    "VALIDATION_FAILED": "Some fields are filled in incorrectly",
+    "UNAUTHORIZED": "Your session has ended, please sign in again",
+    "TOKEN_EXPIRED": "Your session has ended, please sign in again",
+    "NETWORK": "Cannot reach the server. Check your connection",
+    "UNKNOWN": "Something went wrong",
+    "status": "Error code: {{status}}",
+    "boundaryTitle": "Something went wrong on this page",
+    "boundaryHint": "Try reloading the page. If it happens again, contact the administrator.",
+    "forbiddenTitle": "No access",
+    "forbiddenHint": "This section is not available for your role.",
+    "notFoundTitle": "Page not found",
+    "notFoundHint": "The address is wrong or the page was removed.",
+    "NOT_FOUND": "Not found",
+    "FORBIDDEN": "You don't have permission for this action",
+    "COMMENT_REQUIRED": "A comment is required",
+    "SUBMIT_INCOMPLETE": "The application is incomplete",
+    "APPLICATION_NOT_EDITABLE": "The application has been submitted and can't be edited",
+    "APPLICATION_NOT_DELETABLE": "Only a draft that was never submitted can be deleted",
+    "INVALID_TRANSITION": "The application status has changed. Reload the page"
+  },
+  "header": {
+    "language": "Language",
+    "notifications": "Notifications",
+    "userMenu": "User menu"
+  },
+  "dashboard": {
+    "greeting": "Welcome, {{name}}",
+    "process": "Application process",
+    "processHint": "How an approved urban planning document gets into the database",
+    "yourStep": "Your step",
+    "deadline": "{{days}} working days",
+    "quickActions": "Quick actions",
+    "steps": {
+      "submit": {
+        "title": "Submit",
+        "who": "Design organization",
+        "text": "Document details, files and the area boundary (GeoJSON)"
+      },
+      "review": {
+        "title": "Review",
+        "who": "Center",
+        "text": "The application is accepted and the document gets an ID, or it is returned with a reason"
+      },
+      "gis": {
+        "title": "Check and 2D/3D",
+        "who": "GIS specialist",
+        "text": "Spatial check, 2D/3D objects, approve or return"
+      },
+      "publish": {
+        "title": "Publish",
+        "who": "Center",
+        "text": "The data is written to the unified database"
+      }
+    },
+    "actions": {
+      "newApplication": {
+        "title": "New application",
+        "text": "Submit an approved document"
+      },
+      "applications": {
+        "title": "Applications",
+        "text": "Track statuses and deadlines"
+      },
+      "review": {
+        "title": "Review queue",
+        "text": "Applications sent to the Center"
+      },
+      "gis": {
+        "title": "GIS queue",
+        "text": "Applications waiting for the check"
+      },
+      "employees": {
+        "title": "Employees",
+        "text": "Add employees and assign roles"
+      },
+      "organizations": {
+        "title": "Organizations",
+        "text": "Design organizations and their admins"
+      },
+      "references": {
+        "title": "References",
+        "text": "Document types, SOATO, layer requirements"
+      }
+    }
+  },
+  "references": {
+    "title": "References",
+    "subtitle": "Classifiers from the normative documents: Annex 2 (Requirements) and Annex 3 (ID rules)",
+    "tabs": {
+      "documentTypes": "Document types",
+      "soato": "Areas (SOATO)",
+      "layers": "Layer requirements"
+    },
+    "code": "Code",
+    "name": "Name",
+    "legalBasis": "Legal basis",
+    "level": "Level",
+    "levels": {
+      "REGION": "Region",
+      "DISTRICT": "District",
+      "CITY": "City"
+    },
+    "idFormat": "Document ID format",
+    "idFormatHint": "The system assigns the ID automatically and it never changes. A new edition gets a new ID; the old one is archived.",
+    "soatoNote": "Sample list: region codes are exact, district codes are approximate. The real classifier will come from the backend.",
+    "coordinateSystem": "Coordinate system",
+    "commonFields": "Common fields",
+    "commonFieldsHint": "Required in every layer (table 1)",
+    "fields": "Fields",
+    "fieldName": "Field",
+    "alias": "Description",
+    "type": "Type",
+    "domain": "Allowed values",
+    "noFields": "Not defined yet",
+    "sourceNote": "Inconsistency in the source",
+    "source": "Source",
+    "geometry": {
+      "Point": "Point",
+      "Polyline": "Line",
+      "Polygon": "Polygon",
+      "Table": "Table"
+    },
+    "groups": {
+      "MAIN": "Main",
+      "TRANSPORT": "Transport",
+      "ENGINEERING": "Utility networks",
+      "GEOLOGY": "Geology",
+      "ENVIRONMENT": "Environment"
+    }
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "employees": "The organization administrator adds employees, assigns roles and blocks them.",
+    "organizations": "Register design organizations and give each one an administrator account.",
+    "notifications": "Messages about status changes and approaching deadlines will appear here."
+  },
+  "applications": {
+    "title": "Applications",
+    "subtitle": "Applications to publish urban planning documents to the database",
+    "new": "New application",
+    "searchPlaceholder": "Number, document name or decision number",
+    "allStatuses": "All statuses",
+    "total_one": "Total: {{count}}",
+    "total_other": "Total: {{count}}",
+    "number": "Application",
+    "document": "Document",
+    "status": "Status",
+    "deadline": "Deadline",
+    "updatedAt": "Updated",
+    "untitled": "Untitled draft",
+    "emptyTitle": "No applications yet",
+    "emptyHint": "Create an application to publish an approved urban planning document to the database.",
+    "emptyFiltered": "Try a different search or status filter.",
+    "fields": {
+      "documentName": "Document name",
+      "documentTypeCode": "Document type",
+      "soatoCode": "Area (SOATO)",
+      "approvedAt": "Approval date",
+      "decisionNumber": "Decision number"
+    },
+    "organization": "Organization",
+    "createdBy": "Created by",
+    "history": "History",
+    "notFound": "Application not found",
+    "notFoundHint": "It was deleted or you don't have access to it.",
+    "backToList": "All applications",
+    "delete": "Delete",
+    "deleteTitle": "Delete this draft?",
+    "deleteText": "Draft {{number}} and its uploaded files will be deleted permanently.",
+    "deleted": "Draft {{number}} deleted",
+    "continue": "Continue filling in",
+    "editAndSubmit": "Edit and submit",
+    "returnReason": "Reason for return — {{who}}, {{org}}",
+    "documentIdAssigned": "Document identifier:"
+  },
+  "holder": {
+    "ORGANIZATION": "Now with the design organization",
+    "CENTER": "Now with the Center",
+    "GIS": "Now with the GIS specialist"
+  },
+  "deadline": {
+    "left_one": "{{count}} working day left",
+    "left_other": "{{count}} working days left",
+    "today": "Due today",
+    "overdue_one": "{{count}} working day overdue",
+    "overdue_other": "{{count}} working days overdue"
+  },
+  "wizard": {
+    "newHint": "Enter the document details. The draft is saved, so you can come back any time.",
+    "editTitle": "Application {{number}}",
+    "draftCreated": "Draft {{number}} created",
+    "createAndNext": "Create draft and continue",
+    "saveAndNext": "Save and continue",
+    "next": "Next",
+    "back": "Back",
+    "steps": {
+      "details": {
+        "title": "Document details",
+        "hint": "Name, type, area, decision"
+      },
+      "files": {
+        "title": "Files",
+        "hint": "Drawing, explanatory note, decision"
+      },
+      "boundary": {
+        "title": "Boundary",
+        "hint": "Draw on the map or GeoJSON"
+      },
+      "review": {
+        "title": "Review and submit",
+        "hint": "Send to the Center"
+      }
+    },
+    "details": {
+      "documentNamePlaceholder": "E.g. Detailed planning project for ... in Olmazor district",
+      "decisionNumberPlaceholder": "E.g. 1450-Q",
+      "choose": "Choose",
+      "deadline": "Submit to the Center by {{date}}",
+      "deadlinePassed": "The submission deadline has passed ({{date}}). The application is still accepted, but the delay is recorded."
+    },
+    "files": {
+      "intro": "All three files are required. Uploaded: {{done}} / {{total}}. A file is saved as soon as you pick it.",
+      "dropHint": "Drop a file here or choose one",
+      "maxSize": "up to {{max}} MB",
+      "choose": "Choose file",
+      "replace": "Replace",
+      "remove": "Remove",
+      "download": "Download",
+      "missing": "Not uploaded"
+    },
+    "review": {
+      "missingTitle_one": "{{count}} item is missing before you can submit",
+      "missingTitle_other": "{{count}} items are missing before you can submit",
+      "fix": "Fill in",
+      "ready": "The application is complete. Once submitted, the Center reviews it within 3 working days.",
+      "late": "More than 10 working days have passed since approval (the deadline was {{date}}). The delay will be recorded.",
+      "submitted": "Application {{number}} sent to the Center"
+    }
+  },
+  "fileKinds": {
+    "MAIN_DRAWING": "Main drawing",
+    "EXPLANATORY_NOTE": "Explanatory note",
+    "APPROVAL_DOCUMENT": "Approval document"
+  },
+  "fileErrors": {
+    "FILE_TYPE_NOT_ALLOWED": "This file type is not accepted. Allowed: {{extensions}}",
+    "FILE_TOO_LARGE": "The file must be {{max}} MB or smaller",
+    "FILE_EMPTY": "The file is empty",
+    "APPLICATION_NOT_EDITABLE": "The application has been submitted, so its files can't be changed",
+    "UPLOAD_FAILED": "Upload failed. Please try again"
+  },
+  "boundary": {
+    "intro": "Draw the project boundary on the map or load it from a GeoJSON file (WGS-84).",
+    "import": "Load GeoJSON",
+    "draw": "Draw boundary",
+    "drawMore": "Add another part",
+    "clear": "Clear",
+    "undo": "Undo last point",
+    "drawHint": "Click to add points, double-click to finish",
+    "editHint": "Click the boundary to edit it: drag vertices, press Delete to remove the selection",
+    "area": "Area",
+    "ha": "ha",
+    "parts": "Parts",
+    "errors": {
+      "INVALID_JSON": "The file is not valid JSON",
+      "NO_POLYGON": "No polygon (Polygon or MultiPolygon) found in the file",
+      "NOT_WGS84": "Coordinates are not in WGS-84 degrees. Reproject the file to EPSG:4326 and load it again",
+      "OUTSIDE_UZBEKISTAN": "The boundary is outside Uzbekistan. Check the coordinate order (longitude, latitude)",
+      "INVALID_RING": "Invalid polygon ring: at least 3 points are needed"
+    }
+  },
+  "missing": {
+    "DOCUMENT_NAME": "Document name",
+    "DOCUMENT_TYPE": "Document type",
+    "SOATO": "Area (SOATO)",
+    "APPROVED_AT": "Approval date",
+    "DECISION_NUMBER": "Decision number",
+    "FILE_MAIN_DRAWING": "Main drawing",
+    "FILE_EXPLANATORY_NOTE": "Explanatory note",
+    "FILE_APPROVAL_DOCUMENT": "Approval document",
+    "BOUNDARY": "Project boundary"
+  },
+  "historyActions": {
+    "CREATE": "Draft created",
+    "SUBMIT": "Sent to the Center",
+    "ACCEPT": "Accepted by the Center and sent for the GIS check",
+    "RETURN": "Returned to the organization",
+    "GIS_APPROVE": "Approved by the GIS specialist",
+    "GIS_RETURN": "Returned to the Center by the GIS specialist",
+    "PUBLISH": "Published to the database"
+  },
+  "actions": {
+    "comment": "Comment",
+    "optional": "optional",
+    "commentRequiredHint": "Say exactly what needs to be fixed",
+    "done": "Done",
+    "SUBMIT": {
+      "title": "Submit application",
+      "text": "Application {{number}} will be sent to the Center. After that it can't be edited.",
+      "confirm": "Send to the Center"
+    },
+    "ACCEPT": {
+      "title": "Accept application",
+      "text": "Application {{number}} will be accepted, the document will get an ID, and the application will go to the GIS check.",
+      "confirm": "Accept"
+    },
+    "RETURN": {
+      "title": "Return to the organization",
+      "text": "Application {{number}} will be returned to the design organization for corrections.",
+      "confirm": "Return"
+    },
+    "GIS_APPROVE": {
+      "title": "Approve spatial data",
+      "text": "Application {{number}} will be approved and sent to the Center for publishing.",
+      "confirm": "Approve"
+    },
+    "GIS_RETURN": {
+      "title": "Return to the Center",
+      "text": "Application {{number}} will be returned to the Center with remarks.",
+      "confirm": "Return to the Center"
+    },
+    "PUBLISH": {
+      "title": "Publish to the database",
+      "text": "The data of application {{number}} will be written to the unified database.",
+      "confirm": "Publish"
+    }
+  }
+}

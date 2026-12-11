@@ -1,0 +1,19 @@
+/** Barcha sahifa manzillari — havolalar faqat shu yerdan olinadi */
+export const paths = {
+  signIn: '/sign-in',
+  dashboard: '/',
+  applications: '/applications',
+  applicationNew: '/applications/new',
+  applicationDetail: '/applications/:id',
+  applicationEdit: '/applications/:id/edit',
+  employees: '/employees',
+  organizations: '/organizations',
+  references: '/references',
+  notifications: '/notifications',
+} as const
+
+export const applicationPath = (id: string) => paths.applicationDetail.replace(':id', id)
+
+/** Usta qadamlari 1–4; qadam URL'da — sahifa yangilansa ham o'sha joyda qoladi */
+export const applicationEditPath = (id: string, step?: number) =>
+  paths.applicationEdit.replace(':id', id) + (step ? `?step=${step}` : '')
