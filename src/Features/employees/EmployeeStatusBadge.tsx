@@ -7,6 +7,7 @@ import { cn } from '@/Lib/utils'
 const TONE: Record<EmployeeStatus, { badge: string; dot: string }> = {
   PENDING: { badge: 'bg-status-center/12 text-status-center border-status-center/30', dot: 'bg-status-center' },
   ACTIVE: { badge: 'bg-status-ready/12 text-status-ready border-status-ready/30', dot: 'bg-status-ready' },
+  DEACTIVATED: { badge: 'bg-muted text-muted-foreground border-border', dot: 'bg-muted-foreground' },
   REJECTED: {
     badge: 'bg-status-returned/12 text-status-returned border-status-returned/30',
     dot: 'bg-status-returned',

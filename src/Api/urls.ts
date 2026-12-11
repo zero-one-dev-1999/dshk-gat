@@ -34,3 +34,7 @@ export const employeeDecisionUrl = (id: string) => `${employeeUrl(id)}/decision`
 
 // Tashkilotlar
 export const ORGANIZATIONS_URL = '/organizations'
+export const organizationUrl = (id: string) => `${ORGANIZATIONS_URL}/${id}`
+export const organizationBlockUrl = (id: string) => `${organizationUrl(id)}/block`
+export const organizationUnblockUrl = (id: string) => `${organizationUrl(id)}/unblock`
+export const organizationAdminUrl = (id: string) => `${organizationUrl(id)}/admin`

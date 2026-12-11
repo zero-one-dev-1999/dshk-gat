@@ -1,4 +1,13 @@
-import { ArrowLeft, ClipboardCheck, FileX2, Fingerprint, MessageSquareWarning, Pencil, Trash2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  ClipboardCheck,
+  FileX2,
+  Fingerprint,
+  MessageSquareWarning,
+  Pencil,
+  ShieldAlert,
+  Trash2,
+} from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -33,6 +42,7 @@ import FilesList from '@/Features/applications/FilesList'
 import HistoryTimeline from '@/Features/applications/HistoryTimeline'
 import ReturnReasonList from '@/Features/applications/ReturnReasonList'
 import StatusBadge from '@/Features/applications/StatusBadge'
+import { formatDate } from '@/Lib/format'
 import { applicationEditPath, paths, reviewPath } from '@/Routes/paths'
 
 const BoundaryMap = lazy(() => import('@/Features/map/BoundaryMap'))
@@ -73,6 +83,7 @@ export default function ApplicationDetailPage() {
   const lastReturn = [...app.history].reverse().find((h) => h.action === 'RETURN' || h.action === 'GIS_RETURN')
   const showReturn = lastReturn && (app.status === 'RETURNED' || app.status === 'GIS_RETURNED')
   const missingCount = missingForSubmit(app).length
+  const lastBlock = app.status === 'BLOCKED' ? [...app.history].reverse().find((h) => h.action === 'BLOCK') : undefined
 
   const onDelete = () =>
     remove.mutate(app.id, {
@@ -157,6 +168,23 @@ export default function ApplicationDetailPage() {
             </p>
             <ReturnReasonList reasons={lastReturn.reasons} className="py-1" />
             <p className="whitespace-pre-line">{lastReturn.comment}</p>
+          </div>
+        </div>
+      )}
+
+      {lastBlock && (
+        <div className="mb-6 flex gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4">
+          <ShieldAlert className="mt-0.5 size-5 shrink-0 text-destructive" />
+          <div className="space-y-1 text-sm">
+            <p className="font-medium">
+              {t('applications.blockedBanner', { date: formatDate(lastBlock.at), who: lastBlock.by.fullName })}
+            </p>
+            <p className="whitespace-pre-line">{lastBlock.comment}</p>
+            {app.statusBeforeBlock && (
+              <p className="text-muted-foreground">
+                {t('applications.blockedResume', { status: t(`status.${app.statusBeforeBlock}`) })}
+              </p>
+            )}
           </div>
         </div>
       )}

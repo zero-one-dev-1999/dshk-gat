@@ -26,6 +26,8 @@ const PEOPLE = {
   markaz: { id: 'u-markaz', fullName: 'Dilnoza Ergasheva', organizationName: orgName(CENTER_ORG_ID) },
   gis: { id: 'u-gis', fullName: 'Jasur Nazarov', organizationName: orgName(CENTER_ORG_ID) },
   hudud: { id: 'u-hudud', fullName: 'Sardor Tursunov', organizationName: orgName('org-hududloyiha') },
+  qurilish: { id: 'u-qurilish', fullName: 'Otabek Xolmatov', organizationName: orgName('org-qurilish') },
+  admin: { id: 'u-admin', fullName: 'Rustam Karimov', organizationName: orgName(CENTER_ORG_ID) },
 }
 
 /** Markaz atrofida noto'g'ri olti burchak — haqiqiy chegaraga o'xshash bo'lsin */
@@ -84,6 +86,7 @@ interface SeedInput {
   fileKinds: FileKind[]
   steps: Step[]
   documentId?: string
+  statusBeforeBlock?: ApplicationStatus
 }
 
 function app(s: SeedInput): Application {
@@ -107,6 +110,7 @@ function app(s: SeedInput): Application {
     createdAt: h[0].at,
     updatedAt: last.at,
     statusChangedAt: last.at,
+    statusBeforeBlock: s.statusBeforeBlock ?? null,
     history: h,
   }
 }
@@ -272,6 +276,32 @@ export const SEED_APPLICATIONS: Application[] = [
       ['SUBMIT', 'SUBMITTED', 'hudud', '2026-11-13T10:00:00Z', null],
       ['ACCEPT', 'IN_GIS', 'markaz', '2026-11-17T09:30:00Z', null],
       ['GIS_APPROVE', 'APPROVED', 'gis', '2026-12-10T15:05:00Z', null],
+    ],
+  }),
+  // Tashkiloti bloklangan — Markaz navbatidan chiqib, BLOCKED da turibdi
+  app({
+    id: 'app-0009',
+    number: 'A-2026-0009',
+    orgId: 'org-qurilish',
+    author: 'qurilish',
+    documentName: 'Samarqand shahri Registon ansambli atrofi hududining batafsil rejalashtirish loyihasi',
+    documentTypeCode: 'БР',
+    soatoCode: '1718',
+    approvedAt: '2026-11-25',
+    decisionNumber: '77-Q',
+    boundary: hexagon(66.975, 39.655, 0.006),
+    fileKinds: ALL_FILES,
+    statusBeforeBlock: 'SUBMITTED',
+    steps: [
+      ['CREATE', 'DRAFT', 'qurilish', '2026-11-27T08:00:00Z', null],
+      ['SUBMIT', 'SUBMITTED', 'qurilish', '2026-12-03T09:40:00Z', null],
+      [
+        'BLOCK',
+        'BLOCKED',
+        'admin',
+        '2026-12-05T10:00:00Z',
+        'Tashkilotning shaharsozlik hujjatlarini ishlab chiqish litsenziyasi muddati tugagan (Markaz xati, 05.12.2026).',
+      ],
     ],
   }),
 ]

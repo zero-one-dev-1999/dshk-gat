@@ -10,13 +10,13 @@ import { EMPLOYEE_STATUSES, type Employee, type EmployeeStatus } from '@/Api/emp
 import { useEmployees, useEmployeeStats } from '@/Api/employees/useEmployees'
 import { useOrganizations } from '@/Api/organizations/useOrganizations'
 import EmptyState from '@/Components/common/EmptyState'
+import FilterField from '@/Components/common/FilterField'
 import FilterPopover from '@/Components/common/FilterPopover'
 import PageHeader from '@/Components/common/PageHeader'
 import SearchSelect from '@/Components/common/SearchSelect'
 import { Button } from '@/Components/ui/button'
 import { Card } from '@/Components/ui/card'
 import { Input } from '@/Components/ui/input'
-import { Label } from '@/Components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/Components/ui/table'
 import { Tabs, TabsList, TabsTrigger } from '@/Components/ui/tabs'
 import DeadlineChip from '@/Features/applications/DeadlineChip'
@@ -66,16 +66,17 @@ export default function EmployeesPage() {
     setParam('org', null)
   }
 
-  const searchInput = (id: string) => (
+  // Filtr oynasida tashqi yorliq bilan (labelledBy), sahifada — o'z aria-label'i bilan
+  const searchInput = (labelledBy?: string) => (
     <div className="relative">
       <Search className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
       <Input
-        id={id}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={t('employees.searchPlaceholder')}
-        aria-label={t('employees.searchPlaceholder')}
+        aria-labelledby={labelledBy}
+        aria-label={labelledBy ? undefined : t('employees.searchPlaceholder')}
         className="pl-8"
       />
     </div>
@@ -137,28 +138,26 @@ export default function EmployeesPage() {
         </Tabs>
         {approver ? (
           <FilterPopover activeCount={activeFilters} onReset={resetFilters}>
-            <div className="grid gap-2">
-              <Label htmlFor="filter-q">{t('employees.columns.employee')}</Label>
-              {searchInput('filter-q')}
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="filter-org">{t('employees.columns.organization')}</Label>
-              <SearchSelect
-                id="filter-org"
-                value={organizationId}
-                onChange={(v) => setParam('org', v)}
-                options={(organizations ?? []).map((o) => ({ value: o.id, label: o.name }))}
-                loading={orgsPending}
-                placeholder={t('filters.allOrganizations')}
-                searchPlaceholder={t('filters.searchOrganization')}
-                emptyText={t('common.noData')}
-                clearLabel={t('filters.clear')}
-              />
-            </div>
+            <FilterField label={t('employees.columns.employee')}>{(id) => searchInput(id)}</FilterField>
+            <FilterField label={t('employees.columns.organization')}>
+              {(id) => (
+                <SearchSelect
+                  labelledBy={id}
+                  value={organizationId}
+                  onChange={(v) => setParam('org', v)}
+                  options={(organizations ?? []).map((o) => ({ value: o.id, label: o.name }))}
+                  loading={orgsPending}
+                  placeholder={t('filters.allOrganizations')}
+                  searchPlaceholder={t('filters.searchOrganization')}
+                  emptyText={t('common.noData')}
+                  clearLabel={t('filters.clear')}
+                />
+              )}
+            </FilterField>
           </FilterPopover>
         ) : (
           // Tashkilot admini faqat o'z xodimlarini ko'radi — tashkilot filtri yo'q, qidiruv ochiq turadi
-          <div className="w-full sm:w-72">{searchInput('employee-search')}</div>
+          <div className="w-full sm:w-72">{searchInput()}</div>
         )}
       </div>
 

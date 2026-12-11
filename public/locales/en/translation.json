@@ -41,7 +41,8 @@
     "IN_GIS": "GIS check",
     "GIS_RETURNED": "Returned by GIS",
     "APPROVED": "Ready to publish",
-    "PUBLISHED": "Published"
+    "PUBLISHED": "Published",
+    "BLOCKED": "Blocked"
   },
   "auth": {
     "title": "Sign in",
@@ -69,7 +70,9 @@
     "INVALID_EMAIL": "Invalid email address",
     "INVALID_USERNAME": "Username: 3–32 characters, lowercase Latin letters, digits, . _ -; starts with a letter",
     "WEAK_PASSWORD": "Password must be at least 8 characters with letters and digits",
-    "USERNAME_TAKEN": "This username is taken"
+    "USERNAME_TAKEN": "This username is taken",
+    "INVALID_TIN": "TIN must be 9 digits",
+    "TIN_TAKEN": "An organization with this TIN is already registered"
   },
   "errors": {
     "title": "Error",
@@ -98,7 +101,9 @@
     "USER_PENDING": "Your account has not been approved by the Center yet. Approval takes up to 2 working days",
     "USER_REJECTED": "Your account was rejected by the Center. Contact your organization administrator",
     "USERNAME_TAKEN": "This username is taken",
-    "EMPLOYEE_NOT_EDITABLE": "An active employee's details cannot be changed here"
+    "EMPLOYEE_NOT_EDITABLE": "An active employee's details cannot be changed here",
+    "TIN_TAKEN": "An organization with this TIN is already registered",
+    "EMPLOYEE_NOT_ELIGIBLE": "This employee cannot be made administrator: they are not an active employee of the organization"
   },
   "header": {
     "language": "Language",
@@ -216,7 +221,6 @@
   },
   "placeholder": {
     "title": "Coming soon",
-    "organizations": "Register design organizations and give each one an administrator account.",
     "notifications": "Messages about status changes and approaching deadlines will appear here."
   },
   "applications": {
@@ -256,7 +260,9 @@
     "continue": "Continue filling in",
     "editAndSubmit": "Edit and submit",
     "returnReason": "Reason for return — {{who}}, {{org}}",
-    "documentIdAssigned": "Document identifier:"
+    "documentIdAssigned": "Document identifier:",
+    "blockedBanner": "The organization was blocked on {{date}} ({{who}}). The application is suspended.",
+    "blockedResume": "Once unblocked, the application returns to \"{{status}}\"."
   },
   "holder": {
     "ORGANIZATION": "Now with the design organization",
@@ -376,7 +382,9 @@
     "RETURN": "Returned to the organization",
     "GIS_APPROVE": "Approved by the GIS specialist",
     "GIS_RETURN": "Returned to the Center by the GIS specialist",
-    "PUBLISH": "Published to the database"
+    "PUBLISH": "Published to the database",
+    "BLOCK": "Organization blocked — application suspended",
+    "UNBLOCK": "Organization unblocked — application resumed"
   },
   "actions": {
     "comment": "Comment",
@@ -507,12 +515,14 @@
       "ALL": "All",
       "PENDING": "Awaiting approval",
       "ACTIVE": "Active",
-      "REJECTED": "Rejected"
+      "REJECTED": "Rejected",
+      "DEACTIVATED": "Deactivated"
     },
     "status": {
       "PENDING": "Awaiting approval",
       "ACTIVE": "Active",
-      "REJECTED": "Rejected"
+      "REJECTED": "Rejected",
+      "DEACTIVATED": "Deactivated"
     },
     "columns": {
       "employee": "Employee",
@@ -525,7 +535,8 @@
       "ALL": "No employees added yet",
       "PENDING": "No employees awaiting approval",
       "ACTIVE": "No active employees",
-      "REJECTED": "No rejected employees"
+      "REJECTED": "No rejected employees",
+      "DEACTIVATED": "No deactivated accounts"
     },
     "emptyHint": "Add an employee — their details will be sent to the Center for approval.",
     "fields": {
@@ -583,5 +594,91 @@
     "clear": "Clear selection",
     "allOrganizations": "All organizations",
     "searchOrganization": "Type an organization name..."
+  },
+  "organizations": {
+    "title": "Organizations",
+    "subtitle": "Registry of project organizations. The Center registers an organization and gives it one administrator.",
+    "add": "Add organization",
+    "empty": "No organizations registered yet",
+    "emptyHint": "Add an organization and create its administrator.",
+    "edit": "Edit",
+    "noAdmin": "No administrator assigned",
+    "blockedSince": "Blocked since {{date}}",
+    "status": {
+      "ACTIVE": "Active",
+      "BLOCKED": "Blocked"
+    },
+    "columns": {
+      "organization": "Organization",
+      "admin": "Administrator",
+      "employees": "Employees",
+      "applications": "Applications",
+      "status": "Status"
+    },
+    "fields": {
+      "name": "Organization name",
+      "tin": "TIN",
+      "soatoCode": "Territory",
+      "address": "Address",
+      "phone": "Phone",
+      "createdAt": "Registered"
+    },
+    "filters": {
+      "search": "Name or TIN",
+      "searchPlaceholder": "Organization name or TIN",
+      "allRegions": "All territories",
+      "searchRegion": "Type a territory name...",
+      "allStatuses": "All statuses"
+    },
+    "form": {
+      "createTitle": "Register organization",
+      "createText": "Organization details and its administrator. The administrator can sign in right away.",
+      "editTitle": "Edit organization details",
+      "editText": "Replacing the administrator is a separate action in the organization's panel (based on the organization's letter).",
+      "orgSection": "Organization",
+      "adminSection": "Administrator",
+      "adminHint": "An organization has one administrator, who adds its employees.",
+      "adminRoleHint": "Adds employees and sends them to the Center for approval; prepares and submits applications.",
+      "save": "Save",
+      "register": "Register",
+      "created": "Organization registered",
+      "updated": "Organization details saved"
+    },
+    "block": {
+      "open": "Block",
+      "title": "Block organization",
+      "effects": {
+        "employees": "All of the organization's employees are signed out and cannot sign in.",
+        "applications": "Applications in progress are suspended as \"Blocked\" (drafts and uploaded ones are not affected)."
+      },
+      "reason": "Reason for blocking",
+      "reasonHint": "For example: the letter or decision it is based on",
+      "confirm": "Block",
+      "done": "Organization blocked"
+    },
+    "unblock": {
+      "open": "Unblock",
+      "title": "Unblock organization",
+      "effects": {
+        "employees": "Employees can sign in again.",
+        "applications": "Suspended applications return to their previous status, and the stage deadline restarts."
+      },
+      "confirm": "Unblock",
+      "done": "Organization unblocked"
+    },
+    "replaceAdmin": {
+      "open": "Replace",
+      "title": "Replace administrator",
+      "warning": "The current administrator's account ({{name}}) will be deactivated and they will not be able to sign in.",
+      "letter": "Organization's letter",
+      "newAdmin": "New administrator",
+      "modeExisting": "Organization employee",
+      "modeNew": "New person",
+      "chooseEmployee": "Choose an employee",
+      "noCandidates": "The organization has no active employees — choose \"New person\"",
+      "existingHint": "The employee only gets the administrator role; their username and password stay the same.",
+      "confirm": "Replace",
+      "done": "Administrator replaced"
+    }
   }
 }

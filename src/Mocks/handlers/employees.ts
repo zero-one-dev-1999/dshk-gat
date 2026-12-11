@@ -25,7 +25,6 @@ import {
 import type {
   Employee,
   EmployeeDecisionInput,
-  EmployeeDocument,
   EmployeeFields,
   EmployeeStats,
   EmployeeStatus,
@@ -34,6 +33,7 @@ import { EMPLOYEE_STATUSES } from '@/Api/employees/types'
 
 import type { DbOrganization, DbUser } from '../data/seed'
 import { db } from '../db'
+import { employeeDocBlobId, storeEmployeeDocument } from '../lib/employeeDocument'
 import { API, currentUser, problem } from '../lib/http'
 import { permissionsOf } from '../lib/rolePermissions'
 
@@ -65,8 +65,6 @@ function visible(u: DbUser, ctx: Ctx): boolean {
 
 const managesOrg = (u: DbUser, ctx: Ctx) =>
   ctx.permissions.includes('EMPLOYEE_MANAGE') && u.organizationId === ctx.user.organizationId
-
-const docBlobId = (userId: string) => `emp-doc:${userId}`
 
 function toEmployee(u: DbUser, users: DbUser[], orgs: DbOrganization[]): Employee {
   const person = (id: string | null) => {
@@ -160,14 +158,7 @@ async function applyAndSubmit(user: DbUser, input: ParsedForm, ctx: Ctx): Promis
   Object.assign(user, input.fields, { phone: normalizePhone(input.fields.phone)! })
   if (input.password) user.password = input.password
   if (input.document) {
-    const meta: EmployeeDocument = {
-      name: input.document.name,
-      size: input.document.size,
-      mimeType: input.document.type || 'application/octet-stream',
-      uploadedAt: now,
-    }
-    await db.putBlob(docBlobId(user.id), input.document)
-    user.document = meta
+    user.document = await storeEmployeeDocument(user.id, input.document, now)
   }
   user.status = 'PENDING'
   user.submittedAt = now
@@ -298,7 +289,7 @@ export const employeeHandlers = [
     if (!user.document) return problem(404, 'NOT_FOUND')
     // Seed xodimlarning hujjati namunaviy — mazmuni yo'q
     const blob =
-      (await db.getBlob(docBlobId(user.id))) ??
+      (await db.getBlob(employeeDocBlobId(user.id))) ??
       new Blob([`Namunaviy hujjat: ${user.document.name}\nDemo ma'lumot — haqiqiy buyruq mavjud emas.`], {
         type: 'text/plain',
       })

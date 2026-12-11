@@ -34,5 +34,8 @@ export async function currentUser(request: Request): Promise<DbUser | Response> 
   if (!session) return problem(401, 'UNAUTHORIZED')
   if (session.accessExpiresAt < Date.now()) return problem(401, 'TOKEN_EXPIRED')
   const user = (await db.all('users')).find((u) => u.id === session.userId && u.status === 'ACTIVE')
-  return user ?? problem(401, 'UNAUTHORIZED')
+  if (!user) return problem(401, 'UNAUTHORIZED')
+  // Bloklangan tashkilot xodimi — ochiq sessiyasi bo'lsa ham
+  const org = (await db.all('organizations')).find((o) => o.id === user.organizationId)
+  return org?.status === 'BLOCKED' ? problem(401, 'UNAUTHORIZED') : user
 }

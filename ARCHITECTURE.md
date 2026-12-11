@@ -117,6 +117,9 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 - GIS qaytargan ariza avval Markazga boradi.
 - Bosqich muddatlari ish kunida: tashkilot hujjat tasdiqlangach 10 kun ichida yuboradi, Markaz 3 kunda
   ko'rib chiqadi, GIS 5 kunda, Markaz yuklashni 1 kunda bajaradi.
+- Tashkilot bloklansa, jarayondagi arizalari `BLOCKED` ga o'tadi (`statusBeforeBlock` eslab qolinadi; qoralama va
+  yuklanganlar tegilmaydi). Blokdan chiqarilganda oldingi holatga qaytadi va bosqich muddati yangidan boshlanadi.
+  Bu holat amali emas — tarixda `BLOCK` / `UNBLOCK` yozuvi bo'ladi.
 - Qoidalar `Api/applications/applicationRules.ts` da.
 
 ### Hujjat identifikatori (3-ilova)
@@ -172,7 +175,9 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 - Admin kutayotgan yoki rad etilgan xodimni tuzatib qayta yuboradi: qaror o'chadi, muddat yangidan boshlanadi.
 - Sahifa `/employees` ikkala rolga bitta: admin o'z tashkilotini, Markaz loyiha tashkilotlarining xodimlarini
   ko'radi. Qoidalar: `Api/employees/employeeRules.ts` (forma Zod sxemasi ham, mock server ham shundan).
-- Taxmin: login va parolni admin beradi. TZ (B1) bo'yicha ularni Markaz beradi, haqiqiy tizimda — OneID/ERI.
+- Rahbar qarori (2026-12-11, "hozircha"): login va boshlang'ich parolni tashkilot admini beradi (TZ B1 da — Markaz;
+  haqiqiy tizimda — OneID/ERI). Tasdiqlovchi — tizim administratori (`SYSTEM_ADMIN`). Boshqa rolga o'tkazish
+  uchun `Mocks/lib/rolePermissions.ts` da `EMPLOYEE_APPROVE` ni ko'chirish kifoya.
 
 | Metod | Yo'l                                    | Vazifasi                                                                                                 |
 | ----- | --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -188,8 +193,24 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 - Qo'shimcha filtrlar sahifa tepasida emas, filtr tugmasi ortidagi oynada (`FilterPopover`). Tugmadagi
   belgi faol filtrlar sonini ko'rsatadi. Qiymat tanlanishi bilan qo'llanadi va URL'da saqlanadi.
 - Variantlari ko'p ro'yxatlar (tashkilotlar — yuzlab) uchun qidiruvli select: `SearchSelect` (cmdk).
-- `GET /organizations?type=` — filtrlar uchun qisqa ro'yxat; faqat barcha tashkilotlar bilan ishlaydigan
-  ruxsatlarga (`APPLICATION_READ_ALL`, `EMPLOYEE_APPROVE`, `ORGANIZATION_MANAGE`), aks holda 403.
+
+### Tashkilotlar (Nizom 19–25-bandlar, rahbar qarori 2026-12-11)
+
+- Tizim administratori (`ORGANIZATION_MANAGE`) tashkilotni ro'yxatga oladi va bir vaqtda uning **yagona** adminini
+  yaratadi. Bu admin darhol faol — tasdiqni Markazning o'zi bergan.
+- Admin tashkilot xati asosida almashtiriladi: tashkilotning faol xodimi admin qilinadi yoki yangi akkaunt
+  yaratiladi. Xat yangi adminning hujjati sifatida saqlanadi, eski admin `DEACTIVATED` bo'ladi (kira olmaydi).
+- Bloklash sababi majburiy. Bloklangan tashkilot xodimlari kira olmaydi (`USER_BLOCKED`), ochiq sessiyalari
+  yopiladi, arizalari `BLOCKED` holatiga o'tadi (yuqoriga qarang).
+- Qoidalar: `Api/organizations/organizationRules.ts`.
+
+| Metod       | Yo'l                                         | Vazifasi                                                                                            |
+| ----------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| GET         | `/organizations?type=&status=&soatoCode=&q=` | Ro'yxat (admin, hisoblagichlar bilan). Barcha tashkilotlar bilan ishlaydiganlarga, aks holda 403    |
+| POST        | `/organizations`                             | Ro'yxatga olish: maydonlar + `admin`. Band STIR: 409 `TIN_TAKEN`, admin xatolari `admin.*` kalitida |
+| GET / PATCH | `/organizations/:id`                         | O'qish / tahrirlash (nomi arizalardagi nusxada ham yangilanadi)                                     |
+| POST        | `/organizations/:id/block`, `/unblock`       | `{ reason }` (majburiy) / bo'sh                                                                     |
+| POST        | `/organizations/:id/admin`                   | Admin almashtirish (multipart: `mode`, `letter`, `employeeId` yoki yangi shaxs maydonlari)          |
 
 ### Xarita
 

@@ -41,7 +41,8 @@
     "IN_GIS": "GIS tekshiruvida",
     "GIS_RETURNED": "GIS qaytargan",
     "APPROVED": "Yuklashga tayyor",
-    "PUBLISHED": "Bazaga joylangan"
+    "PUBLISHED": "Bazaga joylangan",
+    "BLOCKED": "Bloklangan"
   },
   "auth": {
     "title": "Tizimga kirish",
@@ -69,7 +70,9 @@
     "INVALID_EMAIL": "Elektron pochta noto'g'ri",
     "INVALID_USERNAME": "Login 3–32 belgi: lotin kichik harflari, raqam, . _ -; harf bilan boshlanadi",
     "WEAK_PASSWORD": "Parol kamida 8 belgi, harf va raqamdan iborat bo'lsin",
-    "USERNAME_TAKEN": "Bu login band"
+    "USERNAME_TAKEN": "Bu login band",
+    "INVALID_TIN": "STIR 9 ta raqamdan iborat bo'lishi kerak",
+    "TIN_TAKEN": "Bu STIR bilan tashkilot allaqachon ro'yxatda bor"
   },
   "errors": {
     "title": "Xatolik",
@@ -98,7 +101,9 @@
     "USER_PENDING": "Akkauntingiz hali Markaz tomonidan tasdiqlanmagan. Tasdiqlash 2 ish kuni ichida amalga oshiriladi",
     "USER_REJECTED": "Akkauntingiz Markaz tomonidan rad etilgan. Tashkilot administratoriga murojaat qiling",
     "USERNAME_TAKEN": "Bu login band",
-    "EMPLOYEE_NOT_EDITABLE": "Faol xodim ma'lumotlarini bu yerda o'zgartirib bo'lmaydi"
+    "EMPLOYEE_NOT_EDITABLE": "Faol xodim ma'lumotlarini bu yerda o'zgartirib bo'lmaydi",
+    "TIN_TAKEN": "Bu STIR bilan tashkilot allaqachon ro'yxatda bor",
+    "EMPLOYEE_NOT_ELIGIBLE": "Bu xodimni admin qilib bo'lmaydi: u tashkilotning faol xodimi emas"
   },
   "header": {
     "language": "Til",
@@ -216,7 +221,6 @@
   },
   "placeholder": {
     "title": "Tez orada",
-    "organizations": "Loyiha tashkilotlarini ro'yxatga olish va ularga administrator akkaunti berish.",
     "notifications": "Ariza holati o'zgarganda va muddat yaqinlashganda xabarlar shu yerda ko'rinadi."
   },
   "applications": {
@@ -256,7 +260,9 @@
     "continue": "To'ldirishni davom ettirish",
     "editAndSubmit": "Tahrirlash va yuborish",
     "returnReason": "Qaytarish sababi — {{who}}, {{org}}",
-    "documentIdAssigned": "Hujjat identifikatori:"
+    "documentIdAssigned": "Hujjat identifikatori:",
+    "blockedBanner": "{{date}} kuni tashkilot bloklangan ({{who}}). Ariza to'xtatilgan.",
+    "blockedResume": "Blokdan chiqarilgach ariza \"{{status}}\" holatiga qaytadi."
   },
   "holder": {
     "ORGANIZATION": "Hozir loyiha tashkilotida",
@@ -376,7 +382,9 @@
     "RETURN": "Tashkilotga qaytarildi",
     "GIS_APPROVE": "GIS mutaxassisi tasdiqladi",
     "GIS_RETURN": "GIS mutaxassisi Markazga qaytardi",
-    "PUBLISH": "Bazaga yuklandi"
+    "PUBLISH": "Bazaga yuklandi",
+    "BLOCK": "Tashkilot bloklandi — ariza to'xtatildi",
+    "UNBLOCK": "Tashkilot blokdan chiqarildi — ariza davom etadi"
   },
   "actions": {
     "comment": "Izoh",
@@ -507,12 +515,14 @@
       "ALL": "Barchasi",
       "PENDING": "Tasdiq kutmoqda",
       "ACTIVE": "Faol",
-      "REJECTED": "Rad etilgan"
+      "REJECTED": "Rad etilgan",
+      "DEACTIVATED": "O'chirilgan"
     },
     "status": {
       "PENDING": "Tasdiq kutmoqda",
       "ACTIVE": "Faol",
-      "REJECTED": "Rad etilgan"
+      "REJECTED": "Rad etilgan",
+      "DEACTIVATED": "O'chirilgan"
     },
     "columns": {
       "employee": "Xodim",
@@ -525,7 +535,8 @@
       "ALL": "Hali xodim qo'shilmagan",
       "PENDING": "Tasdiq kutayotgan xodim yo'q",
       "ACTIVE": "Faol xodim yo'q",
-      "REJECTED": "Rad etilgan xodim yo'q"
+      "REJECTED": "Rad etilgan xodim yo'q",
+      "DEACTIVATED": "O'chirilgan akkaunt yo'q"
     },
     "emptyHint": "Xodim qo'shing — ma'lumotlari Markazga tasdiqqa yuboriladi.",
     "fields": {
@@ -583,5 +594,91 @@
     "clear": "Tanlovni bekor qilish",
     "allOrganizations": "Barcha tashkilotlar",
     "searchOrganization": "Tashkilot nomini yozing..."
+  },
+  "organizations": {
+    "title": "Tashkilotlar",
+    "subtitle": "Loyiha tashkilotlari reyestri. Markaz tashkilotni ro'yxatga oladi va unga bitta administrator beradi.",
+    "add": "Tashkilot qo'shish",
+    "empty": "Hali tashkilot ro'yxatga olinmagan",
+    "emptyHint": "Tashkilotni qo'shing va uning administratorini yarating.",
+    "edit": "Tahrirlash",
+    "noAdmin": "Administrator tayinlanmagan",
+    "blockedSince": "{{date}} dan bloklangan",
+    "status": {
+      "ACTIVE": "Faol",
+      "BLOCKED": "Bloklangan"
+    },
+    "columns": {
+      "organization": "Tashkilot",
+      "admin": "Administrator",
+      "employees": "Xodimlar",
+      "applications": "Arizalar",
+      "status": "Holat"
+    },
+    "fields": {
+      "name": "Tashkilot nomi",
+      "tin": "STIR",
+      "soatoCode": "Hudud",
+      "address": "Manzil",
+      "phone": "Telefon",
+      "createdAt": "Ro'yxatga olingan"
+    },
+    "filters": {
+      "search": "Nomi yoki STIR",
+      "searchPlaceholder": "Tashkilot nomi yoki STIR",
+      "allRegions": "Barcha hududlar",
+      "searchRegion": "Hudud nomini yozing...",
+      "allStatuses": "Barcha holatlar"
+    },
+    "form": {
+      "createTitle": "Tashkilotni ro'yxatga olish",
+      "createText": "Tashkilot ma'lumotlari va uning administratori. Administrator darhol tizimga kira oladi.",
+      "editTitle": "Tashkilot ma'lumotlarini tahrirlash",
+      "editText": "Administratorni almashtirish — tashkilot panelidagi alohida amal (tashkilot xati asosida).",
+      "orgSection": "Tashkilot",
+      "adminSection": "Administrator",
+      "adminHint": "Tashkilotda bitta administrator bo'ladi. U o'z xodimlarini qo'shadi.",
+      "adminRoleHint": "Xodimlarni qo'shadi va Markazga tasdiqqa yuboradi, arizalar tayyorlaydi va yuboradi.",
+      "save": "Saqlash",
+      "register": "Ro'yxatga olish",
+      "created": "Tashkilot ro'yxatga olindi",
+      "updated": "Tashkilot ma'lumotlari saqlandi"
+    },
+    "block": {
+      "open": "Bloklash",
+      "title": "Tashkilotni bloklash",
+      "effects": {
+        "employees": "Tashkilotning barcha xodimlari tizimdan chiqariladi va kira olmaydi.",
+        "applications": "Jarayondagi arizalari \"Bloklangan\" holatida to'xtab turadi (qoralama va yuklanganlariga ta'sir qilmaydi)."
+      },
+      "reason": "Bloklash sababi",
+      "reasonHint": "Masalan: asos bo'lgan xat yoki qaror",
+      "confirm": "Bloklash",
+      "done": "Tashkilot bloklandi"
+    },
+    "unblock": {
+      "open": "Blokdan chiqarish",
+      "title": "Tashkilotni blokdan chiqarish",
+      "effects": {
+        "employees": "Xodimlar yana tizimga kira oladi.",
+        "applications": "To'xtatilgan arizalar oldingi holatiga qaytadi, bosqich muddati yangidan boshlanadi."
+      },
+      "confirm": "Blokdan chiqarish",
+      "done": "Tashkilot blokdan chiqarildi"
+    },
+    "replaceAdmin": {
+      "open": "Almashtirish",
+      "title": "Administratorni almashtirish",
+      "warning": "Hozirgi administrator ({{name}}) akkaunti o'chiriladi va u tizimga kira olmaydi.",
+      "letter": "Tashkilot xati",
+      "newAdmin": "Yangi administrator",
+      "modeExisting": "Tashkilot xodimi",
+      "modeNew": "Yangi shaxs",
+      "chooseEmployee": "Xodimni tanlang",
+      "noCandidates": "Tashkilotda faol xodim yo'q — \"Yangi shaxs\" ni tanlang",
+      "existingHint": "Xodim faqat administrator roliga o'tadi, login va paroli o'zgarmaydi.",
+      "confirm": "Almashtirish",
+      "done": "Administrator almashtirildi"
+    }
   }
 }

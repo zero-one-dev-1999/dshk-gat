@@ -8,7 +8,7 @@ import { apiFieldErrors } from '@/Api/apiError'
 import { submissionDeadline } from '@/Api/applications/submissionRules'
 import type { Application } from '@/Api/applications/types'
 import { useCreateApplication, useUpdateApplication } from '@/Api/applications/useApplications'
-import { useDocumentTypes, useSoato } from '@/Api/references/useReferences'
+import { useDocumentTypes } from '@/Api/references/useReferences'
 import RHFInput from '@/Components/common/rhf-elements/RHFInput'
 import RHFSelect, { type SelectOption } from '@/Components/common/rhf-elements/RHFSelect'
 import { Button } from '@/Components/ui/button'
@@ -17,6 +17,7 @@ import { formatDate } from '@/Lib/format'
 import { cn } from '@/Lib/utils'
 import { paths } from '@/Routes/paths'
 
+import { useLookups } from '../useLookups'
 import { detailsSchema, type DetailsValues } from './detailsSchema'
 
 interface StepDetailsProps {
@@ -29,7 +30,7 @@ const todayIso = () => new Date().toLocaleDateString('sv-SE') // YYYY-MM-DD, mah
 export default function StepDetails({ app, onSaved }: StepDetailsProps) {
   const { t } = useTranslation()
   const { data: types } = useDocumentTypes()
-  const { data: soato } = useSoato()
+  const { soatoOptions } = useLookups()
   const create = useCreateApplication()
   const update = useUpdateApplication(app?.id ?? '')
 
@@ -48,15 +49,6 @@ export default function StepDetails({ app, onSaved }: StepDetailsProps) {
   const overdue = !!deadline && deadline < new Date(new Date().toDateString())
 
   const typeOptions: SelectOption[] = (types ?? []).map((d) => ({ value: d.code, label: `${d.code} — ${d.name}` }))
-  // Viloyat sarlavhasi ostida: viloyatning o'zi va uning tuman/shaharlari
-  const soatoOptions: SelectOption[] = (soato ?? [])
-    .filter((u) => u.level === 'REGION')
-    .flatMap((region) => [
-      { value: region.code, label: region.name, group: region.name },
-      ...(soato ?? [])
-        .filter((u) => u.parentCode === region.code)
-        .map((u) => ({ value: u.code, label: `${u.name} (${u.code})`, group: region.name })),
-    ])
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {

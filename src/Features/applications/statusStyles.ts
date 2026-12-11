@@ -9,6 +9,7 @@ export const STATUS_CLASS: Record<ApplicationStatus, string> = {
   GIS_RETURNED: 'bg-status-returned/12 text-status-returned border-status-returned/30',
   APPROVED: 'bg-status-ready/12 text-status-ready border-status-ready/30',
   PUBLISHED: 'bg-status-published/12 text-status-published border-status-published/30',
+  BLOCKED: 'bg-destructive/10 text-destructive border-destructive/30',
 }
 
 export const STATUS_DOT: Record<ApplicationStatus, string> = {
@@ -19,4 +20,5 @@ export const STATUS_DOT: Record<ApplicationStatus, string> = {
   GIS_RETURNED: 'bg-status-returned',
   APPROVED: 'bg-status-ready',
   PUBLISHED: 'bg-status-published',
+  BLOCKED: 'bg-destructive',
 }

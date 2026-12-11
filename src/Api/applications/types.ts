@@ -5,6 +5,8 @@
  *   GIS:       IN_GIS → APPROVED (tasdiq) | GIS_RETURNED (avval Markazga qaytadi)
  *   Markaz:    GIS_RETURNED → IN_GIS (qayta yuborish) | RETURNED (tashkilotga)
  *   Markaz:    APPROVED → PUBLISHED ("Yuklash" — bazaga yozish)
+ *   Tizim administratori tashkilotni bloklasa, uning jarayondagi arizalari BLOCKED ga o'tadi va blokdan
+ *   chiqarilganda oldingi holatiga qaytadi (rahbar qarori 2026-12-11). Holat amali emas — tashkilot bilan birga.
  */
 import type { OrganizationRef } from '@/Api/auth/types'
 
@@ -16,6 +18,7 @@ export const APPLICATION_STATUSES = [
   'GIS_RETURNED',
   'APPROVED',
   'PUBLISHED',
+  'BLOCKED',
 ] as const
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number]
 
@@ -58,8 +61,8 @@ export interface UserRef {
 export interface HistoryEntry {
   id: string
   at: string
-  /** CREATE — qoralama yaratildi; qolganlari holat amallari */
-  action: ApplicationAction | 'CREATE'
+  /** CREATE — qoralama yaratildi; BLOCK/UNBLOCK — tashkilot bloklandi/blokdan chiqarildi; qolganlari holat amallari */
+  action: ApplicationAction | 'CREATE' | 'BLOCK' | 'UNBLOCK'
   fromStatus: ApplicationStatus | null
   toStatus: ApplicationStatus
   by: UserRef & { organizationName: string }
@@ -93,6 +96,8 @@ export interface Application extends ApplicationFields {
   createdAt: string
   updatedAt: string
   statusChangedAt: string
+  /** Faqat BLOCKED da: blokdan chiqarilganda qaytariladigan holat */
+  statusBeforeBlock: ApplicationStatus | null
   history: HistoryEntry[]
 }
 

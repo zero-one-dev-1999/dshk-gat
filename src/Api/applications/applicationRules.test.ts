@@ -8,6 +8,7 @@ import {
   canPerform,
   currentHolder,
   isCommentRequired,
+  isBlockable,
   isEditable,
   isReasonRequired,
   nextStatus,
@@ -95,5 +96,26 @@ describe("ko'rish va tahrirlash huquqi", () => {
     expect(canView(submitted, 'org-center', center)).toBe(true)
     expect(canView(own, 'org-center', center)).toBe(false)
     expect(canEdit(submitted, 'org-center', center)).toBe(false)
+  })
+})
+
+describe('tashkilot bloklanganda', () => {
+  it("faqat jarayondagi arizalar to'xtatiladi", () => {
+    expect(isBlockable('SUBMITTED')).toBe(true)
+    expect(isBlockable('IN_GIS')).toBe(true)
+    expect(isBlockable('RETURNED')).toBe(true)
+    expect(isBlockable('DRAFT')).toBe(false)
+    expect(isBlockable('PUBLISHED')).toBe(false)
+    expect(isBlockable('BLOCKED')).toBe(false)
+  })
+
+  it("bloklangan arizada hech qanday amal yo'q", () => {
+    expect(
+      availableActions('BLOCKED', {
+        roles: [],
+        permissions: ['APPLICATION_REVIEW', 'SPATIAL_REVIEW', 'APPLICATION_PUBLISH', 'APPLICATION_SUBMIT'],
+      }),
+    ).toEqual([])
+    expect(currentHolder('BLOCKED')).toBeNull()
   })
 })

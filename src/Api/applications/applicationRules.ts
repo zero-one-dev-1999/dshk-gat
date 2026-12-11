@@ -77,9 +77,17 @@ export function currentHolder(status: ApplicationStatus): 'ORGANIZATION' | 'CENT
     case 'IN_GIS':
       return 'GIS'
     case 'PUBLISHED':
+    case 'BLOCKED':
       return null
   }
 }
+
+/**
+ * Tashkilot bloklanganda qaysi arizalar to'xtatiladi: jarayondagilari. Qoralama — tashkilotning ichki ishi
+ * (Markaz uni ko'rmaydi, tashkilot esa baribir kira olmaydi), yuklangan — yakunlangan.
+ */
+export const isBlockable = (status: ApplicationStatus) =>
+  status !== 'DRAFT' && status !== 'PUBLISHED' && status !== 'BLOCKED'
 
 /**
  * Bosqich muddatlari (ish kunlarida), Nizom asosida:

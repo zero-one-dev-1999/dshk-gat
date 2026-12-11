@@ -38,7 +38,6 @@ Ishni topshirishdan oldin: `lint`, keyin `typecheck`, keyin `test`, keyin `build
 
 1. Fazoviy qatlamlarni kim yuklaydi? Nizom bo'yicha tashkilot.
 2. Avtomatik tekshiruvdan o'tmagan ariza tashkilotga qaytadimi, GIS topgan xato esa Markazgami?
-3. Xodimni ro'yxatga olish: admin o'zi qo'shadimi yoki Markaz tasdiqlaydimi?
-4. ID'dagi kod kirillda (БР) bo'ladimi yoki lotinda (BR)?
-5. Nizomning 26-bandidagi qo'shimcha maydonlar ixtiyoriymi?
-6. Qaror loyihasi yakuniy variantmi?
+3. ID'dagi kod kirillda (БР) bo'ladimi yoki lotinda (BR)?
+4. Nizomning 26-bandidagi qo'shimcha maydonlar ixtiyoriymi?
+5. Qaror loyihasi yakuniy variantmi?

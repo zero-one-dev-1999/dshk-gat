@@ -226,6 +226,7 @@ export const applicationHandlers = [
       createdAt: now,
       updatedAt: now,
       statusChangedAt: now,
+      statusBeforeBlock: null,
       history: [],
     }
     const errors = applyDraftInput(app, input)

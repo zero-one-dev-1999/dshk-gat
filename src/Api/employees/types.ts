@@ -7,7 +7,8 @@
  */
 import type { OrganizationRef, Role } from '@/Api/auth/types'
 
-export const EMPLOYEE_STATUSES = ['PENDING', 'ACTIVE', 'REJECTED'] as const
+/** DEACTIVATED — tashkilot xati bilan admin almashtirilganda eski admin akkaunti o'chiriladi */
+export const EMPLOYEE_STATUSES = ['PENDING', 'ACTIVE', 'REJECTED', 'DEACTIVATED'] as const
 export type EmployeeStatus = (typeof EMPLOYEE_STATUSES)[number]
 
 /** Xodimning vakolatini tasdiqlovchi hujjat (tayinlash buyrug'i) — Nizomning 20-bandi */

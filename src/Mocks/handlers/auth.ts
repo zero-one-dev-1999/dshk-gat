@@ -35,6 +35,10 @@ export const authHandlers = [
     // Markaz tasdiqlamaguncha (Nizom 21-band) yoki rad etilgan xodim kira olmaydi
     if (user.status === 'PENDING') return problem(403, 'USER_PENDING')
     if (user.status === 'REJECTED') return problem(403, 'USER_REJECTED')
+    if (user.status === 'DEACTIVATED') return problem(403, 'USER_BLOCKED')
+    // Tashkilot bloklansa, uning barcha xodimlari kira olmaydi
+    const org = (await db.all('organizations')).find((o) => o.id === user.organizationId)
+    if (org?.status === 'BLOCKED') return problem(403, 'USER_BLOCKED')
 
     const session = newSession(user.id)
     const sessions = await db.all('sessions')

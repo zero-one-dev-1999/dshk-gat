@@ -12,6 +12,8 @@ export interface SearchSelectOption {
 
 interface SearchSelectProps {
   id?: string
+  /** Tashqi yorliq elementi (FilterField) */
+  labelledBy?: string
   value: string | null
   onChange: (value: string | null) => void
   options: SearchSelectOption[]
@@ -30,6 +32,7 @@ interface SearchSelectProps {
  */
 export default function SearchSelect({
   id,
+  labelledBy,
   value,
   onChange,
   options,
@@ -51,6 +54,7 @@ export default function SearchSelect({
             id={id}
             type="button"
             role="combobox"
+            aria-labelledby={labelledBy}
             aria-expanded={open}
             className={cn(
               'flex h-9 w-full items-center gap-2 rounded-md border border-input bg-transparent px-3 text-left text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30',

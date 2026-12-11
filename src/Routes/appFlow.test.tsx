@@ -248,7 +248,12 @@ describe('ilova oqimi', () => {
 
     expect(await screen.findByRole('button', { name: 'Aziz Rahimov' })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'filters.title' }))
-    await user.click(await screen.findByRole('combobox'))
+    // Yorliqni bosish maydonni faollashtirmaydi — faqat maydonning o'zi
+    const filters = await screen.findByRole('dialog')
+    await user.click(within(filters).getByText('employees.columns.organization'))
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'false')
+    expect(within(filters).getByRole('searchbox')).not.toHaveFocus()
+    await user.click(screen.getByRole('combobox'))
     await user.type(await screen.findByPlaceholderText('filters.searchOrganization'), 'Hudud')
     await user.click(await screen.findByRole('option', { name: /Hududloyiha/ }))
 
@@ -263,5 +268,40 @@ describe('ilova oqimi', () => {
     await user.click(screen.getByRole('button', { name: 'filters.reset' }))
     expect(await screen.findByRole('button', { name: 'Aziz Rahimov' })).toBeInTheDocument()
     expect(router.state.location.search).not.toContain('org=')
+  })
+
+  it("tizim administratori tashkilotni bloklaydi: sababsiz bo'lmaydi, holat darhol o'zgaradi", async () => {
+    const user = userEvent.setup()
+    renderAt(paths.organizations)
+    await signIn('admin', 'Admin@2026')
+
+    await user.click(await screen.findByRole('button', { name: /Hududloyiha/ }))
+    const sheet = await screen.findByRole('dialog')
+    expect(within(sheet).getByText('Sardor Tursunov')).toBeInTheDocument()
+
+    await user.click(within(sheet).getByRole('button', { name: 'organizations.block.open' }))
+    const dialog = await screen.findByRole('dialog', { name: 'organizations.block.title' })
+    await user.click(within(dialog).getByRole('button', { name: 'organizations.block.confirm' }))
+    expect(await within(dialog).findByText('errors.COMMENT_REQUIRED')).toBeInTheDocument()
+    await user.type(within(dialog).getByLabelText(/organizations.block.reason/), 'Litsenziya muddati tugagan')
+    await user.click(within(dialog).getByRole('button', { name: 'organizations.block.confirm' }))
+
+    expect(await within(sheet).findByText('Litsenziya muddati tugagan')).toBeInTheDocument()
+    expect(within(sheet).getByRole('button', { name: 'organizations.unblock.open' })).toBeInTheDocument()
+  })
+
+  it("bloklangan tashkilot xodimi kira olmaydi; Markaz arizada bloklash sababini ko'radi", async () => {
+    renderAt(paths.signIn)
+    await signIn('qurilish', 'Qurilish@2026')
+    expect(await screen.findByText('errors.USER_BLOCKED')).toBeInTheDocument()
+  })
+
+  it("Markaz bloklangan arizada sabab va qaytadigan holatni ko'radi, amal tugmalari yo'q", async () => {
+    renderAt('/applications/app-0009')
+    await signIn('markaz', 'Markaz@2026')
+    expect(await screen.findByText('applications.blockedBanner')).toBeInTheDocument()
+    expect(screen.getAllByText(/litsenziyasi muddati tugagan/).length).toBeGreaterThan(0)
+    expect(screen.getByText('applications.blockedResume')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'review.open' })).not.toBeInTheDocument()
   })
 })
