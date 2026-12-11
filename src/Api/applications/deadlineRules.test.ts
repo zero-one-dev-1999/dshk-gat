@@ -1,4 +1,4 @@
-import { currentDeadline } from './deadline'
+import { currentDeadline } from './deadlineRules'
 
 // 2026-12-11 — juma
 const today = new Date(2026, 11, 11, 10, 0)

@@ -27,4 +27,27 @@ describe('locales', () => {
     const uniq = (xs: string[]) => [...new Set(xs)].sort()
     expect(uniq(keys(byLang[lng]))).toEqual(uniq(keys(byLang.uz)))
   })
+
+  // {{n}} o'rniga {{count}} yozilsa matnda xom "{{n}}" chiqib qoladi — hamma tilda nomlar bir xil bo'lsin
+  it.each(['uz-cyrl', 'ru', 'en'])("%s matnlaridagi o'zgaruvchilar uz bilan bir xil", (lng) => {
+    const vars = (obj: Record<string, unknown>, prefix = ''): Record<string, string> =>
+      Object.fromEntries(
+        Object.entries(obj).flatMap(([k, v]) =>
+          v && typeof v === 'object'
+            ? Object.entries(vars(v as Record<string, unknown>, `${prefix}${k}.`))
+            : [
+                [
+                  `${prefix}${k}`.replace(PLURAL, ''),
+                  [...String(v).matchAll(/\{\{(\w+)\}\}/g)]
+                    .map((m) => m[1])
+                    .sort()
+                    .join(','),
+                ],
+              ],
+        ),
+      )
+    const base = vars(byLang.uz)
+    const other = vars(byLang[lng])
+    for (const key of Object.keys(base)) expect(other[key], key).toBe(base[key])
+  })
 })

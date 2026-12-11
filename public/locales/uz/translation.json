@@ -24,7 +24,8 @@
     "references": "Ma'lumotnomalar",
     "notifications": "Bildirishnomalar",
     "collapse": "Menyuni yig'ish",
-    "expand": "Menyuni yoyish"
+    "expand": "Menyuni yoyish",
+    "review": "Ko'rib chiqish"
   },
   "roles": {
     "SYSTEM_ADMIN": "Tizim administratori",
@@ -87,7 +88,8 @@
     "SUBMIT_INCOMPLETE": "Ariza to'liq emas",
     "APPLICATION_NOT_EDITABLE": "Ariza yuborilgan — uni tahrirlab bo'lmaydi",
     "APPLICATION_NOT_DELETABLE": "Faqat yuborilmagan qoralamani o'chirish mumkin",
-    "INVALID_TRANSITION": "Ariza holati o'zgargan. Sahifani yangilang"
+    "INVALID_TRANSITION": "Ariza holati o'zgargan. Sahifani yangilang",
+    "REASON_REQUIRED": "Kamida bitta qaytarish sababini tanlang"
   },
   "header": {
     "language": "Til",
@@ -338,7 +340,11 @@
       "NOT_WGS84": "Koordinatalar WGS-84 (gradus) da emas. Faylni EPSG:4326 ga o'tkazib, qayta yuklang",
       "OUTSIDE_UZBEKISTAN": "Chegara O'zbekiston hududidan tashqarida. Koordinatalar tartibini (uzunlik, kenglik) tekshiring",
       "INVALID_RING": "Poligon halqasi noto'g'ri: kamida 3 ta nuqta bo'lishi kerak"
-    }
+    },
+    "expand": "Xaritani kattalashtirish",
+    "collapse": "Kichraytirish",
+    "collapseHint": "Kichraytirish (Esc)",
+    "expanded": "Xarita — butun ekran"
   },
   "missing": {
     "DOCUMENT_NAME": "Hujjat nomi",
@@ -394,6 +400,89 @@
       "title": "Bazaga yuklash",
       "text": "{{number}} arizasi ma'lumotlari yagona bazaga yoziladi.",
       "confirm": "Yuklash"
+    },
+    "reasons": "Qaytarish sabablari (Nizomning 29-bandi)",
+    "RESEND": {
+      "title": "GIS'ga qayta yuborish",
+      "text": "{{number}} arizasi GIS tekshiruviga qayta yuboriladi. Hujjat identifikatori o'zgarmaydi.",
+      "confirm": "GIS'ga qayta yuborish"
     }
+  },
+  "review": {
+    "title": "Ko'rib chiqish",
+    "subtitle": "Markazga kelgan arizalar: qabul qilish, qaytarish va bazaga yuklash",
+    "dashboardTitle": "Markaz navbati",
+    "tabs": {
+      "SUBMITTED": "Yangi arizalar",
+      "GIS_RETURNED": "GIS qaytargan",
+      "APPROVED": "Yuklashga tayyor"
+    },
+    "overdue": "Muddati o'tgan",
+    "overdueCount": "Muddati o'tgan: {{n}}",
+    "empty": {
+      "SUBMITTED": "Ko'rib chiqiladigan yangi ariza yo'q",
+      "GIS_RETURNED": "GIS qaytargan ariza yo'q",
+      "APPROVED": "Yuklashni kutayotgan ariza yo'q"
+    },
+    "emptyHint": "Yangi ariza kelganda shu yerda paydo bo'ladi.",
+    "waitingSince": "Navbatga tushgan",
+    "open": "Ko'rib chiqish",
+    "backToQueue": "Navbatga qaytish",
+    "openDetail": "Ariza sahifasi",
+    "notInQueue": "Bu ariza hozir Markaz navbatida emas",
+    "notInQueueHint": "Arizaning holati o'zgargan — ehtimol, unga boshqa xodim qaror qilgan. Joriy holatini ariza sahifasida ko'rishingiz mumkin.",
+    "submittedAt": "Yuborilgan: {{date}}",
+    "checklist": {
+      "title": "Tekshiruv ro'yxati",
+      "hint": "Nizomning 29-bandi. Har bir bandni fayllar bilan solishtirib belgilang: hammasi mos bo'lsa — ariza qabul qilinadi, kamchilik bo'lsa — tashkilotga qaytariladi."
+    },
+    "criteria": {
+      "INCOMPLETE": {
+        "title": "Ma'lumotlar va hujjatlar to'liq",
+        "text": "Nizomning 26-bandidagi ma'lumotlar, asosiy chizma, tushuntirish xati, tasdiqlovchi hujjat va loyiha chegarasi taqdim etilgan"
+      },
+      "MISMATCH": {
+        "title": "Ma'lumotlar hujjatlarga mos",
+        "text": "Arizadagi hujjat nomi, tasdiqlangan sana va qaror raqami tasdiqlovchi hujjat va chizmadagi bilan bir xil"
+      },
+      "NOT_COMPLIANT": {
+        "title": "Talablarga muvofiq",
+        "text": "Hujjat turi va hudud to'g'ri tanlangan, chegara chizmadagi hududga mos keladi"
+      },
+      "NO_APPROVAL_DOCUMENT": {
+        "title": "Tasdiqlovchi hujjat mavjud",
+        "text": "Hujjat belgilangan tartibda tasdiqlanganini ko'rsatuvchi qaror ilova qilingan va o'qiladi"
+      }
+    },
+    "mark": {
+      "ok": "Mos",
+      "issue": "Kamchilik"
+    },
+    "system": {
+      "ok": "Tizim tekshirdi: hammasi yuklangan",
+      "missing": "Tizim: yetishmaydi — {{items}}"
+    },
+    "decision": {
+      "pending": "Qaror uchun barcha bandlarni belgilang",
+      "accept": "Barcha bandlar mos — arizani qabul qilish mumkin",
+      "return": "Kamchilik topilgan bandlar: {{n}}. Ariza tashkilotga qaytariladi"
+    },
+    "gisRemarks": "GIS mutaxassisi izohi",
+    "gisHint": "Kamchilikni tashkilot tuzatishi kerak bo'lsa — tashkilotga qaytaring (GIS izohi xabarga qo'shiladi, uni tahrirlashingiz mumkin). Masala Markaz tomonidan hal qilingan bo'lsa — GIS'ga qayta yuboring.",
+    "publishTitle": "Bazaga yuklash",
+    "publishHint": "GIS mutaxassisi fazoviy ma'lumotlarni tasdiqladi. Yuklangach, hujjat ma'lumotlari yagona bazaga yoziladi.",
+    "approvedBy": "Tasdiqladi: {{who}}, {{date}}",
+    "filesHint": "Fayl nomini bosib, uni shu yerda ko'rishingiz mumkin"
+  },
+  "returnReasons": {
+    "INCOMPLETE": "Ma'lumotlar yoki hujjatlar to'liq emas",
+    "MISMATCH": "Ma'lumotlar va hujjatlar o'rtasida nomuvofiqlik bor",
+    "NOT_COMPLIANT": "Ma'lumotlar talablarga mos emas",
+    "NO_APPROVAL_DOCUMENT": "Tasdiqlovchi hujjat yo'q"
+  },
+  "files": {
+    "preview": "Ko'rish",
+    "previewUnsupported": "Bu turdagi faylni brauzerda ko'rib bo'lmaydi. Uni yuklab oling.",
+    "previewFailed": "Faylni ochib bo'lmadi. Uni yuklab olib ko'ring."
   }
 }

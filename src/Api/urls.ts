@@ -19,6 +19,7 @@ export const AUTH_URLS = [AUTH_LOGIN_URL, AUTH_REFRESH_URL, AUTH_LOGOUT_URL]
 
 // Arizalar
 export const APPLICATIONS_URL = '/applications'
+export const APPLICATIONS_STATS_URL = '/applications/stats'
 export const applicationUrl = (id: string) => `${APPLICATIONS_URL}/${id}`
 export const applicationActionsUrl = (id: string) => `${applicationUrl(id)}/actions`
 export const applicationFilesUrl = (id: string) => `${applicationUrl(id)}/files`

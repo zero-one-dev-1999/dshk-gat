@@ -3,6 +3,12 @@
  *  - `onChange` berilsa: chizish/tahrirlash rejimi (SketchViewModel);
  *  - aks holda faqat ko'rsatish.
  * Qiymat GeoJSON (WGS-84); xarita ichida Web Mercator. Bu modul og'ir — faqat lazy import qilinadi.
+ *
+ * Kattalashtirish: yangi xarita yaratilmaydi (ikkinchi WebGL konteksti, kafellarni qayta yuklash, holatni
+ * sinxronlash — hammasi qimmat). Xaritaning DOM tuguni React'dan tashqarida yaratiladi va butun ekranli
+ * qatlamga (body portali) ko'chiriladi: masshtab, joy va chizilayotgan chegara saqlanadi, ochilish darhol.
+ * Shunchaki `fixed` qilish yetmaydi — sticky ota-element (ko'rib chiqish sahifasi) o'z qatlamlash kontekstini
+ * yaratadi va sarlavha/menyu xarita ustida qolardi.
  */
 import '@arcgis/core/assets/esri/themes/light/view.css'
 
@@ -15,8 +21,9 @@ import OpenStreetMapLayer from '@arcgis/core/layers/OpenStreetMapLayer.js'
 import EsriMap from '@arcgis/core/Map.js'
 import MapView from '@arcgis/core/views/MapView.js'
 import SketchViewModel from '@arcgis/core/widgets/Sketch/SketchViewModel.js'
-import { Eraser, MousePointerClick, PencilLine, Undo2, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Eraser, Maximize2, Minimize2, MousePointerClick, PencilLine, Undo2, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 
 import type { BoundaryGeometry, Position } from '@/Api/applications/types'
@@ -59,7 +66,11 @@ function fromGraphics(graphics: Graphic[]): BoundaryGeometry | null {
 
 export default function BoundaryMap({ value, onChange, className }: BoundaryMapProps) {
   const { t } = useTranslation()
-  const containerRef = useRef<HTMLDivElement>(null)
+  // Ichki joy (sahifadagi o'lcham) va kattalashgan qatlam — xarita tuguni shu ikkisi orasida ko'chadi
+  const inlineHostRef = useRef<HTMLDivElement>(null)
+  const overlayHostRef = useRef<HTMLDivElement>(null)
+  const mapElRef = useRef<HTMLDivElement | null>(null)
+  const collapseRef = useRef<HTMLButtonElement>(null)
   const viewRef = useRef<MapView | null>(null)
   const layerRef = useRef<GraphicsLayer | null>(null)
   const sketchRef = useRef<SketchViewModel | null>(null)
@@ -68,20 +79,29 @@ export default function BoundaryMap({ value, onChange, className }: BoundaryMapP
   const lastEmitted = useRef<string | null>(null)
   const onChangeRef = useRef(onChange)
   const [mode, setMode] = useState<Mode>('idle')
+  const [expanded, setExpanded] = useState(false)
+  const expandedRef = useRef(expanded)
   const editable = !!onChange
 
   useEffect(() => {
     onChangeRef.current = onChange
+    expandedRef.current = expanded
   })
 
   useEffect(() => {
+    // React bu tugunni boshqarmaydi — uni ko'chirsak, React o'z daraxtida yo'qotib qo'ymaydi
+    const mapEl = document.createElement('div')
+    mapEl.style.cssText = 'position:absolute;inset:0'
+    ;(expandedRef.current ? overlayHostRef.current : inlineHostRef.current)?.prepend(mapEl)
+    mapElRef.current = mapEl
+
     const layer = new GraphicsLayer()
     const map = new EsriMap({
       basemap: new Basemap({ baseLayers: [new OpenStreetMapLayer()], title: 'OpenStreetMap' }),
       layers: [layer],
     })
     const view = new MapView({
-      container: containerRef.current!,
+      container: mapEl,
       map,
       ...UZBEKISTAN,
       constraints: { minZoom: 4 },
@@ -118,6 +138,8 @@ export default function BoundaryMap({ value, onChange, className }: BoundaryMapP
     return () => {
       sketch?.destroy()
       view.destroy()
+      mapEl.remove()
+      mapElRef.current = null
       viewRef.current = null
       layerRef.current = null
       sketchRef.current = null
@@ -143,6 +165,32 @@ export default function BoundaryMap({ value, onChange, className }: BoundaryMapP
     void view.when(() => view.goTo(graphics, { animate: false })).catch(() => undefined)
   }, [value, editable])
 
+  // Kattalashtirish/kichraytirish: tugun faol joyga ko'chadi, ArcGIS o'lcham o'zgarishini o'zi sezadi
+  useEffect(() => {
+    const host = expanded ? overlayHostRef.current : inlineHostRef.current
+    if (host && mapElRef.current) host.prepend(mapElRef.current)
+    if (!expanded) return
+
+    collapseRef.current?.focus()
+    // Orqadagi sahifa aylanmasin
+    const main = document.querySelector('main')
+    const prevOverflow = main?.style.overflow
+    if (main) main.style.overflow = 'hidden'
+    return () => {
+      if (main) main.style.overflow = prevOverflow ?? ''
+    }
+  }, [expanded])
+
+  // Esc — kichraytirish. Chizish paytida Esc chizishni bekor qiladi (ArcGIS), oynani emas
+  useEffect(() => {
+    if (!expanded) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mode !== 'drawing') setExpanded(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [expanded, mode])
+
   const startDrawing = () => {
     setMode('drawing')
     void sketchRef.current?.create('polygon')
@@ -154,11 +202,10 @@ export default function BoundaryMap({ value, onChange, className }: BoundaryMapP
     onChangeRef.current?.(null)
   }
 
-  return (
-    <div className={cn('relative overflow-hidden rounded-lg border bg-muted', className)}>
-      <div ref={containerRef} className="absolute inset-0" />
+  const controls: ReactNode = (
+    <>
       {editable && (
-        <div className="absolute top-3 left-14 flex flex-wrap items-center gap-2">
+        <div className="absolute top-3 left-14 flex flex-wrap items-center gap-2 pr-14">
           {mode === 'drawing' ? (
             <>
               <span className="flex items-center gap-2 rounded-md bg-background/95 px-3 py-1.5 text-sm shadow">
@@ -190,11 +237,44 @@ export default function BoundaryMap({ value, onChange, className }: BoundaryMapP
           )}
         </div>
       )}
+      <Button
+        ref={expanded ? collapseRef : undefined}
+        size="icon-sm"
+        variant="secondary"
+        className="absolute top-3 right-3 shadow"
+        onClick={() => setExpanded((v) => !v)}
+        aria-label={expanded ? t('boundary.collapse') : t('boundary.expand')}
+        title={expanded ? t('boundary.collapseHint') : t('boundary.expand')}
+      >
+        {expanded ? <Minimize2 /> : <Maximize2 />}
+      </Button>
       {editable && value && mode === 'idle' && (
         <p className="absolute bottom-8 left-3 rounded-md bg-background/95 px-3 py-1.5 text-xs text-muted-foreground shadow">
           {t('boundary.editHint')}
         </p>
       )}
-    </div>
+    </>
+  )
+
+  return (
+    <>
+      {/* Joy egasi o'z o'lchamini saqlaydi — kattalashganda sahifa siljimaydi va qaytganda o'sha joyda turadi */}
+      <div ref={inlineHostRef} className={cn('relative overflow-hidden rounded-lg border bg-muted', className)}>
+        {!expanded && controls}
+      </div>
+      {expanded &&
+        createPortal(
+          <div
+            ref={overlayHostRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('boundary.expanded')}
+            className="fixed inset-0 z-50 bg-muted"
+          >
+            {controls}
+          </div>,
+          document.body,
+        )}
+    </>
   )
 }

@@ -14,6 +14,8 @@ interface Transition {
   permission: Permission
   /** Qaytarishda sabab majburiy — tashkilot nimani tuzatishni bilishi kerak */
   commentRequired: boolean
+  /** Nizomning 29-bandi bo'yicha sabab turlari (RETURN_REASONS) tanlanishi shart */
+  reasonsRequired?: boolean
 }
 
 const TRANSITIONS: Record<ApplicationAction, Transition> = {
@@ -29,6 +31,7 @@ const TRANSITIONS: Record<ApplicationAction, Transition> = {
     to: 'RETURNED',
     permission: 'APPLICATION_REVIEW',
     commentRequired: true,
+    reasonsRequired: true,
   },
   GIS_APPROVE: { from: ['IN_GIS'], to: 'APPROVED', permission: 'SPATIAL_REVIEW', commentRequired: false },
   GIS_RETURN: { from: ['IN_GIS'], to: 'GIS_RETURNED', permission: 'SPATIAL_REVIEW', commentRequired: true },
@@ -42,6 +45,10 @@ export function nextStatus(status: ApplicationStatus, action: ApplicationAction)
 
 export function isCommentRequired(action: ApplicationAction): boolean {
   return TRANSITIONS[action].commentRequired
+}
+
+export function isReasonRequired(action: ApplicationAction): boolean {
+  return TRANSITIONS[action].reasonsRequired === true
 }
 
 export function canPerform(status: ApplicationStatus, action: ApplicationAction, access: Access | undefined): boolean {

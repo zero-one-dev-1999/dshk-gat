@@ -1,7 +1,8 @@
-import { stageDeadline } from '@/Api/applications/applicationRules'
-import { submissionDeadline } from '@/Api/applications/submissionRules'
-import type { ApplicationListItem } from '@/Api/applications/types'
 import { workDaysBetween } from '@/Lib/workdays'
+
+import { stageDeadline } from './applicationRules'
+import { submissionDeadline } from './submissionRules'
+import type { ApplicationListItem } from './types'
 
 export interface DeadlineInfo {
   due: Date

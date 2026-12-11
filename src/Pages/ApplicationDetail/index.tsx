@@ -1,10 +1,11 @@
-import { ArrowLeft, FileX2, Fingerprint, MessageSquareWarning, Pencil, Trash2 } from 'lucide-react'
+import { ArrowLeft, ClipboardCheck, FileX2, Fingerprint, MessageSquareWarning, Pencil, Trash2 } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 
 import { availableActions, canEdit, currentHolder } from '@/Api/applications/applicationRules'
+import { centerQueuesFor } from '@/Api/applications/reviewRules'
 import { missingForSubmit } from '@/Api/applications/submissionRules'
 import type { ApplicationAction } from '@/Api/applications/types'
 import { useApplication, useDeleteApplication } from '@/Api/applications/useApplications'
@@ -25,12 +26,14 @@ import {
 import { Button } from '@/Components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/Components/ui/card'
 import ActionDialog from '@/Features/applications/ActionDialog'
+import { actionLabelKey, isReturnAction } from '@/Features/applications/actionLabel'
 import ApplicationSummary from '@/Features/applications/ApplicationSummary'
 import DeadlineChip from '@/Features/applications/DeadlineChip'
 import FilesList from '@/Features/applications/FilesList'
 import HistoryTimeline from '@/Features/applications/HistoryTimeline'
+import ReturnReasonList from '@/Features/applications/ReturnReasonList'
 import StatusBadge from '@/Features/applications/StatusBadge'
-import { applicationEditPath, paths } from '@/Routes/paths'
+import { applicationEditPath, paths, reviewPath } from '@/Routes/paths'
 
 const BoundaryMap = lazy(() => import('@/Features/map/BoundaryMap'))
 
@@ -62,8 +65,10 @@ export default function ApplicationDetailPage() {
 
   const ref = { status: app.status, organizationId: app.organization.id }
   const editable = canEdit(ref, me.organization.id, access)
-  // Yuborish ustaning 4-qadamida (tekshiruv ro'yxati bilan); bu yerda — Markaz/GIS amallari
-  const actions = availableActions(app.status, access).filter((a) => a !== 'SUBMIT')
+  // Markaz amallari ko'rib chiqish sahifasida (tekshiruv ro'yxati bilan), yuborish — ustaning 4-qadamida.
+  // Bu yerda faqat qolganlari (hozircha GIS amallari)
+  const inMyQueue = centerQueuesFor(access).includes(app.status)
+  const actions = inMyQueue ? [] : availableActions(app.status, access).filter((a) => a !== 'SUBMIT')
   const holder = currentHolder(app.status)
   const lastReturn = [...app.history].reverse().find((h) => h.action === 'RETURN' || h.action === 'GIS_RETURN')
   const showReturn = lastReturn && (app.status === 'RETURNED' || app.status === 'GIS_RETURNED')
@@ -127,13 +132,17 @@ export default function ApplicationDetailPage() {
               </Link>
             </Button>
           )}
+          {inMyQueue && (
+            <Button asChild>
+              <Link to={reviewPath(app.id)}>
+                <ClipboardCheck />
+                {t('review.open')}
+              </Link>
+            </Button>
+          )}
           {actions.map((a) => (
-            <Button
-              key={a}
-              variant={a === 'RETURN' || a === 'GIS_RETURN' ? 'outline' : 'default'}
-              onClick={() => setAction(a)}
-            >
-              {t(`actions.${a}.confirm`)}
+            <Button key={a} variant={isReturnAction(a) ? 'outline' : 'default'} onClick={() => setAction(a)}>
+              {t(`actions.${actionLabelKey(app.status, a)}.confirm`)}
             </Button>
           ))}
         </div>
@@ -146,6 +155,7 @@ export default function ApplicationDetailPage() {
             <p className="font-medium">
               {t('applications.returnReason', { who: lastReturn.by.fullName, org: lastReturn.by.organizationName })}
             </p>
+            <ReturnReasonList reasons={lastReturn.reasons} className="py-1" />
             <p className="whitespace-pre-line">{lastReturn.comment}</p>
           </div>
         </div>

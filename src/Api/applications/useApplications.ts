@@ -5,8 +5,10 @@ import {
   createApplicationFn,
   deleteApplicationFileFn,
   deleteApplicationFn,
+  downloadApplicationFileFn,
   getApplicationFn,
   getApplicationsFn,
+  getApplicationStatsFn,
   updateApplicationFn,
   uploadApplicationFileFn,
 } from './applicationsService'
@@ -21,6 +23,7 @@ import type {
 export const APPLICATIONS_QUERY_KEY = ['applications'] as const
 const listKey = (params: ApplicationListParams) => [...APPLICATIONS_QUERY_KEY, 'list', params] as const
 const detailKey = (id: string) => [...APPLICATIONS_QUERY_KEY, 'detail', id] as const
+const STATS_KEY = [...APPLICATIONS_QUERY_KEY, 'stats'] as const
 
 export const useApplications = (params: ApplicationListParams) =>
   useQuery({
@@ -29,6 +32,10 @@ export const useApplications = (params: ApplicationListParams) =>
     // Filtr o'zgarganda jadval bo'shab qolmasin
     placeholderData: keepPreviousData,
   })
+
+/** Navbat hisoblagichlari: menyu va bosh sahifa. Boshqa xodim ham ishlayotgani uchun vaqti-vaqti bilan yangilanadi */
+export const useApplicationStats = (enabled = true) =>
+  useQuery({ queryKey: STATS_KEY, queryFn: getApplicationStatsFn, enabled, refetchInterval: 60_000 })
 
 export const useApplication = (id: string | undefined) =>
   useQuery({
@@ -43,6 +50,7 @@ function useSyncApplication() {
   return (app: Application) => {
     queryClient.setQueryData(detailKey(app.id), app)
     void queryClient.invalidateQueries({ queryKey: [...APPLICATIONS_QUERY_KEY, 'list'] })
+    void queryClient.invalidateQueries({ queryKey: STATS_KEY })
   }
 }
 
@@ -68,9 +76,25 @@ export const useDeleteApplication = () => {
     onSuccess: (_, id) => {
       queryClient.removeQueries({ queryKey: detailKey(id) })
       void queryClient.invalidateQueries({ queryKey: [...APPLICATIONS_QUERY_KEY, 'list'] })
+      void queryClient.invalidateQueries({ queryKey: STATS_KEY })
     },
   })
 }
+
+/**
+ * Faylni brauzerda ko'rish uchun. Matnli fayl o'qib qaytariladi; qolganini (PDF, rasm) komponent
+ * object URL orqali ko'rsatadi. Yuklangan fayl o'zgarmaydi — qayta so'ralmaydi.
+ */
+export const useApplicationFileContent = (applicationId: string, fileId: string | undefined) =>
+  useQuery({
+    queryKey: [...APPLICATIONS_QUERY_KEY, 'file', applicationId, fileId],
+    queryFn: async () => {
+      const blob = await downloadApplicationFileFn(applicationId, fileId!)
+      return { blob, text: blob.type.startsWith('text/') ? await blob.text() : null }
+    },
+    enabled: !!fileId,
+    staleTime: Infinity,
+  })
 
 /** Fayl yuklangach ariza qayta o'qiladi — fayllar ro'yxati serverdagi holatga teng bo'lsin */
 export const useUploadApplicationFile = (id: string) => {

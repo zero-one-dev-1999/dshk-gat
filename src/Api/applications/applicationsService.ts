@@ -1,5 +1,6 @@
 import { axiosInstance } from '@/Api/axiosInstance'
 import {
+  APPLICATIONS_STATS_URL,
   APPLICATIONS_URL,
   applicationActionsUrl,
   applicationFilesUrl,
@@ -14,12 +15,16 @@ import type {
   ApplicationFile,
   ApplicationListItem,
   ApplicationListParams,
+  ApplicationStats,
   FileKind,
   Page,
 } from './types'
 
 export const getApplicationsFn = async (params: ApplicationListParams): Promise<Page<ApplicationListItem>> =>
   (await axiosInstance.get<Page<ApplicationListItem>>(APPLICATIONS_URL, { params })).data
+
+export const getApplicationStatsFn = async (): Promise<ApplicationStats> =>
+  (await axiosInstance.get<ApplicationStats>(APPLICATIONS_STATS_URL)).data
 
 /** 404 (yo'q yoki ko'rishga ruxsat yo'q) sahifaning o'zida ko'rsatiladi */
 export const getApplicationFn = async (id: string): Promise<Application> =>

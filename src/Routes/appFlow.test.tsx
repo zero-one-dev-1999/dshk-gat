@@ -3,7 +3,7 @@
  * react-i18next test setup'da mock — matnlar o'rniga tarjima kalitlari chiqadi.
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { setupServer } from 'msw/node'
 import { createMemoryRouter, RouterProvider } from 'react-router'
@@ -23,6 +23,7 @@ const server = setupServer(...handlers)
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 beforeEach(async () => {
   tokenStorage.clear()
+  localStorage.clear()
   await db.reset()
 })
 afterAll(() => server.close())
@@ -101,5 +102,90 @@ describe('ilova oqimi', () => {
     await signIn('markaz', 'Markaz@2026')
     expect(await screen.findByText('A-2026-0005')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'applications.new' })).not.toBeInTheDocument()
+  })
+
+  it("Markaz: hamma band mos bo'lmaguncha qabul qilib bo'lmaydi; qabul qilingan ariza navbatdan chiqadi", async () => {
+    const user = userEvent.setup()
+    renderAt(paths.review)
+    await signIn('markaz', 'Markaz@2026')
+
+    expect(await screen.findByText('A-2026-0006')).toBeInTheDocument()
+    await user.click(screen.getByText('A-2026-0003'))
+    expect(await screen.findByText('review.checklist.title')).toBeInTheDocument()
+
+    const accept = screen.getByRole('button', { name: 'actions.ACCEPT.confirm' })
+    expect(accept).toBeDisabled()
+    for (const b of screen.getAllByRole('button', { name: 'review.mark.ok' })) await user.click(b)
+    expect(accept).toBeEnabled()
+
+    await user.click(accept)
+    const dialog = await screen.findByRole('dialog')
+    await user.click(within(dialog).getByRole('button', { name: 'actions.ACCEPT.confirm' }))
+
+    // Navbatga qaytadi; qabul qilingan ariza endi GIS'da
+    expect(await screen.findByText('A-2026-0006')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText('A-2026-0003')).not.toBeInTheDocument())
+  })
+
+  it("Markaz: kamchilik belgilangan band qaytarish dialogida sabab sifatida tanlangan bo'ladi", async () => {
+    const user = userEvent.setup()
+    renderAt(paths.review)
+    await signIn('markaz', 'Markaz@2026')
+
+    await user.click(await screen.findByText('A-2026-0003'))
+    const mismatch = await screen.findByRole('group', { name: 'review.criteria.MISMATCH.title' })
+    await user.click(within(mismatch).getByRole('button', { name: 'review.mark.issue' }))
+    // Bitta kamchilik yetarli — qolgan bandlarni belgilash shart emas
+    expect(screen.getByRole('button', { name: 'actions.ACCEPT.confirm' })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: 'actions.RETURN.confirm' }))
+
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('checkbox', { name: 'returnReasons.MISMATCH' })).toBeChecked()
+    expect(within(dialog).getByRole('checkbox', { name: 'returnReasons.INCOMPLETE' })).not.toBeChecked()
+
+    // Izohsiz yuborilmaydi
+    await user.click(within(dialog).getByRole('button', { name: 'actions.RETURN.confirm' }))
+    expect(await within(dialog).findByText('errors.COMMENT_REQUIRED')).toBeInTheDocument()
+
+    await user.type(within(dialog).getByLabelText(/actions.comment/), 'Qaror raqami chizmadagidan farq qiladi')
+    await user.click(within(dialog).getByRole('button', { name: 'actions.RETURN.confirm' }))
+    await waitFor(() => expect(screen.queryByText('A-2026-0003')).not.toBeInTheDocument())
+  })
+
+  it("Markaz ariza sahifasida amal tugmalari o'rniga ko'rib chiqishga havola ko'radi", async () => {
+    renderAt('/applications/app-0007')
+    await signIn('markaz', 'Markaz@2026')
+    expect(await screen.findByRole('link', { name: 'review.open' })).toHaveAttribute('href', '/review/app-0007')
+    expect(screen.queryByRole('button', { name: 'actions.RESEND.confirm' })).not.toBeInTheDocument()
+  })
+
+  it("Markaz: belgilar boshqa sahifaga o'tib qaytganda saqlanadi; fayl shu sahifada ochiladi", async () => {
+    const user = userEvent.setup()
+    renderAt('/review/app-0003')
+    await signIn('markaz', 'Markaz@2026')
+
+    const group = (reason: string) => screen.findByRole('group', { name: `review.criteria.${reason}.title` })
+    await user.click(within(await group('INCOMPLETE')).getByRole('button', { name: 'review.mark.ok' }))
+    await user.click(within(await group('MISMATCH')).getByRole('button', { name: 'review.mark.issue' }))
+
+    // Ariza sahifasiga o'tib, qaytamiz
+    await user.click(screen.getByRole('link', { name: 'review.openDetail' }))
+    await user.click(await screen.findByRole('link', { name: 'review.open' }))
+
+    expect(within(await group('INCOMPLETE')).getByRole('button', { name: 'review.mark.ok' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(within(await group('MISMATCH')).getByRole('button', { name: 'review.mark.issue' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    // Dalil: tasdiqlovchi hujjat band yonidan ochiladi
+    const evidence = (await screen.findAllByRole('button', { name: 'fileKinds.APPROVAL_DOCUMENT' }))[0]
+    await user.click(evidence)
+    const dialog = await screen.findByRole('dialog')
+    // Mazmun jsdom'da tekshirilmaydi: MSW Blob'i jsdom Blob'iga to'g'ri o'tmaydi (brauzerda muammo yo'q)
+    expect(within(dialog).getByRole('heading', { name: 'Tasdiqlash_qarori.pdf' })).toBeInTheDocument()
   })
 })

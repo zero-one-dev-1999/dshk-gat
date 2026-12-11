@@ -22,6 +22,13 @@ export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number]
 export const APPLICATION_ACTIONS = ['SUBMIT', 'ACCEPT', 'RETURN', 'GIS_APPROVE', 'GIS_RETURN', 'PUBLISH'] as const
 export type ApplicationAction = (typeof APPLICATION_ACTIONS)[number]
 
+/**
+ * Markaz arizani qaytarish sabablari — Nizomning 29-bandi. Qaytarishda kamida bittasi tanlanadi:
+ * Nizom "kamchiliklarning aniq sabablarini ko'rsatgan holda" xabar berishni talab qiladi.
+ */
+export const RETURN_REASONS = ['INCOMPLETE', 'MISMATCH', 'NOT_COMPLIANT', 'NO_APPROVAL_DOCUMENT'] as const
+export type ReturnReason = (typeof RETURN_REASONS)[number]
+
 /** Rahbar tasdiqlagan majburiy fayllar */
 export const FILE_KINDS = ['MAIN_DRAWING', 'EXPLANATORY_NOTE', 'APPROVAL_DOCUMENT'] as const
 export type FileKind = (typeof FILE_KINDS)[number]
@@ -57,6 +64,8 @@ export interface HistoryEntry {
   toStatus: ApplicationStatus
   by: UserRef & { organizationName: string }
   comment: string | null
+  /** Faqat Markaz qaytarganda (RETURN) */
+  reasons?: ReturnReason[]
 }
 
 /** Ariza formasidagi maydonlar (rahbar tasdiqlagan boshlang'ich ro'yxat) */
@@ -71,7 +80,7 @@ export interface ApplicationFields {
 
 export interface Application extends ApplicationFields {
   id: string
-  /** Ariza raqami (A-2026-0001). Hujjat ID'si emas — u faqat bazaga yuklanganda beriladi */
+  /** Ariza raqami (A-2026-0001). Hujjat ID'si emas — u Markaz arizani qabul qilganda beriladi */
   number: string
   status: ApplicationStatus
   organization: OrganizationRef
@@ -79,7 +88,7 @@ export interface Application extends ApplicationFields {
   boundary: BoundaryGeometry | null
   boundaryAreaHa: number | null
   files: ApplicationFile[]
-  /** 3-ilova bo'yicha ID: TT–SOATO–YYYY–NNNN, PUBLISHED dan keyin */
+  /** 3-ilova bo'yicha ID: TT–SOATO–YYYY–NNNN. Markaz qabul qilganda (ACCEPT) beriladi va o'zgarmaydi */
   documentId: string | null
   createdAt: string
   updatedAt: string
@@ -102,6 +111,15 @@ export interface ApplicationListParams {
   status?: ApplicationStatus
   page?: number
   size?: number
+  /** updated — oxirgi o'zgargan tepada (standart); waiting — eng uzoq kutayotgan tepada (navbat) */
+  sort?: 'updated' | 'waiting'
+}
+
+/** Foydalanuvchi ko'ra oladigan arizalar soni — bosh sahifa va menyu hisoblagichlari uchun */
+export interface ApplicationStats {
+  byStatus: Record<ApplicationStatus, number>
+  /** Joriy bosqich muddati o'tganlar, holat bo'yicha */
+  overdueByStatus: Record<ApplicationStatus, number>
 }
 
 /** Qoralama maydonlari bo'sh bo'lishi mumkin — to'liqlik yuborishda tekshiriladi */
@@ -110,4 +128,6 @@ export type ApplicationDraftInput = Partial<ApplicationFields> & { boundary?: Bo
 export interface ApplicationActionInput {
   action: ApplicationAction
   comment?: string
+  /** RETURN uchun majburiy */
+  reasons?: ReturnReason[]
 }

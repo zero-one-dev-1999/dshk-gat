@@ -15,7 +15,7 @@ export interface QuickAction {
 export const QUICK_ACTIONS: QuickAction[] = [
   { key: 'newApplication', path: paths.applicationNew, icon: FilePlus2, permission: 'APPLICATION_CREATE' },
   { key: 'applications', path: paths.applications, icon: FileText, permission: 'APPLICATION_READ_OWN' },
-  { key: 'review', path: paths.applications, icon: ClipboardCheck, permission: 'APPLICATION_REVIEW' },
+  { key: 'review', path: paths.review, icon: ClipboardCheck, permission: 'APPLICATION_REVIEW' },
   { key: 'gis', path: paths.applications, icon: Layers3, permission: 'SPATIAL_REVIEW' },
   { key: 'organizations', path: paths.organizations, icon: Building2, permission: 'ORGANIZATION_MANAGE' },
   { key: 'employees', path: paths.employees, icon: Users, permission: 'EMPLOYEE_MANAGE' },

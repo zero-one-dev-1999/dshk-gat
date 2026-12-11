@@ -6,13 +6,22 @@
  *   404 NOT_FOUND — ariza yo'q yoki foydalanuvchi uni ko'ra olmaydi (borligi ham oshkor qilinmaydi)
  *   403 FORBIDDEN / APPLICATION_NOT_EDITABLE
  *   409 INVALID_TRANSITION / APPLICATION_NOT_DELETABLE
- *   400 VALIDATION_FAILED (errors: maydon → kodlar), COMMENT_REQUIRED, SUBMIT_INCOMPLETE (errors.missing)
+ *   400 VALIDATION_FAILED (errors: maydon → kodlar), COMMENT_REQUIRED, SUBMIT_INCOMPLETE (errors.missing),
+ *       REASON_REQUIRED (Markaz qaytarishida Nizomning 29-bandi bo'yicha sabab tanlanmagan)
  *   400 FILE_TYPE_NOT_ALLOWED / FILE_TOO_LARGE / FILE_EMPTY
  */
 import { delay, http, HttpResponse } from 'msw'
 
-import { canEdit, canPerform, canView, isCommentRequired, nextStatus } from '@/Api/applications/applicationRules'
+import {
+  canEdit,
+  canPerform,
+  canView,
+  isCommentRequired,
+  isReasonRequired,
+  nextStatus,
+} from '@/Api/applications/applicationRules'
 import { boundaryAreaHa, normalizeBoundary } from '@/Api/applications/boundaryRules'
+import { currentDeadline } from '@/Api/applications/deadlineRules'
 import { isFutureDate, missingForSubmit, validateFile } from '@/Api/applications/submissionRules'
 import type {
   Application,
@@ -20,12 +29,14 @@ import type {
   ApplicationDraftInput,
   ApplicationFile,
   ApplicationListItem,
+  ApplicationStats,
   ApplicationStatus,
   FileKind,
   HistoryEntry,
   Page,
+  ReturnReason,
 } from '@/Api/applications/types'
-import { APPLICATION_ACTIONS, APPLICATION_STATUSES, FILE_KINDS } from '@/Api/applications/types'
+import { APPLICATION_ACTIONS, APPLICATION_STATUSES, FILE_KINDS, RETURN_REASONS } from '@/Api/applications/types'
 import type { Access } from '@/Api/auth/types'
 
 import { DOCUMENT_TYPES } from '../data/documentTypes'
@@ -121,6 +132,7 @@ function historyEntry(
   from: ApplicationStatus | null,
   to: ApplicationStatus,
   comment: string | null,
+  reasons?: ReturnReason[],
 ): HistoryEntry {
   return {
     id: crypto.randomUUID(),
@@ -130,6 +142,7 @@ function historyEntry(
     toStatus: to,
     by: { id: ctx.user.id, fullName: ctx.user.fullName, organizationName: ctx.orgName },
     comment,
+    ...(reasons?.length ? { reasons } : {}),
   }
 }
 
@@ -143,6 +156,8 @@ export const applicationHandlers = [
     const status = url.searchParams.get('status') as ApplicationStatus | null
     const page = Math.max(1, Number(url.searchParams.get('page')) || 1)
     const size = Math.min(100, Math.max(1, Number(url.searchParams.get('size')) || 10))
+    // Navbatda eng uzoq kutayotgan tepada — muddati birinchi tugaydigan ariza birinchi ko'rilsin
+    const waiting = url.searchParams.get('sort') === 'waiting'
 
     const rows = (await db.all('applications'))
       .filter((a) => visible(a, ctx))
@@ -155,7 +170,9 @@ export const applicationHandlers = [
           a.decisionNumber.toLowerCase().includes(q) ||
           (a.documentId?.toLowerCase().includes(q) ?? false),
       )
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .sort((a, b) =>
+        waiting ? a.statusChangedAt.localeCompare(b.statusChangedAt) : b.updatedAt.localeCompare(a.updatedAt),
+      )
 
     return HttpResponse.json<Page<ApplicationListItem>>({
       items: rows.slice((page - 1) * size, page * size).map(toListItem),
@@ -163,6 +180,20 @@ export const applicationHandlers = [
       page,
       size,
     })
+  }),
+
+  // /:id dan oldin turishi shart — aks holda "stats" ariza ID'si deb tushuniladi
+  http.get(`${BASE}/stats`, async ({ request }) => {
+    const ctx = await context(request)
+    if (ctx instanceof Response) return ctx
+    await delay(150)
+    const zero = () => Object.fromEntries(APPLICATION_STATUSES.map((s) => [s, 0])) as Record<ApplicationStatus, number>
+    const stats: ApplicationStats = { byStatus: zero(), overdueByStatus: zero() }
+    for (const a of (await db.all('applications')).filter((x) => visible(x, ctx))) {
+      stats.byStatus[a.status]++
+      if ((currentDeadline(a)?.daysLeft ?? 0) < 0) stats.overdueByStatus[a.status]++
+    }
+    return HttpResponse.json(stats)
   }),
 
   http.post(BASE, async ({ request }) => {
@@ -316,9 +347,10 @@ export const applicationHandlers = [
     const app = await findVisible(String(params.id), ctx)
     if (app instanceof Response) return app
 
-    const { action, comment } = (await request.json().catch(() => ({}))) as {
+    const { action, comment, reasons } = (await request.json().catch(() => ({}))) as {
       action?: ApplicationAction
       comment?: string
+      reasons?: unknown
     }
     if (!action || !APPLICATION_ACTIONS.includes(action)) {
       return problem(400, 'VALIDATION_FAILED', undefined, { action: ['REQUIRED'] })
@@ -331,6 +363,10 @@ export const applicationHandlers = [
 
     const text = comment?.trim() || null
     if (isCommentRequired(action) && !text) return problem(400, 'COMMENT_REQUIRED')
+    const reasonList = Array.isArray(reasons) ? RETURN_REASONS.filter((r) => reasons.includes(r)) : []
+    if (isReasonRequired(action) && !reasonList.length) {
+      return problem(400, 'REASON_REQUIRED', undefined, { reasons: ['REQUIRED'] })
+    }
     if (action === 'SUBMIT') {
       const missing = missingForSubmit(app)
       if (missing.length) return problem(400, 'SUBMIT_INCOMPLETE', undefined, { missing })
@@ -343,7 +379,7 @@ export const applicationHandlers = [
       const ids = (await db.all('applications')).flatMap((a) => (a.documentId ? [a.documentId] : []))
       app.documentId = nextDocumentId(ids, app.documentTypeCode, app.soatoCode, new Date().getFullYear())
     }
-    const entry = historyEntry(ctx, action, app.status, to, text)
+    const entry = historyEntry(ctx, action, app.status, to, text, isReasonRequired(action) ? reasonList : undefined)
     app.history.push(entry)
     app.status = to
     app.statusChangedAt = entry.at

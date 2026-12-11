@@ -7,6 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/Components/ui/tooltip
 import { cn } from '@/Lib/utils'
 import { paths } from '@/Routes/paths'
 
+import QueueCounter from './QueueCounter'
 import { SIDEBAR_ITEMS, type SidebarItem } from './sidebarItems'
 
 interface SidebarNavProps {
@@ -28,7 +29,7 @@ export default function SidebarNav({ collapsed = false, onNavigate }: SidebarNav
         onClick={onNavigate}
         className={({ isActive }) =>
           cn(
-            'flex h-10 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors',
+            'relative flex h-10 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors',
             'text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground',
             isActive && 'bg-sidebar-accent text-sidebar-foreground [&>svg]:text-sidebar-primary',
             collapsed && 'justify-center px-0',
@@ -37,6 +38,7 @@ export default function SidebarNav({ collapsed = false, onNavigate }: SidebarNav
       >
         <item.icon className="size-4.5 shrink-0" />
         {!collapsed && <span className="truncate">{t(`nav.${item.key}`)}</span>}
+        {item.counter === 'centerQueue' && <QueueCounter collapsed={collapsed} />}
       </NavLink>
     )
     return (

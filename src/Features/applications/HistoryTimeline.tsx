@@ -4,6 +4,7 @@ import type { HistoryEntry } from '@/Api/applications/types'
 import { formatDateTime } from '@/Lib/format'
 import { cn } from '@/Lib/utils'
 
+import ReturnReasonList from './ReturnReasonList'
 import { STATUS_DOT } from './statusStyles'
 
 /** Eng yangisi tepada */
@@ -24,6 +25,7 @@ export default function HistoryTimeline({ history }: { history: HistoryEntry[] }
             {h.by.fullName} · {h.by.organizationName}
           </p>
           <p className="text-xs text-muted-foreground">{formatDateTime(h.at)}</p>
+          <ReturnReasonList reasons={h.reasons} className="mt-2" />
           {h.comment && <p className="mt-2 rounded-md bg-muted px-3 py-2 text-sm whitespace-pre-line">{h.comment}</p>}
         </li>
       ))}

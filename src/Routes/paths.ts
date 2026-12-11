@@ -6,6 +6,8 @@ export const paths = {
   applicationNew: '/applications/new',
   applicationDetail: '/applications/:id',
   applicationEdit: '/applications/:id/edit',
+  review: '/review',
+  reviewDetail: '/review/:id',
   employees: '/employees',
   organizations: '/organizations',
   references: '/references',
@@ -13,6 +15,7 @@ export const paths = {
 } as const
 
 export const applicationPath = (id: string) => paths.applicationDetail.replace(':id', id)
+export const reviewPath = (id: string) => paths.reviewDetail.replace(':id', id)
 
 /** Usta qadamlari 1–4; qadam URL'da — sahifa yangilansa ham o'sha joyda qoladi */
 export const applicationEditPath = (id: string, step?: number) =>

@@ -11,7 +11,7 @@ import type { Application } from '@/Api/applications/types'
 import { SEED_ORGANIZATIONS, SEED_USERS, type DbOrganization, type DbUser } from './data/seed'
 import { SEED_APPLICATIONS } from './data/seedApplications'
 
-const SEED_VERSION = 3
+const SEED_VERSION = 4
 
 export interface DbSession {
   accessToken: string

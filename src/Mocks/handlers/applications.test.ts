@@ -9,6 +9,7 @@ import {
   deleteApplicationFn,
   getApplicationFn,
   getApplicationsFn,
+  getApplicationStatsFn,
   updateApplicationFn,
   uploadApplicationFileFn,
 } from '@/Api/applications/applicationsService'
@@ -125,11 +126,21 @@ describe('arizalar API', () => {
     expect(apiErrorCode(error)).toBe('FILE_TYPE_NOT_ALLOWED')
   })
 
-  it('qaytarishda izoh majburiy; Markaz qaytargach tashkilot yana tahrirlay oladi', async () => {
+  it("qaytarishda izoh va Nizom bo'yicha sabab majburiy; Markaz qaytargach tashkilot yana tahrirlay oladi", async () => {
     await as('markaz')
     expect(apiErrorCode(await fail(applicationActionFn('app-0003', { action: 'RETURN' })))).toBe('COMMENT_REQUIRED')
-    const returned = await applicationActionFn('app-0003', { action: 'RETURN', comment: "Chizma o'qilmaydi" })
+    const noReason = await fail(applicationActionFn('app-0003', { action: 'RETURN', comment: "Chizma o'qilmaydi" }))
+    expect(apiErrorCode(noReason)).toBe('REASON_REQUIRED')
+    expect(apiFieldErrors(noReason).reasons).toEqual(['REQUIRED'])
+
+    const returned = await applicationActionFn('app-0003', {
+      action: 'RETURN',
+      comment: "Chizma o'qilmaydi",
+      reasons: ['NOT_COMPLIANT', 'INCOMPLETE'],
+    })
     expect(returned.status).toBe('RETURNED')
+    // Nizomdagi tartibda saqlanadi
+    expect(returned.history.at(-1)?.reasons).toEqual(['INCOMPLETE', 'NOT_COMPLIANT'])
 
     tokenStorage.clear()
     await as('xodim')
@@ -160,5 +171,27 @@ describe('arizalar API', () => {
     const published = await applicationActionFn('app-0005', { action: 'PUBLISH' })
     expect(published.status).toBe('PUBLISHED')
     expect(published.documentId).toBe('БР–1733401–2026–0001')
+  })
+
+  it('navbat: eng uzoq kutayotgan ariza tepada', async () => {
+    await as('markaz')
+    const { items } = await getApplicationsFn({ status: 'SUBMITTED', sort: 'waiting' })
+    expect(items.map((a) => a.number)).toEqual(['A-2026-0006', 'A-2026-0003'])
+  })
+
+  it("statistika foydalanuvchi ko'radigan arizalar bo'yicha hisoblanadi", async () => {
+    await as('markaz')
+    const stats = await getApplicationStatsFn()
+    expect(stats.byStatus.SUBMITTED).toBe(2)
+    expect(stats.byStatus.GIS_RETURNED).toBe(1)
+    expect(stats.byStatus.APPROVED).toBe(1)
+    // Boshqa tashkilotning qoralamasi Markazga ko'rinmaydi
+    expect(stats.byStatus.DRAFT).toBe(0)
+
+    tokenStorage.clear()
+    await as('xodim')
+    const own = await getApplicationStatsFn()
+    expect(own.byStatus.DRAFT).toBe(1)
+    expect(own.byStatus.APPROVED).toBe(0)
   })
 })

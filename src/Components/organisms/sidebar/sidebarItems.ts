@@ -1,4 +1,4 @@
-import { BookOpen, Building2, FileText, LayoutDashboard, Users, type LucideIcon } from 'lucide-react'
+import { BookOpen, Building2, ClipboardCheck, FileText, LayoutDashboard, Users, type LucideIcon } from 'lucide-react'
 
 import type { Permission } from '@/Api/auth/types'
 import { paths } from '@/Routes/paths'
@@ -11,6 +11,8 @@ export interface SidebarItem {
   section: 'main' | 'admin'
   /** Marshrutdagi ruxsat bilan bir xil bo'lishi shart (routes.test tekshiradi) */
   anyOf?: Permission[]
+  /** Yonida ish soni ko'rsatiladi: Markaz navbatidagi arizalar */
+  counter?: 'centerQueue'
 }
 
 export const SIDEBAR_ITEMS: SidebarItem[] = [
@@ -21,6 +23,14 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     icon: FileText,
     section: 'main',
     anyOf: ['APPLICATION_READ_OWN', 'APPLICATION_READ_ALL'],
+  },
+  {
+    key: 'review',
+    path: paths.review,
+    icon: ClipboardCheck,
+    section: 'main',
+    anyOf: ['APPLICATION_REVIEW', 'APPLICATION_PUBLISH'],
+    counter: 'centerQueue',
   },
   { key: 'references', path: paths.references, icon: BookOpen, section: 'main', anyOf: ['REFERENCE_READ'] },
   { key: 'employees', path: paths.employees, icon: Users, section: 'admin', anyOf: ['EMPLOYEE_MANAGE'] },

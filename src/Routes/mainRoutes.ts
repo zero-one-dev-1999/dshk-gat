@@ -12,6 +12,8 @@ import {
   NotificationsPage,
   OrganizationsPage,
   ReferencesPage,
+  ReviewPage,
+  ReviewQueuePage,
 } from './pageImports'
 import { paths } from './paths'
 
@@ -33,6 +35,8 @@ export const MAIN_ROUTES: AppRoute[] = [
     anyOf: ['APPLICATION_READ_OWN', 'APPLICATION_READ_ALL'],
   },
   { path: paths.applicationEdit, page: ApplicationEditPage, anyOf: ['APPLICATION_CREATE'] },
+  { path: paths.review, page: ReviewQueuePage, anyOf: ['APPLICATION_REVIEW', 'APPLICATION_PUBLISH'] },
+  { path: paths.reviewDetail, page: ReviewPage, anyOf: ['APPLICATION_REVIEW', 'APPLICATION_PUBLISH'] },
   { path: paths.employees, page: EmployeesPage, anyOf: ['EMPLOYEE_MANAGE'] },
   { path: paths.organizations, page: OrganizationsPage, anyOf: ['ORGANIZATION_MANAGE'] },
   { path: paths.references, page: ReferencesPage, anyOf: ['REFERENCE_READ'] },

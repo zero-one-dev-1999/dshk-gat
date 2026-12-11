@@ -39,7 +39,7 @@ src/
   Guards/         # AuthGuard, GuestGuard, PermissionGuard
   Layouts/        # AuthLayout, DashboardLayout
   Pages/          # har bir sahifa: Pages/<Nom>/index.tsx (default export)
-  Features/       # domen komponentlari: process/, references/, keyin applications/, map/
+  Features/       # domen komponentlari: process/, references/, applications/, review/, map/
   Components/
     ui/           # shadcn generatsiya qilgan fayllar (qo'lda tahrir minimal)
     common/       # umumiy kichik komponentlar, rhf-elements/
@@ -129,18 +129,38 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 
 ### Arizalar API (mock shartnomasi)
 
-| Metod                | Yo'l                                   | Vazifasi                                                                                   |
-| -------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------ |
-| GET                  | `/applications?q=&status=&page=&size=` | Ro'yxat: tashkilot o'zinikini, Markaz/GIS hammasini (boshqalarning qoralamasidan tashqari) |
-| POST                 | `/applications`                        | Qoralama yaratish (maydonlar ixtiyoriy, lekin berilgani to'g'ri bo'lishi kerak)            |
-| GET / PATCH / DELETE | `/applications/:id`                    | O'qish / qoralamani tahrirlash / hech qachon yuborilmagan qoralamani o'chirish             |
-| POST / DELETE / GET  | `/applications/:id/files[/:fileId]`    | Fayl yuklash (multipart: `kind`, `file`; har turdan bittasi) / o'chirish / yuklab olish    |
-| POST                 | `/applications/:id/actions`            | Holat amali: `{ action, comment? }`                                                        |
+| Metod                | Yo'l                                         | Vazifasi                                                                                                                                         |
+| -------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GET                  | `/applications?q=&status=&page=&size=&sort=` | Ro'yxat: tashkilot o'zinikini, Markaz/GIS hammasini (boshqalarning qoralamasidan tashqari). `sort=waiting` — eng uzoq kutayotgan tepada (navbat) |
+| GET                  | `/applications/stats`                        | Ko'rinadigan arizalar soni holat bo'yicha va muddati o'tganlari (`byStatus`, `overdueByStatus`)                                                  |
+| POST                 | `/applications`                              | Qoralama yaratish (maydonlar ixtiyoriy, lekin berilgani to'g'ri bo'lishi kerak)                                                                  |
+| GET / PATCH / DELETE | `/applications/:id`                          | O'qish / qoralamani tahrirlash / hech qachon yuborilmagan qoralamani o'chirish                                                                   |
+| POST / DELETE / GET  | `/applications/:id/files[/:fileId]`          | Fayl yuklash (multipart: `kind`, `file`; har turdan bittasi) / o'chirish / yuklab olish                                                          |
+| POST                 | `/applications/:id/actions`                  | Holat amali: `{ action, comment?, reasons? }`                                                                                                    |
 
 - Ko'rishga ruxsat bo'lmagan ariza uchun 404 qaytadi (borligi ham oshkor qilinmaydi).
 - `SUBMIT` to'liq bo'lmasa: 400 `SUBMIT_INCOMPLETE`, `errors.missing` — yetishmagan bandlar (`missingForSubmit`).
 - `ACCEPT` da (Markaz qabul qilganda) hujjatga 3-ilova bo'yicha ID beriladi. Qayta qabul qilish va yuklashda ID o'zgarmaydi.
+- `RETURN` (Markaz qaytarishi) da `reasons` majburiy — Nizomning 29-bandidagi sabablar (`RETURN_REASONS`).
+  Bo'sh bo'lsa: 400 `REASON_REQUIRED`. Sabablar tarix yozuvida saqlanadi va tashkilotga ko'rsatiladi.
 - Fayl cheklovlari (`FILE_RULES`) — taxmin, normativda ko'rsatilmagan.
+
+### Markazda ko'rib chiqish (Nizom 27–29-bandlar)
+
+- Navbat sahifasi `/review` — uch tab: yangi (`SUBMITTED`), GIS qaytargan (`GIS_RETURNED`), yuklashga tayyor
+  (`APPROVED`). Qaysi tab ko'rinishi ruxsatga bog'liq (`CENTER_QUEUES` → `APPLICATION_REVIEW` /
+  `APPLICATION_PUBLISH`). Navbatda eng uzoq kutayotgan ariza tepada.
+- Ko'rib chiqish sahifasi `/review/:id`. Yangi arizada tekshiruv ro'yxati: Nizomning 29-bandidagi 4 ta sabab —
+  har biri bitta band. Hammasi "mos" bo'lsa qabul qilinadi (ID beriladi), bitta "kamchilik" qaytarish uchun
+  yetarli va u qaytarish dialogida sabab sifatida oldindan tanlanadi.
+- Tizim faqat bor-yo'qligini biladi (`systemSignals`): maydon va fayllar. Mazmunini (raqamlar mos keladimi)
+  xodim tekshiradi — fayllarni sahifaning o'zida ko'rish mumkin (`FilePreviewDialog`).
+- Har bir band ostida dalil turadi (`CRITERION_EVIDENCE`): arizadagi qaysi qiymatlar qaysi fayl bilan
+  solishtiriladi. Fayl band yonidan ochiladi — xodim boshqa sahifaga o'tmasdan qaror qiladi.
+- Belgilar qoralamasi brauzerda saqlanadi (`Features/review/reviewDraft.ts`): xodim + ariza + holat vaqti
+  bo'yicha. Ariza qayta yuborilsa, tekshiruv yangidan boshlanadi; qaror qilingach qoralama o'chiriladi.
+- Markaz amallari faqat shu sahifada: ariza sahifasida Markaz uchun "Ko'rib chiqish" havolasi turadi.
+- Qoidalar: `Api/applications/reviewRules.ts`, muddatlar: `Api/applications/deadlineRules.ts`.
 
 ### Xarita
 

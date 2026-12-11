@@ -10,6 +10,7 @@ import type {
   BoundaryGeometry,
   FileKind,
   HistoryEntry,
+  ReturnReason,
 } from '@/Api/applications/types'
 
 import { CENTER_ORG_ID, DEMO_ORG_ID, SEED_ORGANIZATIONS } from './seed'
@@ -49,11 +50,11 @@ const files = (appId: string, at: string, kinds: FileKind[]): ApplicationFile[] 
   kinds.map((kind) => ({ id: `${appId}-${kind}`, kind, uploadedAt: at, ...FILE_META[kind] }))
 const ALL_FILES: FileKind[] = ['MAIN_DRAWING', 'EXPLANATORY_NOTE', 'APPROVAL_DOCUMENT']
 
-type Step = [HistoryEntry['action'], ApplicationStatus, keyof typeof PEOPLE, string, string | null]
+type Step = [HistoryEntry['action'], ApplicationStatus, keyof typeof PEOPLE, string, string | null, ReturnReason[]?]
 
 function history(appId: string, steps: Step[]): HistoryEntry[] {
   let from: ApplicationStatus | null = null
-  return steps.map(([action, to, who, at, comment], i) => {
+  return steps.map(([action, to, who, at, comment, reasons], i) => {
     const entry: HistoryEntry = {
       id: `${appId}-h${i}`,
       at,
@@ -62,6 +63,7 @@ function history(appId: string, steps: Step[]): HistoryEntry[] {
       toStatus: to,
       by: PEOPLE[who],
       comment,
+      ...(reasons ? { reasons } : {}),
     }
     from = to
     return entry
@@ -152,6 +154,7 @@ export const SEED_APPLICATIONS: Application[] = [
         'markaz',
         '2026-12-03T12:45:00Z',
         "Tasdiqlovchi hujjatda qaror raqami arizadagidan farq qiladi (312 va 312-Q). Qaror nusxasini qayta yuklang yoki raqamni to'g'rilang.",
+        ['MISMATCH'],
       ],
     ],
   }),
@@ -203,6 +206,72 @@ export const SEED_APPLICATIONS: Application[] = [
       ['CREATE', 'DRAFT', 'hudud', '2026-12-02T08:00:00Z', null],
       ['SUBMIT', 'SUBMITTED', 'hudud', '2026-12-02T15:30:00Z', null],
       ['ACCEPT', 'IN_GIS', 'markaz', '2026-12-04T09:10:00Z', null],
+    ],
+  }),
+  // Markaz navbati: muddati o'tgan yangi ariza (03.12 + 3 ish kuni)
+  app({
+    id: 'app-0006',
+    number: 'A-2026-0006',
+    orgId: 'org-hududloyiha',
+    author: 'hudud',
+    documentName: "Farg'ona shahri bosh rejasi",
+    documentTypeCode: 'БР',
+    soatoCode: '1730401',
+    approvedAt: '2026-11-24',
+    decisionNumber: '45-Q',
+    boundary: hexagon(71.785, 40.385, 0.03),
+    fileKinds: ALL_FILES,
+    steps: [
+      ['CREATE', 'DRAFT', 'hudud', '2026-11-27T10:20:00Z', null],
+      ['SUBMIT', 'SUBMITTED', 'hudud', '2026-12-03T08:45:00Z', null],
+    ],
+  }),
+  // Markaz navbati: GIS kamchilik topib qaytargan — Markaz tashkilotga qaytaradimi yoki GIS'ga qayta yuboradimi
+  app({
+    id: 'app-0007',
+    number: 'A-2026-0007',
+    orgId: DEMO_ORG_ID,
+    author: 'tashkilot',
+    documentName: 'Sergeli tumani "Quyosh" mahallasining batafsil rejalashtirish loyihasi',
+    documentTypeCode: 'БРЛ',
+    soatoCode: '1726283',
+    approvedAt: '2026-11-18',
+    decisionNumber: '1388-Q',
+    boundary: hexagon(69.22, 41.225, 0.008),
+    fileKinds: ALL_FILES,
+    documentId: 'БРЛ–1726283–2026–0001',
+    steps: [
+      ['CREATE', 'DRAFT', 'tashkilot', '2026-11-20T09:00:00Z', null],
+      ['SUBMIT', 'SUBMITTED', 'tashkilot', '2026-11-24T11:30:00Z', null],
+      ['ACCEPT', 'IN_GIS', 'markaz', '2026-11-26T07:15:00Z', null],
+      [
+        'GIS_RETURN',
+        'GIS_RETURNED',
+        'gis',
+        '2026-12-10T12:40:00Z',
+        "Chegaraning shimoli-g'arbiy qismi Sergeli tumani ma'muriy chegarasidan ~120 m chiqib ketgan. Chizmadagi chegara bilan solishtirib, tashkilotdan aniqlashtirish kerak.",
+      ],
+    ],
+  }),
+  // Markaz navbati: GIS tasdiqlagan, bazaga yuklashni kutmoqda
+  app({
+    id: 'app-0008',
+    number: 'A-2026-0008',
+    orgId: 'org-hududloyiha',
+    author: 'hudud',
+    documentName: 'Buxoro shahri bosh rejasi',
+    documentTypeCode: 'БР',
+    soatoCode: '1706401',
+    approvedAt: '2026-11-10',
+    decisionNumber: '311/2',
+    boundary: hexagon(64.42, 39.77, 0.035),
+    fileKinds: ALL_FILES,
+    documentId: 'БР–1706401–2026–0001',
+    steps: [
+      ['CREATE', 'DRAFT', 'hudud', '2026-11-12T08:00:00Z', null],
+      ['SUBMIT', 'SUBMITTED', 'hudud', '2026-11-13T10:00:00Z', null],
+      ['ACCEPT', 'IN_GIS', 'markaz', '2026-11-17T09:30:00Z', null],
+      ['GIS_APPROVE', 'APPROVED', 'gis', '2026-12-10T15:05:00Z', null],
     ],
   }),
 ]

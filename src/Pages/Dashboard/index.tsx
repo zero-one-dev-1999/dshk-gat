@@ -8,6 +8,7 @@ import PageHeader from '@/Components/common/PageHeader'
 import { Badge } from '@/Components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/Components/ui/card'
 import ProcessSteps from '@/Features/process/ProcessSteps'
+import CenterQueueStats from '@/Features/review/CenterQueueStats'
 
 import { QUICK_ACTIONS } from './quickActions'
 
@@ -37,6 +38,8 @@ export default function DashboardPage() {
       />
 
       <div className="space-y-6">
+        <CenterQueueStats />
+
         <Card>
           <CardHeader>
             <CardTitle>{t('dashboard.process')}</CardTitle>

@@ -24,7 +24,8 @@
     "references": "References",
     "notifications": "Notifications",
     "collapse": "Collapse menu",
-    "expand": "Expand menu"
+    "expand": "Expand menu",
+    "review": "Review"
   },
   "roles": {
     "SYSTEM_ADMIN": "System administrator",
@@ -87,7 +88,8 @@
     "SUBMIT_INCOMPLETE": "The application is incomplete",
     "APPLICATION_NOT_EDITABLE": "The application has been submitted and can't be edited",
     "APPLICATION_NOT_DELETABLE": "Only a draft that was never submitted can be deleted",
-    "INVALID_TRANSITION": "The application status has changed. Reload the page"
+    "INVALID_TRANSITION": "The application status has changed. Reload the page",
+    "REASON_REQUIRED": "Select at least one reason for return"
   },
   "header": {
     "language": "Language",
@@ -338,7 +340,11 @@
       "NOT_WGS84": "Coordinates are not in WGS-84 degrees. Reproject the file to EPSG:4326 and load it again",
       "OUTSIDE_UZBEKISTAN": "The boundary is outside Uzbekistan. Check the coordinate order (longitude, latitude)",
       "INVALID_RING": "Invalid polygon ring: at least 3 points are needed"
-    }
+    },
+    "expand": "Expand map",
+    "collapse": "Collapse",
+    "collapseHint": "Collapse (Esc)",
+    "expanded": "Map — full screen"
   },
   "missing": {
     "DOCUMENT_NAME": "Document name",
@@ -394,6 +400,89 @@
       "title": "Publish to the database",
       "text": "The data of application {{number}} will be written to the unified database.",
       "confirm": "Publish"
+    },
+    "reasons": "Reasons for return (Regulation, clause 29)",
+    "RESEND": {
+      "title": "Send back to GIS",
+      "text": "Application {{number}} will be sent back to the GIS check. The document identifier doesn't change.",
+      "confirm": "Send to GIS"
     }
+  },
+  "review": {
+    "title": "Application review",
+    "subtitle": "Applications sent to the Center: accept, return and upload to the database",
+    "dashboardTitle": "Center queue",
+    "tabs": {
+      "SUBMITTED": "New applications",
+      "GIS_RETURNED": "Returned by GIS",
+      "APPROVED": "Ready to upload"
+    },
+    "overdue": "Overdue",
+    "overdueCount": "Overdue: {{n}}",
+    "empty": {
+      "SUBMITTED": "No new applications to review",
+      "GIS_RETURNED": "No applications returned by GIS",
+      "APPROVED": "No applications waiting for upload"
+    },
+    "emptyHint": "New applications will appear here.",
+    "waitingSince": "In queue since",
+    "open": "Review",
+    "backToQueue": "Back to queue",
+    "openDetail": "Application page",
+    "notInQueue": "This application is not in the Center queue now",
+    "notInQueueHint": "Its status has changed — another employee may have already decided on it. You can see its current status on the application page.",
+    "submittedAt": "Submitted: {{date}}",
+    "checklist": {
+      "title": "Checklist",
+      "hint": "Regulation, clause 29. Check each item against the files: if everything matches, the application is accepted; if there are shortcomings, it is returned to the organization."
+    },
+    "criteria": {
+      "INCOMPLETE": {
+        "title": "Data and documents are complete",
+        "text": "The data required by clause 26, the main drawing, the explanatory note, the approval document and the project boundary are provided"
+      },
+      "MISMATCH": {
+        "title": "Data matches the documents",
+        "text": "The document name, approval date and decision number match the approval document and the drawing"
+      },
+      "NOT_COMPLIANT": {
+        "title": "Meets the requirements",
+        "text": "The document type and territory are correct, and the boundary matches the area on the drawing"
+      },
+      "NO_APPROVAL_DOCUMENT": {
+        "title": "Approval document is present",
+        "text": "The decision confirming the document's approval is attached and readable"
+      }
+    },
+    "mark": {
+      "ok": "Matches",
+      "issue": "Issue"
+    },
+    "system": {
+      "ok": "Checked by the system: everything is uploaded",
+      "missing": "System: missing — {{items}}"
+    },
+    "decision": {
+      "pending": "Mark every item to make a decision",
+      "accept": "All items match — the application can be accepted",
+      "return": "Items with issues: {{n}}. The application will be returned to the organization"
+    },
+    "gisRemarks": "GIS specialist's remark",
+    "gisHint": "If the organization must fix the issue, return the application to them (the GIS remark is added to the message and you can edit it). If the Center has resolved it, send it back to GIS.",
+    "publishTitle": "Upload to the database",
+    "publishHint": "The GIS specialist approved the spatial data. After upload, the document data is written to the unified database.",
+    "approvedBy": "Approved by {{who}}, {{date}}",
+    "filesHint": "Click a file name to view it here"
+  },
+  "returnReasons": {
+    "INCOMPLETE": "Data or documents are incomplete",
+    "MISMATCH": "Data and documents don't match",
+    "NOT_COMPLIANT": "Data doesn't meet the requirements",
+    "NO_APPROVAL_DOCUMENT": "No approval document"
+  },
+  "files": {
+    "preview": "View",
+    "previewUnsupported": "This file type can't be opened in the browser. Download it instead.",
+    "previewFailed": "Couldn't open the file. Try downloading it."
   }
 }

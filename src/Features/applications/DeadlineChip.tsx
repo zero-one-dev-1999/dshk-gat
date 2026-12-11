@@ -5,7 +5,7 @@ import type { ApplicationListItem } from '@/Api/applications/types'
 import { formatDate } from '@/Lib/format'
 import { cn } from '@/Lib/utils'
 
-import { currentDeadline } from './deadline'
+import { currentDeadline } from '@/Api/applications/deadlineRules'
 
 type Props = { app: Pick<ApplicationListItem, 'status' | 'approvedAt' | 'statusChangedAt'>; className?: string }
 

@@ -9,6 +9,7 @@ import {
   currentHolder,
   isCommentRequired,
   isEditable,
+  isReasonRequired,
   nextStatus,
   stageDeadline,
 } from './applicationRules'
@@ -56,6 +57,12 @@ describe('applicationRules', () => {
     expect(isCommentRequired('RETURN')).toBe(true)
     expect(isCommentRequired('GIS_RETURN')).toBe(true)
     expect(isCommentRequired('ACCEPT')).toBe(false)
+  })
+
+  it("Markaz qaytarganda Nizomning 29-bandi bo'yicha sabab turi majburiy, GIS qaytarganda emas", () => {
+    expect(isReasonRequired('RETURN')).toBe(true)
+    expect(isReasonRequired('GIS_RETURN')).toBe(false)
+    expect(isReasonRequired('ACCEPT')).toBe(false)
   })
 
   it('faqat qoralama va qaytarilgan ariza tahrirlanadi', () => {
