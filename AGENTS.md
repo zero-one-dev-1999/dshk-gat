@@ -32,7 +32,9 @@ Ishni topshirishdan oldin: `lint`, keyin `typecheck`, keyin `test`, keyin `build
 - `src/Components/ui` — shadcn fayllari. Yangisini `npx shadcn@latest add <nom>` bilan qo'shing.
   Agar `from "cn"` importi paydo bo'lsa, uni `@/Lib/utils` ga almashtiring.
   `select.tsx` da `SelectContent` standarti o'zgartirilgan (`position="popper"`, `align="start"`):
-  menyu maydon ostidan ochiladi. Faylni qayta qo'shsangiz, buni tiklang.
+  menyu maydon ostidan ochiladi. `tabs.tsx` da tab tugmasining fokus halqasi olib tashlangan va
+  `transition-all` o'rniga `transition-colors` qo'yilgan: bosilganda faqat fon almashadi, chiziq yonib-o'chmaydi.
+  Strelka bilan yurganda fokus va faol tab bir xil bo'lgani uchun halqa kerak emas. Bu fayllarni qayta qo'shsangiz, o'zgarishlarni tiklang.
 - Windows'da fayl nomlari registrni farqlamaydi: bir papkada `steps.ts` va `Steps.tsx` kabi faqat
   registri farq qiladigan nomlar bo'lmasin.
 - Commit, push va deploy faqat foydalanuvchi ruxsati bilan qilinadi.
