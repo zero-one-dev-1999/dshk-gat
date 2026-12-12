@@ -7,6 +7,7 @@ import { useAccess, useMe } from '@/Api/auth/useAuth'
 import PageHeader from '@/Components/common/PageHeader'
 import { Badge } from '@/Components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/Components/ui/card'
+import AnalyticsOverview from '@/Features/analytics/AnalyticsOverview'
 import ProcessSteps from '@/Features/process/ProcessSteps'
 import CenterQueueStats from '@/Features/review/CenterQueueStats'
 
@@ -40,15 +41,7 @@ export default function DashboardPage() {
       <div className="space-y-6">
         <CenterQueueStats />
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('dashboard.process')}</CardTitle>
-            <CardDescription>{t('dashboard.processHint')}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ProcessSteps highlightRoles={access.roles} />
-          </CardContent>
-        </Card>
+        <AnalyticsOverview />
 
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">{t('dashboard.quickActions')}</h2>
@@ -71,6 +64,16 @@ export default function DashboardPage() {
             ))}
           </div>
         </section>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('dashboard.process')}</CardTitle>
+            <CardDescription>{t('dashboard.processHint')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ProcessSteps highlightRoles={access.roles} />
+          </CardContent>
+        </Card>
       </div>
     </>
   )

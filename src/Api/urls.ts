@@ -43,3 +43,6 @@ export const organizationAdminUrl = (id: string) => `${organizationUrl(id)}/admi
 export const NOTIFICATIONS_URL = '/notifications'
 export const NOTIFICATIONS_READ_ALL_URL = '/notifications/read-all'
 export const notificationReadUrl = (id: string) => `${NOTIFICATIONS_URL}/${id}/read`
+
+// Tahliliy ko'rsatkichlar (bosh sahifa, hisobotlar)
+export const ANALYTICS_SUMMARY_URL = '/analytics/summary'

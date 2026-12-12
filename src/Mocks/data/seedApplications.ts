@@ -31,7 +31,7 @@ const PEOPLE = {
 }
 
 /** Markaz atrofida noto'g'ri olti burchak — haqiqiy chegaraga o'xshash bo'lsin */
-function hexagon(lon: number, lat: number, size: number): BoundaryGeometry {
+export function hexagon(lon: number, lat: number, size: number): BoundaryGeometry {
   const k = [1, 0.8, 1.1, 0.9, 1.2, 0.85]
   const ring = k.map((r, i) => {
     const a = (Math.PI / 3) * i + 0.3
@@ -48,9 +48,9 @@ const FILE_META: Record<FileKind, { name: string; size: number; mimeType: string
   EXPLANATORY_NOTE: { name: 'Tushuntirish_xati.pdf', size: 2_350_000, mimeType: 'application/pdf' },
   APPROVAL_DOCUMENT: { name: 'Tasdiqlash_qarori.pdf', size: 640_000, mimeType: 'application/pdf' },
 }
-const files = (appId: string, at: string, kinds: FileKind[]): ApplicationFile[] =>
+export const files = (appId: string, at: string, kinds: FileKind[]): ApplicationFile[] =>
   kinds.map((kind) => ({ id: `${appId}-${kind}`, kind, uploadedAt: at, ...FILE_META[kind] }))
-const ALL_FILES: FileKind[] = ['MAIN_DRAWING', 'EXPLANATORY_NOTE', 'APPROVAL_DOCUMENT']
+export const ALL_FILES: FileKind[] = ['MAIN_DRAWING', 'EXPLANATORY_NOTE', 'APPROVAL_DOCUMENT']
 
 type Step = [HistoryEntry['action'], ApplicationStatus, keyof typeof PEOPLE, string, string | null, ReturnReason[]?]
 

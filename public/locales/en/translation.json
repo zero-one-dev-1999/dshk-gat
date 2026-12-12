@@ -32,7 +32,9 @@
     "CENTER_SPECIALIST": "Center specialist",
     "GIS_SPECIALIST": "GIS specialist",
     "ORG_ADMIN": "Organization administrator",
-    "ORG_EMPLOYEE": "Organization employee"
+    "ORG_EMPLOYEE": "Organization employee",
+    "LEADER": "Leader",
+    "OBSERVER": "Observer"
   },
   "status": {
     "DRAFT": "Draft",
@@ -756,6 +758,137 @@
         "title": "Deadline missed",
         "text": "{{number}} · the \"{{stage}}\" stage is {{days}} working day(s) overdue."
       }
+    }
+  },
+  "analytics": {
+    "title": "Indicators",
+    "subtitle": "Regulation deadlines and application flow — for the applications you can see",
+    "period": "Period",
+    "region": "Region",
+    "allRegions": "All regions",
+    "searchRegion": "Type a region name...",
+    "periods": {
+      "month": "This month",
+      "quarter": "This quarter",
+      "year": "This year"
+    },
+    "showTable": "Table view",
+    "showChart": "Chart view",
+    "empty": "No data for the selected period",
+    "loadError": "Could not load the indicators. Refresh the page.",
+    "previous": "previous period: {{value}}",
+    "noPrevious": "no data for the previous period",
+    "points": "{{value}} pp",
+    "kpi": {
+      "received": "Received",
+      "receivedHint": "Applications sent to the Center for the first time",
+      "registered": "Registered",
+      "registeredHint": "Documents accepted by the Center and given an ID (cl. 28)",
+      "returned": "Returned",
+      "returnedHint": "Returns to organizations for correction (cl. 29)",
+      "onTime": "On time",
+      "onTimeHint": "Share of stages completed within the Regulation deadline"
+    },
+    "series": {
+      "received": "Received",
+      "registered": "Registered",
+      "returned": "Returned"
+    },
+    "trend": {
+      "title": "Application flow",
+      "weekly": "By week",
+      "monthly": "By month",
+      "partialWeek": "The last point is the current week, which is not over yet.",
+      "partialMonth": "The last point is the current month, which is not over yet.",
+      "weekOf": "Week of {{date}}"
+    },
+    "table": {
+      "period": "Period"
+    },
+    "returnReasons": {
+      "title": "Return reasons",
+      "description": "Per clause 29 of the Regulation. One return can have several reasons.",
+      "reason": "Reason",
+      "count": "Times"
+    },
+    "documentTypes": {
+      "title": "Document types",
+      "description": "Documents registered in the period, by the types in Annex 3",
+      "type": "Document type"
+    },
+    "regions": {
+      "title": "By region",
+      "description": "Received and registered applications by region. Zero means no applications from the region.",
+      "region": "Region"
+    },
+    "organizations": {
+      "title": "By organization",
+      "description": "Activity in the period and applications sent later than 10 working days (cl. 26)",
+      "organization": "Organization",
+      "lateSubmissions": "Sent late"
+    },
+    "stages": {
+      "title": "Deadline compliance",
+      "description": "Each stage is compared with the Regulation deadline (in working days). Stages completed in the period.",
+      "norm": "limit: {{n}} working days",
+      "onTime": "On time: {{done}} / {{total}}",
+      "avg": "Average: {{value}} working days",
+      "overdueNow": "Overdue now: {{n}}",
+      "noData": "No stages completed in this period",
+      "stage": "Stage",
+      "normCol": "Limit, working days",
+      "completedCol": "Completed",
+      "onTimeCol": "On time",
+      "avgCol": "Average, working days",
+      "overdueCol": "Overdue now",
+      "SUBMISSION": {
+        "name": "Sending the application",
+        "basis": "cl. 26"
+      },
+      "CENTER_REVIEW": {
+        "name": "Center review",
+        "basis": "cl. 27"
+      },
+      "SPATIAL_REVIEW": {
+        "name": "Spatial data",
+        "basis": "cl. 31"
+      },
+      "PUBLICATION": {
+        "name": "Publishing to the database",
+        "basis": "cl. 32"
+      },
+      "EMPLOYEE_APPROVAL": {
+        "name": "Employee registration",
+        "basis": "cl. 21"
+      }
+    },
+    "monthShort": {
+      "m1": "Jan",
+      "m2": "Feb",
+      "m3": "Mar",
+      "m4": "Apr",
+      "m5": "May",
+      "m6": "Jun",
+      "m7": "Jul",
+      "m8": "Aug",
+      "m9": "Sep",
+      "m10": "Oct",
+      "m11": "Nov",
+      "m12": "Dec"
+    },
+    "monthLong": {
+      "m1": "January",
+      "m2": "February",
+      "m3": "March",
+      "m4": "April",
+      "m5": "May",
+      "m6": "June",
+      "m7": "July",
+      "m8": "August",
+      "m9": "September",
+      "m10": "October",
+      "m11": "November",
+      "m12": "December"
     }
   }
 }

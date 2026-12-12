@@ -26,3 +26,6 @@ export function saveBlob(blob: Blob, fileName: string) {
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+
+/** Foiz: 0.8412 → "84%" */
+export const formatPercent = (ratio: number) => `${Math.round(ratio * 100)}%`

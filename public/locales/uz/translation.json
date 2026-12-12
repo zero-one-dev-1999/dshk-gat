@@ -32,7 +32,9 @@
     "CENTER_SPECIALIST": "Markaz mutaxassisi",
     "GIS_SPECIALIST": "GIS mutaxassisi",
     "ORG_ADMIN": "Tashkilot administratori",
-    "ORG_EMPLOYEE": "Tashkilot xodimi"
+    "ORG_EMPLOYEE": "Tashkilot xodimi",
+    "LEADER": "Rahbar",
+    "OBSERVER": "Kuzatuvchi"
   },
   "status": {
     "DRAFT": "Qoralama",
@@ -756,6 +758,137 @@
         "title": "Muddat o'tib ketdi",
         "text": "{{number}} · «{{stage}}» bosqichining muddati {{days}} ish kuni o'tib ketdi."
       }
+    }
+  },
+  "analytics": {
+    "title": "Ko'rsatkichlar",
+    "subtitle": "Nizomda belgilangan muddatlar va ariza oqimi — siz ko'ra oladigan arizalar bo'yicha",
+    "period": "Davr",
+    "region": "Hudud",
+    "allRegions": "Barcha hududlar",
+    "searchRegion": "Hudud nomini yozing...",
+    "periods": {
+      "month": "Joriy oy",
+      "quarter": "Joriy chorak",
+      "year": "Joriy yil"
+    },
+    "showTable": "Jadval ko'rinishi",
+    "showChart": "Diagramma ko'rinishi",
+    "empty": "Tanlangan davrda ma'lumot yo'q",
+    "loadError": "Ko'rsatkichlarni yuklab bo'lmadi. Sahifani yangilang.",
+    "previous": "oldingi davrda: {{value}}",
+    "noPrevious": "oldingi davrda ma'lumot yo'q",
+    "points": "{{value}} p.p.",
+    "kpi": {
+      "received": "Kelib tushgan",
+      "receivedHint": "Markazga birinchi marta yuborilgan arizalar",
+      "registered": "Hisobga olingan",
+      "registeredHint": "Markaz qabul qilib ID bergan hujjatlar (28-band)",
+      "returned": "Qaytarilgan",
+      "returnedHint": "Tashkilotga tuzatish uchun qaytarishlar (29-band)",
+      "onTime": "Muddatida",
+      "onTimeHint": "Nizomdagi muddatda yakunlangan bosqichlar ulushi"
+    },
+    "series": {
+      "received": "Kelib tushgan",
+      "registered": "Hisobga olingan",
+      "returned": "Qaytarilgan"
+    },
+    "trend": {
+      "title": "Arizalar oqimi",
+      "weekly": "Haftalab",
+      "monthly": "Oylab",
+      "partialWeek": "Oxirgi nuqta — joriy hafta, u hali tugamagan.",
+      "partialMonth": "Oxirgi nuqta — joriy oy, u hali tugamagan.",
+      "weekOf": "{{date}} dan boshlangan hafta"
+    },
+    "table": {
+      "period": "Davr"
+    },
+    "returnReasons": {
+      "title": "Qaytarish sabablari",
+      "description": "Nizomning 29-bandi bo'yicha. Bitta qaytarishda bir nechta sabab bo'lishi mumkin.",
+      "reason": "Sabab",
+      "count": "Necha marta"
+    },
+    "documentTypes": {
+      "title": "Hujjat turlari",
+      "description": "Davrda hisobga olingan hujjatlar, 3-ilova bo'yicha turlar",
+      "type": "Hujjat turi"
+    },
+    "regions": {
+      "title": "Hududlar kesimi",
+      "description": "Viloyatlar bo'yicha kelib tushgan va hisobga olingan arizalar. Nol — bu hududdan ariza yo'q.",
+      "region": "Hudud"
+    },
+    "organizations": {
+      "title": "Tashkilotlar kesimi",
+      "description": "Davrdagi faollik va 10 ish kunidan kech yuborilgan arizalar (26-band)",
+      "organization": "Tashkilot",
+      "lateSubmissions": "Kech yuborilgan"
+    },
+    "stages": {
+      "title": "Muddatlarga rioya",
+      "description": "Har bir bosqich Nizomdagi muddat bilan solishtiriladi (ish kunida). Davrda yakunlangan bosqichlar.",
+      "norm": "me'yor: {{n}} ish kuni",
+      "onTime": "Muddatida: {{done}} / {{total}}",
+      "avg": "O'rtacha: {{value}} ish kuni",
+      "overdueNow": "Hozir kechikayotgan: {{n}}",
+      "noData": "Bu davrda yakunlangan bosqich yo'q",
+      "stage": "Bosqich",
+      "normCol": "Me'yor, ish kuni",
+      "completedCol": "Yakunlangan",
+      "onTimeCol": "Muddatida",
+      "avgCol": "O'rtacha, ish kuni",
+      "overdueCol": "Hozir kechikayotgan",
+      "SUBMISSION": {
+        "name": "Arizani yuborish",
+        "basis": "26-band"
+      },
+      "CENTER_REVIEW": {
+        "name": "Markaz tahlili",
+        "basis": "27-band"
+      },
+      "SPATIAL_REVIEW": {
+        "name": "Fazoviy ma'lumotlar",
+        "basis": "31-band"
+      },
+      "PUBLICATION": {
+        "name": "Bazaga joylash",
+        "basis": "32-band"
+      },
+      "EMPLOYEE_APPROVAL": {
+        "name": "Xodimni ro'yxatdan o'tkazish",
+        "basis": "21-band"
+      }
+    },
+    "monthShort": {
+      "m1": "Yan",
+      "m2": "Fev",
+      "m3": "Mar",
+      "m4": "Apr",
+      "m5": "May",
+      "m6": "Iyun",
+      "m7": "Iyul",
+      "m8": "Avg",
+      "m9": "Sen",
+      "m10": "Okt",
+      "m11": "Noy",
+      "m12": "Dek"
+    },
+    "monthLong": {
+      "m1": "Yanvar",
+      "m2": "Fevral",
+      "m3": "Mart",
+      "m4": "Aprel",
+      "m5": "May",
+      "m6": "Iyun",
+      "m7": "Iyul",
+      "m8": "Avgust",
+      "m9": "Sentabr",
+      "m10": "Oktabr",
+      "m11": "Noyabr",
+      "m12": "Dekabr"
     }
   }
 }

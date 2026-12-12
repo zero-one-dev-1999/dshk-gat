@@ -62,7 +62,11 @@ describe('tashkilotlar API', () => {
   it("ro'yxat: filtrlar (holat, viloyat, STIR) va hisoblagichlar", async () => {
     await as('admin')
     const all = await getOrganizationsFn({ type: 'PROJECT_ORG' })
-    expect(all.map((o) => o.id)).toEqual(['org-hududloyiha', 'org-qurilish', 'org-shaharloyiha'])
+    // Demo hajm generatori (demoVolume.ts) yana 6 ta tashkilot qo'shadi
+    expect(all).toHaveLength(9)
+    expect(all.map((o) => o.id)).toEqual(
+      expect.arrayContaining(['org-hududloyiha', 'org-qurilish', 'org-shaharloyiha']),
+    )
     const demo = all.find((o) => o.id === 'org-shaharloyiha')!
     expect(demo.admin?.username).toBe('tashkilot')
     expect(demo.employeeCount).toBe(2)

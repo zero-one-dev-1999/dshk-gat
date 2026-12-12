@@ -8,6 +8,8 @@ export const ROLES = [
   'GIS_SPECIALIST', // Markaz (GIS bo'limi) — fazoviy ma'lumotlarni ko'rib chiqadi, 2D/3D shakllantiradi
   'ORG_ADMIN', // Loyiha tashkiloti — mas'ul xodim (admin): xodimlarni boshqaradi, ariza yuboradi
   'ORG_EMPLOYEE', // Loyiha tashkiloti — xodim: ariza tayyorlaydi va yuboradi
+  'LEADER', // Rahbar yoki vakolatli boshqaruvchi (TZ 4.1.3.2, 7-rol): hisobotlar va tahliliy ma'lumotlar
+  'OBSERVER', // Kuzatuvchi (TZ 4.1.3.2, 8-rol): faqat ko'rish, qidiruv va filtrlash
 ] as const
 export type Role = (typeof ROLES)[number]
 
@@ -27,6 +29,8 @@ export const PERMISSIONS = [
   /** Markaz: xodim arizalarini tasdiqlaydi yoki rad etadi (Nizomning 21-bandi) */
   'EMPLOYEE_APPROVE',
   'ORGANIZATION_MANAGE',
+  /** Tizim bo'yicha tahliliy ko'rsatkichlar: bosqichlar muddati, tashkilotlar kesimi (Nizom 10-band — monitoring) */
+  'REPORT_READ',
 ] as const
 export type Permission = (typeof PERMISSIONS)[number]
 

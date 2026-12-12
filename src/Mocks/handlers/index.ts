@@ -1,3 +1,4 @@
+import { analyticsHandlers } from './analytics'
 import { applicationHandlers } from './applications'
 import { authHandlers } from './auth'
 import { employeeHandlers } from './employees'
@@ -12,4 +13,5 @@ export const handlers = [
   ...employeeHandlers,
   ...organizationHandlers,
   ...notificationHandlers,
+  ...analyticsHandlers,
 ]

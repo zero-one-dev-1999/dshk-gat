@@ -100,7 +100,8 @@ describe('ilova oqimi', () => {
   it('Markaz yangi ariza yarata olmaydi', async () => {
     renderAt(paths.applications)
     await signIn('markaz', 'Markaz@2026')
-    expect(await screen.findByText('A-2026-0005')).toBeInTheDocument()
+    // Ro'yxat oxirgi o'zgarish bo'yicha — eng yangisi tepada
+    expect(await screen.findByText('A-2026-0007')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'applications.new' })).not.toBeInTheDocument()
   })
 
@@ -327,8 +328,35 @@ describe('ilova oqimi', () => {
     renderAt(`${paths.notifications}?tab=unread`)
     await signIn('markaz', 'Markaz@2026')
 
-    expect((await screen.findAllByRole('button', { name: /notifications.types/ })).length).toBeGreaterThan(0)
+    // Bildirishnomalar GET'i muddat ogohlantirishlarini butun arizalar ustida hisoblaydi — yuklangan muhitda sekinroq
+    const items = await screen.findAllByRole('button', { name: /notifications.types/ }, { timeout: 5000 })
+    expect(items.length).toBeGreaterThan(0)
     await user.click(screen.getAllByRole('button', { name: 'notifications.markAllRead' })[0])
     expect(await screen.findByText('notifications.emptyUnread')).toBeInTheDocument()
+  })
+
+  it("bosh sahifa: rahbar tashkilotlar kesimi va viloyat filtrini ko'radi, tashkilot — faqat o'z oqimini", async () => {
+    renderAt(paths.dashboard)
+    await signIn('rahbar', 'Rahbar@2026')
+    expect(await screen.findByText('analytics.organizations.title', {}, { timeout: 5000 })).toBeInTheDocument()
+    expect(screen.getByText('analytics.stages.title')).toBeInTheDocument()
+    expect(screen.getByText('analytics.allRegions')).toBeInTheDocument()
+
+    // Jadval ko'rinishiga o'tish — xuddi shu raqamlar matn sifatida
+    const user = userEvent.setup()
+    // Almashtirgich ma'lumot kelgandan keyin chiqadi (yuklanayotganda jadval yo'q)
+    const toggles = await screen.findAllByRole('button', { name: 'analytics.showTable' }, { timeout: 5000 })
+    await user.click(toggles[0])
+    expect(screen.getByRole('columnheader', { name: 'analytics.table.period' })).toBeInTheDocument()
+  })
+
+  it("bosh sahifa: tashkilot xodimi reyestr kesimlari va tashkilotlar jadvalini ko'rmaydi", async () => {
+    renderAt(paths.dashboard)
+    await signIn('xodim', 'Xodim@2026')
+    expect(await screen.findByText('analytics.kpi.received', {}, { timeout: 5000 })).toBeInTheDocument()
+    expect(screen.getByText('analytics.returnReasons.title')).toBeInTheDocument()
+    expect(screen.queryByText('analytics.organizations.title')).not.toBeInTheDocument()
+    expect(screen.queryByText('analytics.regions.title')).not.toBeInTheDocument()
+    expect(screen.queryByText('analytics.allRegions')).not.toBeInTheDocument()
   })
 })

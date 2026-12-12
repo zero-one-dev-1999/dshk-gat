@@ -11,6 +11,12 @@ Tuzilma MONETARY loyihasi andozasida, domen mantiqi esa DSHK-GAT'niki.
   kodlari shu yerdan olinadi. Haqiqiy backend ulanganda faqat `.env` o'zgaradi:
   `VITE_API_URL=...` va `VITE_USE_MOCKS=false`.
 - Normativ asos `docs/normativ/` papkasida: TZ, Nizom, Talablar (2-ilova) va ID tartibi (3-ilova).
+- **GIS ish joyi bu ilovada qilinmaydi** (rahbar qarori 2026-12-11): GIS bo'limining o'z tizimi bor, ikkala tizim
+  bitta bazaga ulangan. Bu yerda GIS faqat ariza holatini o'zgartiradi (`IN_GIS` → `APPROVED` / `GIS_RETURNED`).
+- **Demo ma'lumotlar** ikki qismdan iborat. `Mocks/data/seedApplications.ts` — qo'lda yozilgan ssenariylar: Markaz
+  navbatlari (`SUBMITTED`, `GIS_RETURNED`, `APPROVED`) faqat shu yerda, testlar ularning aniq tarkibiga tayanadi.
+  `Mocks/data/demoVolume.ts` — bosh sahifa diagrammalari uchun deterministik generator: 2026-yil avgust–dekabr,
+  ~180 ariza, 6 ta qo'shimcha tashkilot. Uning arizalari faqat `PUBLISHED`, `RETURNED` yoki `IN_GIS` holatida.
 
 ## 2. Texnologiyalar
 
@@ -78,6 +84,9 @@ public/locales/<lng>/translation.json
 - Sidebar bandining ruxsati marshrut ruxsati bilan bir xil bo'lishi shart. Buni `Routes/routes.test.ts`
   tekshiradi.
 - Ruxsat yo'q bo'lsa tugma ko'rsatilmaydi. Bu faqat interfeysni tozalaydi: yakuniy tekshiruv serverda.
+- TZ 4.1.3.2 dagi rollardan `LEADER` (rahbar yoki vakolatli boshqaruvchi: `REPORT_READ` bilan tahliliy
+  ma'lumotlar) va `OBSERVER` (kuzatuvchi: faqat ko'rish) qo'shilgan. Ikkalasi Markaz xodimi, arizalarni o'zgartira
+  olmaydi.
 
 ### Biznes qoidalari
 
@@ -207,6 +216,28 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 | GET   | `/notifications?unread=&size=` | Yangidan eskiga; `total` va `unread` (o'qilmaganlar soni) bilan |
 | POST  | `/notifications/:id/read`      | O'qilgan deb belgilash (boshqaning xabari — 404)                |
 | POST  | `/notifications/read-all`      | Hammasini o'qilgan qilish                                       |
+
+### Bosh sahifa ko'rsatkichlari (Nizom 10-band, TZ 4.1.3.2)
+
+- Markaz muddatlar monitoringini olib boradi (Nizom 10-band) — shuning uchun asosiy ko'rsatkich bosqichlarning
+  Nizomdagi muddatga rioyasi: yuborish 10 ish kuni (26-band), Markaz tahlili 3 (27), fazoviy ma'lumotlar 5 (31),
+  bazaga joylash 1 (32), xodimni ro'yxatdan o'tkazish 2 (21).
+- Ta'riflar `Api/analytics/analyticsRules.ts` da: "kelib tushgan" — birinchi yuborish, "hisobga olingan" — birinchi
+  qabul (ID berilgan), "qaytarilgan" — har bir `RETURN`. Bosqich davrda **yakunlangani** bo'yicha hisoblanadi;
+  hozir ochiq va muddati o'tganlar alohida (`overdueNow`). Bloklanib to'xtagan bosqich kechikish emas.
+- Raqamlar foydalanuvchi ko'ra oladigan arizalar ustida (`canView`): tashkilot — o'zinikini, Markaz — hammasini.
+  Qaysi blok chiqishi `Features/analytics/analyticsSections.ts` da (ruxsat bo'yicha). Tashkilotlar kesimi — faqat
+  `REPORT_READ`. GIS va kuzatuvchi — faqat reyestr ko'rsatkichlari.
+- Davr: joriy oy, chorak (standart) yoki yil — kalendar boshidan bugungacha; taqqoslash undan oldingi teng
+  uzunlikdagi davr bilan. Hisobot davriyligi hozircha bizning qarorimiz (rahbar: backend kelganda o'zgartirsa bo'ladi).
+  Oldingi qiymat 5 dan kichik bo'lsa foiz o'zgarish ko'rsatilmaydi.
+- Diagramma ranglari entity'ga bog'langan (`--chart-1..3`, `Features/analytics/series.ts`): kelib tushgan — ko'k,
+  qaytarilgan — to'q sariq, hisobga olingan — yashil-moviy. Rang ko'rlikka tekshirilgan; har diagrammada qiymat
+  yozilgan va jadval ko'rinishi bor (`ChartCard`).
+
+| Metod | Yo'l                                       | Vazifasi                                                                                           |
+| ----- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| GET   | `/analytics/summary?from=&to=&regionCode=` | Davr ko'rsatkichlari, trend, kesimlar, bosqichlar. Noto'g'ri davr/viloyat: 400 `VALIDATION_FAILED` |
 
 ### Filtrlar
 

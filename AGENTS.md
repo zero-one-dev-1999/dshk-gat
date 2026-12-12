@@ -23,6 +23,9 @@ Ishni topshirishdan oldin: `lint`, keyin `typecheck`, keyin `test`, keyin `build
 - Biznes qoidalari `*Rules.ts` sof funksiyalariga yoziladi va testlanadi.
 - Normativ matnlar (`Mocks/data/*`) manbadagidek kirillda turadi. Ularni qo'lda lotinga ko'chirmang.
 - Hujjat ID'si (`TT–SOATO–YYYY–NNNN`) hech qachon qo'lda kiritilmaydi.
+- Markaz navbatlaridagi (`SUBMITTED`, `GIS_RETURNED`, `APPROVED`) demo arizalar faqat `Mocks/data/seedApplications.ts` da.
+  `demoVolume.ts` generatori ularni yaratmaydi — testlar navbatlarning aniq tarkibiga tayanadi.
+- GIS ish joyi bu ilovada qilinmaydi: GIS bo'limining o'z tizimi bor (rahbar qarori 2026-12-11).
 - Yangi tarjima kaliti to'rttala tilga qo'shiladi (`public/locales/*`). Buni `i18n/locales.test.ts`
   tekshiradi.
 - Komponent fayllaridan konstanta eksport qilinmaydi.

@@ -37,8 +37,14 @@ export default function AuthLayout() {
           </div>
           <LanguageSwitcher />
         </div>
-        <div className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-6 pb-10">
-          <Outlet />
+        {/*
+          items-center bu yerda ishlatilmaydi: kontent balanddan oshsa, u tepaga ham "toshib" ketadi va
+          yuqori qismiga skroll qilib bo'lmaydi. m-auto esa joy bo'lsa o'rtalaydi, bo'lmasa tepadan boshlaydi.
+        */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-10">
+          <div className="m-auto flex w-full justify-center">
+            <Outlet />
+          </div>
         </div>
       </main>
     </div>

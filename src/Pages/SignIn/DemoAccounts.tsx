@@ -32,7 +32,8 @@ export default function DemoAccounts({ onPick }: { onPick: (username: string, pa
         </AccordionTrigger>
         <AccordionContent className="space-y-2">
           <p className="text-xs text-muted-foreground">{t('auth.demoHint')}</p>
-          <ul className="grid gap-1.5">
+          {/* minmax(0,1fr) — uzun nom qatorni kengaytirmasin, matn qisqartirilsin (aks holda login kesiladi) */}
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
             {ACCOUNTS.map((u) => (
               <li key={u.id}>
                 <button

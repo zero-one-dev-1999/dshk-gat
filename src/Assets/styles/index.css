@@ -43,6 +43,15 @@
   --status-gis: oklch(0.52 0.2 295);
   --status-ready: oklch(0.6 0.12 225);
   --status-published: oklch(0.6 0.15 155);
+
+  /*
+   * Diagramma seriyalari — rang entity'ga bog'langan, hamma diagrammada bir xil:
+   * 1 — kelib tushgan, 2 — qaytarilgan, 3 — hisobga olingan. Rang ko'rlikka tekshirilgan (dataviz validator,
+   * barcha juftliklar); 2 va 3 oq fonda 3:1 dan past — shuning uchun qiymatlar yozib qo'yiladi va jadval ko'rinishi bor.
+   */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
 }
 
 .dark {
@@ -65,6 +74,9 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.68 0.14 255);
   --sidebar: oklch(0.15 0.02 265);
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
 }
 
 @theme inline {
@@ -103,6 +115,9 @@
   --color-status-gis: var(--status-gis);
   --color-status-ready: var(--status-ready);
   --color-status-published: var(--status-published);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
 }
 
 @layer base {
