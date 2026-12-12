@@ -1,4 +1,13 @@
-import { BookOpen, Building2, ClipboardCheck, FileText, LayoutDashboard, Users, type LucideIcon } from 'lucide-react'
+import {
+  BookOpen,
+  Building2,
+  ClipboardCheck,
+  FileChartColumn,
+  FileText,
+  LayoutDashboard,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 
 import type { Permission } from '@/Api/auth/types'
 import { paths } from '@/Routes/paths'
@@ -32,6 +41,8 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     anyOf: ['APPLICATION_REVIEW', 'APPLICATION_PUBLISH'],
     counter: 'centerQueue',
   },
+  // Yig'ma hisobot (Nizom 10-band) — Markaz va rahbar
+  { key: 'reports', path: paths.reports, icon: FileChartColumn, section: 'main', anyOf: ['REPORT_READ'] },
   { key: 'references', path: paths.references, icon: BookOpen, section: 'main', anyOf: ['REFERENCE_READ'] },
   {
     key: 'employees',

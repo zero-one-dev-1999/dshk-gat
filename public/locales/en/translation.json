@@ -25,7 +25,8 @@
     "notifications": "Notifications",
     "collapse": "Collapse menu",
     "expand": "Expand menu",
-    "review": "Review"
+    "review": "Review",
+    "reports": "Reports"
   },
   "roles": {
     "SYSTEM_ADMIN": "System administrator",
@@ -889,6 +890,106 @@
       "m10": "October",
       "m11": "November",
       "m12": "December"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Consolidated report for submission to the National Committee (Regulation, cl. 10)",
+    "periodType": "Period type",
+    "period": "Reporting period",
+    "types": {
+      "month": "Month",
+      "quarter": "Quarter",
+      "year": "Year"
+    },
+    "monthLabel": "{{month}} {{year}}",
+    "quarterLabel": "Q{{quarter}} {{year}}",
+    "yearLabel": "{{year}}",
+    "inProgress": "in progress",
+    "exportExcel": "Excel",
+    "exportPdf": "PDF / Print",
+    "exportError": "Could not prepare the file. Please try again.",
+    "loadError": "Could not load the report. Refresh the page.",
+    "total": "Total",
+    "doc": {
+      "title": "Consolidated report on the registration of urban planning documents",
+      "period": "Reporting period",
+      "comparedWith": "Comparison period",
+      "generated": "Generated",
+      "author": "Prepared by",
+      "incomplete": "The period has not ended yet — data as of {{date}}. Compared with the same part of the previous period.",
+      "basis": "Generated automatically from system data under cl. 10 of the Regulation. Deadlines are in working days (cl. 21, 26, 27, 31, 32).",
+      "signature": "Signature",
+      "date": "Date"
+    },
+    "cols": {
+      "indicator": "Indicator",
+      "current": "Reporting period",
+      "previous": "Comparison period",
+      "change": "Change",
+      "received": "Received",
+      "registered": "Registered",
+      "returned": "Returned",
+      "published": "Published",
+      "onTimeRate": "Share of stages completed on time",
+      "registryTotal": "Total in registry",
+      "region": "Region",
+      "violations": "Deadline breaches",
+      "documentType": "Document type",
+      "stage": "Stage",
+      "norm": "Norm, working days",
+      "completed": "Completed",
+      "onTime": "On time",
+      "share": "Share",
+      "avg": "Average, working days",
+      "overdueNow": "Overdue now",
+      "reason": "Reason",
+      "count": "Count",
+      "organization": "Organization",
+      "lateSubmissions": "Submitted late",
+      "application": "Application",
+      "started": "Started",
+      "finished": "Finished",
+      "days": "Duration, working days",
+      "ongoing": "ongoing"
+    },
+    "sections": {
+      "kpis": {
+        "title": "1. Key indicators",
+        "sheet": "Key indicators",
+        "note": "Percentage change is not calculated when the previous value is below 5. Total in registry — as of the end of the period."
+      },
+      "regions": {
+        "title": "2. By region",
+        "sheet": "Regions",
+        "note": "Deadline breaches — stages that exceeded the Regulation deadline (including Centre and GIS stages)."
+      },
+      "documentTypes": {
+        "title": "3. By document type",
+        "sheet": "Document types"
+      },
+      "stages": {
+        "title": "4. Deadline compliance",
+        "sheet": "Deadlines",
+        "note": "Stages completed in the period. “Overdue now” — as of the report date."
+      },
+      "returnReasons": {
+        "title": "5. Return reasons (cl. 29)",
+        "sheet": "Return reasons",
+        "note": "One return may list several reasons."
+      },
+      "organizations": {
+        "title": "6. By organization",
+        "sheet": "Organizations",
+        "note": "Organizations active in the period. Submitted late — more than 10 working days after approval (cl. 26).",
+        "empty": "No activity in the period"
+      },
+      "violations": {
+        "title": "7. Deadline breaches",
+        "sheet": "Deadline breaches",
+        "note": "Stages completed late in the period; for an unfinished period, also those overdue now.",
+        "empty": "No deadline breaches in the period"
+      }
     }
   }
 }

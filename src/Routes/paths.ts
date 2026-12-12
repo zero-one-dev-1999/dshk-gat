@@ -12,6 +12,7 @@ export const paths = {
   organizations: '/organizations',
   references: '/references',
   notifications: '/notifications',
+  reports: '/reports',
 } as const
 
 export const applicationPath = (id: string) => paths.applicationDetail.replace(':id', id)

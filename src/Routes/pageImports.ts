@@ -14,3 +14,4 @@ export const ApplicationDetailPage = lazy(() => import('@/Pages/ApplicationDetai
 export const ApplicationEditPage = lazy(() => import('@/Pages/ApplicationEdit'))
 export const ReviewQueuePage = lazy(() => import('@/Pages/ReviewQueue'))
 export const ReviewPage = lazy(() => import('@/Pages/Review'))
+export const ReportsPage = lazy(() => import('@/Pages/Reports'))

@@ -41,7 +41,7 @@ const YEAR = { from: '2026-01-01', to: '2026-12-11' }
 const stagesOf = (s: Awaited<ReturnType<typeof getAnalyticsSummaryFn>>) => s.stages.map((x) => x.stage)
 
 describe('analytics API', () => {
-  it("Markaz hammasini, tashkilot faqat o'zini ko'radi; tashkilotlar kesimi faqat rahbarga", async () => {
+  it("Markaz hammasini, tashkilot faqat o'zini ko'radi; tashkilotlar kesimi — hisobot ruxsati bilan", async () => {
     await as('markaz')
     const center = await getAnalyticsSummaryFn(YEAR)
     await as('tashkilot')
@@ -53,7 +53,8 @@ describe('analytics API', () => {
     expect(org.current.received).toBeLessThan(center.current.received)
     expect(leader.current).toEqual(center.current)
 
-    expect(center.organizations).toBeNull()
+    // Yig'ma hisobotni Markaz tuzadi (Nizom 10-band) — REPORT_READ unda ham bor
+    expect(center.organizations).not.toBeNull()
     expect(org.organizations).toBeNull()
     expect(leader.organizations?.map((o) => o.id)).toContain('org-shaharloyiha')
     // Diagramma uchun hajm bor: yil oylab (tizim ishga tushgan avgustdan), hisobga olinganlar yuzdan ortiq
@@ -75,7 +76,7 @@ describe('analytics API', () => {
       ['admin', true],
       ['rahbar', true],
       ['tashkilot', true],
-      ['markaz', false],
+      ['markaz', true],
       ['xodim', false],
     ] as const) {
       await as(user)

@@ -25,7 +25,8 @@
     "notifications": "Bildirishnomalar",
     "collapse": "Menyuni yig'ish",
     "expand": "Menyuni yoyish",
-    "review": "Ko'rib chiqish"
+    "review": "Ko'rib chiqish",
+    "reports": "Hisobotlar"
   },
   "roles": {
     "SYSTEM_ADMIN": "Tizim administratori",
@@ -889,6 +890,106 @@
       "m10": "Oktabr",
       "m11": "Noyabr",
       "m12": "Dekabr"
+    }
+  },
+  "reports": {
+    "title": "Hisobotlar",
+    "subtitle": "Yig'ma hisobot — Milliy qo'mitaga taqdim etish uchun (Nizom 10-band)",
+    "periodType": "Davr turi",
+    "period": "Hisobot davri",
+    "types": {
+      "month": "Oy",
+      "quarter": "Chorak",
+      "year": "Yil"
+    },
+    "monthLabel": "{{month}} {{year}}",
+    "quarterLabel": "{{year}}-yil {{quarter}}-chorak",
+    "yearLabel": "{{year}}-yil",
+    "inProgress": "davom etmoqda",
+    "exportExcel": "Excel",
+    "exportPdf": "PDF / Chop etish",
+    "exportError": "Faylni tayyorlab bo'lmadi. Qaytadan urinib ko'ring.",
+    "loadError": "Hisobotni yuklab bo'lmadi. Sahifani yangilang.",
+    "total": "Jami",
+    "doc": {
+      "title": "Shaharsozlik hujjatlarini hisobga olish bo'yicha yig'ma hisobot",
+      "period": "Hisobot davri",
+      "comparedWith": "Taqqoslash davri",
+      "generated": "Tuzilgan sana",
+      "author": "Tuzuvchi",
+      "incomplete": "Davr hali tugamagan — ma'lumotlar {{date}} holatiga. Taqqoslash oldingi davrning shu qismi bilan.",
+      "basis": "Hisobot Nizomning 10-bandi asosida tizim ma'lumotlaridan avtomatik shakllantirildi. Muddatlar ish kunida (21, 26, 27, 31, 32-bandlar).",
+      "signature": "Imzo",
+      "date": "Sana"
+    },
+    "cols": {
+      "indicator": "Ko'rsatkich",
+      "current": "Hisobot davrida",
+      "previous": "Taqqoslash davrida",
+      "change": "O'zgarish",
+      "received": "Kelib tushgan",
+      "registered": "Hisobga olingan",
+      "returned": "Qaytarilgan",
+      "published": "Bazaga joylangan",
+      "onTimeRate": "Muddatida yakunlangan bosqichlar ulushi",
+      "registryTotal": "Reyestrda jami",
+      "region": "Hudud",
+      "violations": "Muddat buzilishi",
+      "documentType": "Hujjat turi",
+      "stage": "Bosqich",
+      "norm": "Me'yor, ish kuni",
+      "completed": "Yakunlangan",
+      "onTime": "Muddatida",
+      "share": "Ulushi",
+      "avg": "O'rtacha, ish kuni",
+      "overdueNow": "Hozir kechikayotgan",
+      "reason": "Sabab",
+      "count": "Soni",
+      "organization": "Tashkilot",
+      "lateSubmissions": "Kech yuborilgan",
+      "application": "Ariza",
+      "started": "Boshlangan",
+      "finished": "Yakunlangan",
+      "days": "Davomiyligi, ish kuni",
+      "ongoing": "davom etmoqda"
+    },
+    "sections": {
+      "kpis": {
+        "title": "1. Asosiy ko'rsatkichlar",
+        "sheet": "Asosiy ko'rsatkichlar",
+        "note": "Oldingi davrdagi qiymat 5 dan kam bo'lsa, o'zgarish foizi hisoblanmaydi. Reyestrda jami — davr oxiriga."
+      },
+      "regions": {
+        "title": "2. Hududlar kesimi",
+        "sheet": "Hududlar",
+        "note": "Muddat buzilishi — Nizomdagi muddatdan oshgan bosqichlar soni (Markaz va GIS bosqichlari ham)."
+      },
+      "documentTypes": {
+        "title": "3. Hujjat turlari kesimi",
+        "sheet": "Hujjat turlari"
+      },
+      "stages": {
+        "title": "4. Muddatlarga rioya",
+        "sheet": "Muddatlar",
+        "note": "Davrda yakunlangan bosqichlar. «Hozir kechikayotgan» — hisobot tuzilgan kun holatiga."
+      },
+      "returnReasons": {
+        "title": "5. Qaytarish sabablari (29-band)",
+        "sheet": "Qaytarish sabablari",
+        "note": "Bitta qaytarishda bir nechta sabab ko'rsatilishi mumkin."
+      },
+      "organizations": {
+        "title": "6. Tashkilotlar kesimi",
+        "sheet": "Tashkilotlar",
+        "note": "Davrda faoliyati bo'lgan tashkilotlar. Kech yuborilgan — tasdiqlangandan keyin 10 ish kunidan kech (26-band).",
+        "empty": "Davrda faoliyat bo'lmagan"
+      },
+      "violations": {
+        "title": "7. Muddat buzilishlari",
+        "sheet": "Muddat buzilishlari",
+        "note": "Davrda muddatidan kech yakunlangan bosqichlar; davr tugamagan bo'lsa — hozir kechikayotganlari ham.",
+        "empty": "Davrda muddat buzilishi yo'q"
+      }
     }
   }
 }

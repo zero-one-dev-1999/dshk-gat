@@ -87,6 +87,8 @@ public/locales/<lng>/translation.json
 - TZ 4.1.3.2 dagi rollardan `LEADER` (rahbar yoki vakolatli boshqaruvchi: `REPORT_READ` bilan tahliliy
   ma'lumotlar) va `OBSERVER` (kuzatuvchi: faqat ko'rish) qo'shilgan. Ikkalasi Markaz xodimi, arizalarni o'zgartira
   olmaydi.
+- `REPORT_READ` Markaz mutaxassisida ham bor: yig'ma hisobotni Markaz tuzadi va Milliy qo'mitaga taqdim etadi
+  (Nizom 10-band).
 
 ### Biznes qoidalari
 
@@ -227,7 +229,7 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
   hozir ochiq va muddati o'tganlar alohida (`overdueNow`). Bloklanib to'xtagan bosqich kechikish emas.
 - Raqamlar foydalanuvchi ko'ra oladigan arizalar ustida (`canView`): tashkilot — o'zinikini, Markaz — hammasini.
   Qaysi blok chiqishi `Features/analytics/analyticsSections.ts` da (ruxsat bo'yicha). Tashkilotlar kesimi — faqat
-  `REPORT_READ`. GIS va kuzatuvchi — faqat reyestr ko'rsatkichlari.
+  `REPORT_READ` (Markaz va rahbar). GIS va kuzatuvchi — faqat reyestr ko'rsatkichlari.
 - Davr: joriy oy, chorak (standart) yoki yil — kalendar boshidan bugungacha; taqqoslash undan oldingi teng
   uzunlikdagi davr bilan. Hisobot davriyligi hozircha bizning qarorimiz (rahbar: backend kelganda o'zgartirsa bo'ladi).
   Oldingi qiymat 5 dan kichik bo'lsa foiz o'zgarish ko'rsatilmaydi.
@@ -238,6 +240,29 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
 | Metod | Yo'l                                       | Vazifasi                                                                                           |
 | ----- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | GET   | `/analytics/summary?from=&to=&regionCode=` | Davr ko'rsatkichlari, trend, kesimlar, bosqichlar. Noto'g'ri davr/viloyat: 400 `VALIDATION_FAILED` |
+
+### Yig'ma hisobot (Nizom 10-band, TZ 4.1.4.1 12-band)
+
+- `/reports` sahifasi, faqat `REPORT_READ` (Markaz mutaxassisi, rahbar). Davr: oy (`2026-11`), chorak (`2026-Q4`)
+  yoki yil (`2026`), tizim ishga tushgan 2026 yildan boshlab. Standart — oxirgi tugagan oy. Davriylik va shakl
+  normativda yo'q — bizning qarorimiz; Milliy qo'mita shabloni kelsa jadvallar qayta tuziladi.
+- Tugamagan davr bugun bilan kesiladi va oldingi davrning shu qismi bilan taqqoslanadi (1–12 dekabr ↔ 1–12 noyabr).
+  Tugagan davr oldingi to'liq davr bilan taqqoslanadi.
+- Bo'limlar: asosiy ko'rsatkichlar, hududlar, hujjat turlari, muddatlarga rioya, qaytarish sabablari, tashkilotlar
+  va muddat buzilishlari ro'yxati. Ta'riflar bosh sahifadagi bilan bir xil (`analyticsRules`), kesimlar
+  `Api/reports/reportRules.ts` da. Tashkilotga faqat yuborish muddati (26-band) yoziladi — Markaz va GIS
+  kechikishlari unga tegishli emas.
+- Ekrandagi jadval ham, Excel fayli ham bitta modeldan quriladi (`Features/reports/reportTables.ts`), shuning uchun
+  raqamlar farq qilmaydi.
+- Eksport:
+  - Excel — `write-excel-file`, faqat tugma bosilganda yuklanadi. 4.1.1 versiyada qotirilgan: keyingi versiyalari
+    audit ogohlantirishi bor qaramlik olib keladi.
+  - PDF — brauzerning chop etish oynasi ("PDF sifatida saqlash"). Ilova qobig'i `print:hidden`, A4 uslubi
+    `index.css` da. Kirill va lotin matni o'z shriftlari bilan chiqadi, alohida PDF kutubxonasi kerak emas.
+
+| Metod | Yo'l                                   | Vazifasi                                                                                  |
+| ----- | -------------------------------------- | ----------------------------------------------------------------------------------------- |
+| GET   | `/reports/consolidated?period=2026-11` | Yig'ma hisobot. 403 `FORBIDDEN`; noto'g'ri yoki kelajakdagi davr: 400 `VALIDATION_FAILED` |
 
 ### Filtrlar
 

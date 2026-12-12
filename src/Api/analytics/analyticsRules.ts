@@ -89,7 +89,7 @@ const firstOf = (app: Pick<Application, 'history'>, action: HistoryEntry['action
   app.history.find((h) => h.action === action)
 
 /** Ariza oqimidagi voqealar sanasi: birinchi yuborish, birinchi qabul (ID), har bir qaytarish va joylash */
-function flowEvents(app: Pick<Application, 'history'>): { kind: keyof FlowCounts; day: string }[] {
+export function flowEvents(app: Pick<Application, 'history'>): { kind: keyof FlowCounts; day: string }[] {
   const events: { kind: keyof FlowCounts; day: string }[] = []
   const submit = firstOf(app, 'SUBMIT')
   const accept = firstOf(app, 'ACCEPT')
@@ -202,7 +202,7 @@ export const APPLICATION_STAGES: readonly AnalyticsStage[] = [
   'PUBLICATION',
 ]
 
-type AnalyticsApp = Pick<
+export type AnalyticsApp = Pick<
   Application,
   'history' | 'approvedAt' | 'status' | 'soatoCode' | 'documentTypeCode' | 'organization'
 >
@@ -219,7 +219,13 @@ export interface SummaryOptions {
   includeOrganizations: boolean
 }
 
-function kpis(apps: AnalyticsApp[], visits: StageVisit[], from: string, to: string, today: Date): PeriodKpis {
+export function periodKpis(
+  apps: AnalyticsApp[],
+  visits: StageVisit[],
+  from: string,
+  to: string,
+  today: Date,
+): PeriodKpis {
   const flow = emptyFlow()
   for (const a of apps) for (const e of flowEvents(a)) if (inRange(e.day, from, to)) flow[e.kind]++
   return { ...flow, onTimeRate: onTimeRate(stageStats(visits, APPLICATION_STAGES, from, to, today)) }
@@ -287,8 +293,8 @@ export function summarize(apps: AnalyticsApp[], o: SummaryOptions): AnalyticsSum
     from,
     to,
     granularity,
-    current: kpis(apps, visits, from, to, today),
-    previous: kpis(apps, visits, prev.from, prev.to, today),
+    current: periodKpis(apps, visits, from, to, today),
+    previous: periodKpis(apps, visits, prev.from, prev.to, today),
     trend: trimLeadingEmpty(trend),
     documentTypes: [...types].map(([code, registered]) => ({ code, registered })),
     regions: [...regions.values()],

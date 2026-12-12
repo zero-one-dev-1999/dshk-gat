@@ -133,3 +133,21 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+/*
+ * Chop etish va "PDF sifatida saqlash" (hisobotlar). A4, oq fon. Ilova qobig'i (menyu, sarlavha) komponentlarda
+ * print:hidden bilan yashiriladi; skroll konteynerlari esa ochiladi — aks holda faqat birinchi sahifa chiqadi.
+ */
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    background: white;
+  }
+}

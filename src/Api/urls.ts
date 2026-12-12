@@ -46,3 +46,4 @@ export const notificationReadUrl = (id: string) => `${NOTIFICATIONS_URL}/${id}/r
 
 // Tahliliy ko'rsatkichlar (bosh sahifa, hisobotlar)
 export const ANALYTICS_SUMMARY_URL = '/analytics/summary'
+export const REPORT_CONSOLIDATED_URL = '/reports/consolidated'

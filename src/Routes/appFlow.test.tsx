@@ -359,4 +359,27 @@ describe('ilova oqimi', () => {
     expect(screen.queryByText('analytics.regions.title')).not.toBeInTheDocument()
     expect(screen.queryByText('analytics.allRegions')).not.toBeInTheDocument()
   })
+
+  it("hisobotlar: rahbar yig'ma hisobotni ko'radi va davr turini almashtiradi; tashkilotga bo'lim yo'q", async () => {
+    renderAt(paths.reports)
+    await signIn('rahbar', 'Rahbar@2026')
+    expect(await screen.findByText('reports.doc.title', {}, { timeout: 5000 })).toBeInTheDocument()
+    for (const id of ['kpis', 'regions', 'documentTypes', 'stages', 'returnReasons', 'organizations', 'violations'])
+      expect(screen.getByRole('heading', { name: `reports.sections.${id}.title` })).toBeInTheDocument()
+    // Jami qatori — hududlar, hujjat turlari, tashkilotlar
+    expect(screen.getAllByRole('cell', { name: 'reports.total' })).toHaveLength(3)
+
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('tab', { name: 'reports.types.quarter' }))
+    // Chorak tanlandi — davr ro'yxatida choraklar (standart: oxirgi tugagan chorak)
+    expect(await screen.findByRole('combobox', { name: 'reports.period' })).toHaveTextContent('reports.quarterLabel')
+    expect(await screen.findByText('reports.doc.title', {}, { timeout: 5000 })).toBeInTheDocument()
+  })
+
+  it("hisobotlar: tashkilot menyuda bo'limni ko'rmaydi, manzil orqali kirsa — ruxsat yo'q", async () => {
+    renderAt(paths.reports)
+    await signIn('tashkilot', 'Tashkilot@2026')
+    expect(await screen.findByText('errors.forbiddenTitle')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'nav.reports' })).not.toBeInTheDocument()
+  })
 })

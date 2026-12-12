@@ -12,6 +12,7 @@ import {
   NotificationsPage,
   OrganizationsPage,
   ReferencesPage,
+  ReportsPage,
   ReviewPage,
   ReviewQueuePage,
 } from './pageImports'
@@ -39,6 +40,7 @@ export const MAIN_ROUTES: AppRoute[] = [
   { path: paths.reviewDetail, page: ReviewPage, anyOf: ['APPLICATION_REVIEW', 'APPLICATION_PUBLISH'] },
   { path: paths.employees, page: EmployeesPage, anyOf: ['EMPLOYEE_MANAGE', 'EMPLOYEE_APPROVE'] },
   { path: paths.organizations, page: OrganizationsPage, anyOf: ['ORGANIZATION_MANAGE'] },
+  { path: paths.reports, page: ReportsPage, anyOf: ['REPORT_READ'] },
   { path: paths.references, page: ReferencesPage, anyOf: ['REFERENCE_READ'] },
   { path: paths.notifications, page: NotificationsPage },
 ]
