@@ -1,15 +1,15 @@
 /**
- * Rollar TZ 4.1.3.2 va Nizom asosida. Ruxsatlar — backend shartnomasidagi nomlar
+ * Rollar rahbar qarori (2026-12-12) bo'yicha: ikki qutb — Markaz va tizim ishtirokchisi (oldin "tashkilot").
+ * Kod nomlari backend shartnomasi uchun o'zgarmadi; ORG_* — tizim ishtirokchisi rollari. Ruxsatlar — backend shartnomasidagi nomlar
  * (hozircha MSW shartnomasi; haqiqiy Swagger kelganda shu nomlarga moslanadi).
  */
 export const ROLES = [
-  'SYSTEM_ADMIN', // Markaz — tizim administratori: tashkilotlar va ularning adminlari
-  'CENTER_SPECIALIST', // Markaz — arizalarni ko'rib chiqadi, qabul qiladi/qaytaradi, bazaga yuklaydi
-  'GIS_SPECIALIST', // Markaz (GIS bo'limi) — fazoviy ma'lumotlarni ko'rib chiqadi, 2D/3D shakllantiradi
-  'ORG_ADMIN', // Loyiha tashkiloti — mas'ul xodim (admin): xodimlarni boshqaradi, ariza yuboradi
-  'ORG_EMPLOYEE', // Loyiha tashkiloti — xodim: ariza tayyorlaydi va yuboradi
-  'LEADER', // Rahbar yoki vakolatli boshqaruvchi (TZ 4.1.3.2, 7-rol): hisobotlar va tahliliy ma'lumotlar
-  'OBSERVER', // Kuzatuvchi (TZ 4.1.3.2, 8-rol): faqat ko'rish, qidiruv va filtrlash
+  'SYSTEM_ADMIN', // Markaz admini: tizim ishtirokchilari va ularning adminlari, xodimlarni tasdiqlash
+  'CENTER_SPECIALIST', // Markaz — hujjatlar bilan ishlash mutaxassisi: ko'rib chiqadi, qabul qiladi/qaytaradi, yuklaydi
+  'GIS_SPECIALIST', // Markaz — GIS mutaxassisi: fazoviy ma'lumotlarni ko'rib chiqadi, 2D/3D shakllantiradi
+  'ORG_ADMIN', // Tizim ishtirokchisi administratori (mas'ul xodim): xodimlarni boshqaradi, ariza yuboradi
+  'ORG_EMPLOYEE', // Tizim ishtirokchisi xodimi: ariza tayyorlaydi va yuboradi
+  'LEADER', // Markaz rahbari: hisobotlar va tahliliy ma'lumotlar
 ] as const
 export type Role = (typeof ROLES)[number]
 

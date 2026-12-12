@@ -51,7 +51,7 @@ const input = (over: Partial<EmployeeInput> = {}): EmployeeInput => ({
 
 describe('xodimlar API', () => {
   it("admin faqat o'z tashkiloti xodimlarini, Markaz loyiha tashkilotlarinikini ko'radi", async () => {
-    await as('tashkilot')
+    await as('ishtirokchi')
     const own = await getEmployeesFn({})
     expect(own.every((e) => e.organization.id === 'org-shaharloyiha')).toBe(true)
     expect(own.some((e) => e.id === 'u-aziz')).toBe(true)
@@ -76,7 +76,7 @@ describe('xodimlar API', () => {
   })
 
   it('yaratilgan xodim tasdiqlanmaguncha kira olmaydi, tasdiqdan keyin kiradi', async () => {
-    await as('tashkilot')
+    await as('ishtirokchi')
     const created = await createEmployeeFn(input())
     expect(created.status).toBe('PENDING')
     expect(created.roles).toEqual(['ORG_EMPLOYEE'])
@@ -99,7 +99,7 @@ describe('xodimlar API', () => {
   })
 
   it("noto'g'ri maydonlar, hujjatsiz yuborish va band login rad etiladi", async () => {
-    await as('tashkilot')
+    await as('ishtirokchi')
     const bad = await fail(
       createEmployeeFn(input({ phone: '123', email: 'x', username: '1a', password: 'short', document: undefined })),
     )
@@ -129,7 +129,7 @@ describe('xodimlar API', () => {
     expect(apiErrorCode(await fail(decideEmployeeFn('u-aziz', { decision: 'APPROVE' })))).toBe('INVALID_TRANSITION')
     expect(apiErrorCode(await fail(loginFn({ username: 'aziz', password: 'Aziz@2026' })))).toBe('USER_REJECTED')
 
-    await as('tashkilot')
+    await as('ishtirokchi')
     // Hujjat va parol berilmasa eskisi saqlanadi
     const resent = await updateEmployeeFn('u-aziz', input({ username: 'aziz', password: '', document: undefined }))
     expect(resent.status).toBe('PENDING')
@@ -139,7 +139,7 @@ describe('xodimlar API', () => {
   })
 
   it("admin faol xodimni tahrirlay olmaydi, boshqa tashkilotnikini umuman ko'rmaydi", async () => {
-    await as('tashkilot')
+    await as('ishtirokchi')
     const active = await fail(updateEmployeeFn('u-xodim', input({ username: 'xodim' })))
     expect(apiErrorCode(active)).toBe('EMPLOYEE_NOT_EDITABLE')
     const foreign = await fail(updateEmployeeFn('u-javlon', input({ username: 'javlon' })))
@@ -149,7 +149,7 @@ describe('xodimlar API', () => {
   it('Markaz xodim yarata olmaydi, admin qaror qabul qila olmaydi', async () => {
     await as('admin')
     expect(apiErrorCode(await fail(createEmployeeFn(input())))).toBe('FORBIDDEN')
-    await as('tashkilot')
+    await as('ishtirokchi')
     expect(apiErrorCode(await fail(decideEmployeeFn('u-aziz', { decision: 'APPROVE' })))).toBe('FORBIDDEN')
   })
 })

@@ -15,13 +15,16 @@ holatga qaytaradi.
 
 ### Demo akkauntlar
 
-| Rol                      | Login       | Parol            |
-| ------------------------ | ----------- | ---------------- |
-| Tizim administratori     | `admin`     | `Admin@2026`     |
-| Markaz mutaxassisi       | `markaz`    | `Markaz@2026`    |
-| GIS mutaxassisi          | `gis`       | `Gis@2026`       |
-| Tashkilot administratori | `tashkilot` | `Tashkilot@2026` |
-| Tashkilot xodimi         | `xodim`     | `Xodim@2026`     |
+Ikki qutb: **Markaz** va **tizim ishtirokchisi** (oldin "tashkilot"). Har rolga bitta akkaunt:
+
+| Qutb                | Rol                                 | Login         | Parol              |
+| ------------------- | ----------------------------------- | ------------- | ------------------ |
+| Markaz              | Markaz administratori               | `admin`       | `Admin@2026`       |
+| Markaz              | Markaz rahbari                      | `rahbar`      | `Rahbar@2026`      |
+| Markaz              | Hujjatlar bilan ishlash mutaxassisi | `markaz`      | `Markaz@2026`      |
+| Markaz              | GIS mutaxassisi                     | `gis`         | `Gis@2026`         |
+| Tizim ishtirokchisi | Tizim ishtirokchisi administratori  | `ishtirokchi` | `Ishtirokchi@2026` |
+| Tizim ishtirokchisi | Tizim ishtirokchisi xodimi          | `xodim`       | `Xodim@2026`       |
 
 ## Buyruqlar
 

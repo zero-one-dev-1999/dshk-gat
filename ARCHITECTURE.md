@@ -84,9 +84,14 @@ public/locales/<lng>/translation.json
 - Sidebar bandining ruxsati marshrut ruxsati bilan bir xil bo'lishi shart. Buni `Routes/routes.test.ts`
   tekshiradi.
 - Ruxsat yo'q bo'lsa tugma ko'rsatilmaydi. Bu faqat interfeysni tozalaydi: yakuniy tekshiruv serverda.
-- TZ 4.1.3.2 dagi rollardan `LEADER` (rahbar yoki vakolatli boshqaruvchi: `REPORT_READ` bilan tahliliy
-  ma'lumotlar) va `OBSERVER` (kuzatuvchi: faqat ko'rish) qo'shilgan. Ikkalasi Markaz xodimi, arizalarni o'zgartira
-  olmaydi.
+- Rahbar qarori (2026-12-12): ikki qutb — **Markaz** va **tizim ishtirokchisi** (interfeysda oldingi "tashkilot"
+  o'rniga). Kodda (`organization`, `ORG_*`) va bu hujjatda "tashkilot" — tizim ishtirokchisi degani. Oltita rol:
+  - Markaz: `SYSTEM_ADMIN` (Markaz administratori), `LEADER` (Markaz rahbari: `REPORT_READ` bilan tahliliy
+    ma'lumotlar, arizalarni o'zgartirmaydi), `CENTER_SPECIALIST` (hujjatlar bilan ishlash mutaxassisi),
+    `GIS_SPECIALIST` (fazoviy ma'lumotlar);
+  - tizim ishtirokchisi: `ORG_ADMIN` (administrator), `ORG_EMPLOYEE` (xodim).
+    TZ dagi kuzatuvchi roli olib tashlangan. Login sahifasidagi demo ro'yxatda har rolga bitta akkaunt
+    (`DEMO_ACCOUNT_IDS`, `Mocks/data/seed.ts`).
 - `REPORT_READ` Markaz mutaxassisida ham bor: yig'ma hisobotni Markaz tuzadi va Milliy qo'mitaga taqdim etadi
   (Nizom 10-band).
 
@@ -229,7 +234,7 @@ DRAFT ──► SUBMITTED ──► IN_GIS ──► APPROVED ──► PUBLISHE
   hozir ochiq va muddati o'tganlar alohida (`overdueNow`). Bloklanib to'xtagan bosqich kechikish emas.
 - Raqamlar foydalanuvchi ko'ra oladigan arizalar ustida (`canView`): tashkilot — o'zinikini, Markaz — hammasini.
   Qaysi blok chiqishi `Features/analytics/analyticsSections.ts` da (ruxsat bo'yicha). Tashkilotlar kesimi — faqat
-  `REPORT_READ` (Markaz va rahbar). GIS va kuzatuvchi — faqat reyestr ko'rsatkichlari.
+  `REPORT_READ` (Markaz va rahbar). GIS — faqat reyestr ko'rsatkichlari.
 - Davr: joriy oy, chorak (standart) yoki yil — kalendar boshidan bugungacha; taqqoslash undan oldingi teng
   uzunlikdagi davr bilan. Hisobot davriyligi hozircha bizning qarorimiz (rahbar: backend kelganda o'zgartirsa bo'ladi).
   Oldingi qiymat 5 dan kichik bo'lsa foiz o'zgarish ko'rsatilmaydi.

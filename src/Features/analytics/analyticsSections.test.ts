@@ -12,17 +12,14 @@ describe('bosh sahifa bloklari', () => {
     )
     // Yig'ma hisobotni Markaz tuzadi (Nizom 10-band)
     expect(sectionsOf('CENTER_SPECIALIST')).toContain('organizations')
-    expect(sectionsOf('OBSERVER')).not.toContain('organizations')
   })
 
   it("tashkilot o'z oqimi, muddatlari va sabablarini ko'radi — reyestr kesimlarisiz", () => {
     expect(sectionsOf('ORG_EMPLOYEE')).toEqual(['kpis', 'returnReasons', 'stages', 'trend'])
   })
 
-  it("kuzatuvchi va GIS — faqat reyestr ko'rsatkichlari", () => {
-    const registry = ['documentTypes', 'kpis', 'regionFilter', 'regions', 'trend']
-    expect(sectionsOf('OBSERVER')).toEqual(registry)
-    expect(sectionsOf('GIS_SPECIALIST')).toEqual(registry)
+  it("GIS — faqat reyestr ko'rsatkichlari, ishtirokchilar kesimisiz", () => {
+    expect(sectionsOf('GIS_SPECIALIST')).toEqual(['documentTypes', 'kpis', 'regionFilter', 'regions', 'trend'])
   })
 
   it("ruxsat bo'lmasa hech narsa", () => {

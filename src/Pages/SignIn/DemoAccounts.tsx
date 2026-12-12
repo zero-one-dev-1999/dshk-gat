@@ -5,11 +5,11 @@ import { toast } from 'sonner'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/Components/ui/accordion'
 import { Badge } from '@/Components/ui/badge'
 import { Button } from '@/Components/ui/button'
-import { SEED_USERS } from '@/Mocks/data/seed'
+import { DEMO_ACCOUNT_IDS, SEED_USERS } from '@/Mocks/data/seed'
 import { db } from '@/Mocks/db'
 
-/** Tasdiq kutayotgan / rad etilgan xodimlar kira olmaydi — ro'yxatda faqat faollari */
-const ACCOUNTS = SEED_USERS.filter((u) => u.status === 'ACTIVE')
+/** Har rolga bitta akkaunt, Markaz rollari birinchi */
+const ACCOUNTS = DEMO_ACCOUNT_IDS.map((id) => SEED_USERS.find((u) => u.id === id)!)
 
 /** Yopiq holda turadi — login formasi asosiy, demo ro'yxat sahifani cho'zmasin */
 export default function DemoAccounts({ onPick }: { onPick: (username: string, password: string) => void }) {

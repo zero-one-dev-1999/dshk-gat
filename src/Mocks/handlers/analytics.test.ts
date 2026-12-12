@@ -44,7 +44,7 @@ describe('analytics API', () => {
   it("Markaz hammasini, tashkilot faqat o'zini ko'radi; tashkilotlar kesimi — hisobot ruxsati bilan", async () => {
     await as('markaz')
     const center = await getAnalyticsSummaryFn(YEAR)
-    await as('tashkilot')
+    await as('ishtirokchi')
     const org = await getAnalyticsSummaryFn(YEAR)
     await as('rahbar')
     const leader = await getAnalyticsSummaryFn(YEAR)
@@ -63,8 +63,8 @@ describe('analytics API', () => {
     expect(leader.current.registered).toBeGreaterThan(100)
   })
 
-  it("kuzatuvchi ko'ra oladi, lekin tashkilotlar kesimi va xodimlar bosqichisiz", async () => {
-    await as('kuzatuvchi')
+  it("GIS ko'ra oladi, lekin ishtirokchilar kesimi va xodimlar bosqichisiz", async () => {
+    await as('gis')
     const s = await getAnalyticsSummaryFn(YEAR)
     expect(s.current.received).toBeGreaterThan(0)
     expect(s.organizations).toBeNull()
@@ -75,7 +75,7 @@ describe('analytics API', () => {
     for (const [user, visible] of [
       ['admin', true],
       ['rahbar', true],
-      ['tashkilot', true],
+      ['ishtirokchi', true],
       ['markaz', true],
       ['xodim', false],
     ] as const) {

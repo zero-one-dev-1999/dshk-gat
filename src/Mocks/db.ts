@@ -13,7 +13,7 @@ import { GENERATED_APPLICATIONS, GENERATED_ORGANIZATIONS, GENERATED_USERS } from
 import { SEED_APPLICATIONS } from './data/seedApplications'
 import { seedNotifications, type DbNotification } from './lib/notificationFanout'
 
-const SEED_VERSION = 8
+const SEED_VERSION = 9
 
 export interface DbSession {
   accessToken: string

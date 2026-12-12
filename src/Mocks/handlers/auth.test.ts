@@ -33,7 +33,7 @@ describe('mock auth', () => {
   })
 
   it('kirgandan keyin foydalanuvchi va ruxsatlari qaytadi', async () => {
-    await signIn('tashkilot', 'Tashkilot@2026')
+    await signIn('ishtirokchi', 'Ishtirokchi@2026')
     const me = await getMeFn()
     expect(me.organization.type).toBe('PROJECT_ORG')
     const access = await getAccessFn()

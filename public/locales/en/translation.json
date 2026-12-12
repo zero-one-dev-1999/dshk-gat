@@ -20,7 +20,7 @@
     "dashboard": "Home",
     "applications": "Applications",
     "employees": "Employees",
-    "organizations": "Organizations",
+    "organizations": "System participants",
     "references": "References",
     "notifications": "Notifications",
     "collapse": "Collapse menu",
@@ -29,13 +29,12 @@
     "reports": "Reports"
   },
   "roles": {
-    "SYSTEM_ADMIN": "System administrator",
-    "CENTER_SPECIALIST": "Center specialist",
-    "GIS_SPECIALIST": "GIS specialist",
-    "ORG_ADMIN": "Organization administrator",
-    "ORG_EMPLOYEE": "Organization employee",
-    "LEADER": "Leader",
-    "OBSERVER": "Observer"
+    "SYSTEM_ADMIN": "Center administrator",
+    "CENTER_SPECIALIST": "Document specialist",
+    "GIS_SPECIALIST": "GIS specialist (spatial data)",
+    "ORG_ADMIN": "System participant administrator",
+    "ORG_EMPLOYEE": "System participant employee",
+    "LEADER": "Center head"
   },
   "status": {
     "DRAFT": "Draft",
@@ -77,12 +76,12 @@
     "WEAK_PASSWORD": "Password must be at least 8 characters with letters and digits",
     "USERNAME_TAKEN": "This username is taken",
     "INVALID_TIN": "TIN must be 9 digits",
-    "TIN_TAKEN": "An organization with this TIN is already registered"
+    "TIN_TAKEN": "A system participant with this TIN is already registered"
   },
   "errors": {
     "title": "Error",
     "INVALID_CREDENTIALS": "Wrong username or password",
-    "USER_BLOCKED": "This user is blocked. Contact your organization administrator",
+    "USER_BLOCKED": "This user is blocked. Contact your system participant administrator",
     "VALIDATION_FAILED": "Some fields are filled in incorrectly",
     "UNAUTHORIZED": "Your session has ended, please sign in again",
     "TOKEN_EXPIRED": "Your session has ended, please sign in again",
@@ -104,11 +103,11 @@
     "INVALID_TRANSITION": "The application status has changed. Reload the page",
     "REASON_REQUIRED": "Select at least one reason for return",
     "USER_PENDING": "Your account has not been approved by the Center yet. Approval takes up to 2 working days",
-    "USER_REJECTED": "Your account was rejected by the Center. Contact your organization administrator",
+    "USER_REJECTED": "Your account was rejected by the Center. Contact your system participant administrator",
     "USERNAME_TAKEN": "This username is taken",
     "EMPLOYEE_NOT_EDITABLE": "An active employee's details cannot be changed here",
-    "TIN_TAKEN": "An organization with this TIN is already registered",
-    "EMPLOYEE_NOT_ELIGIBLE": "This employee cannot be made administrator: they are not an active employee of the organization"
+    "TIN_TAKEN": "A system participant with this TIN is already registered",
+    "EMPLOYEE_NOT_ELIGIBLE": "This employee cannot be made administrator: they are not an active employee of the system participant"
   },
   "header": {
     "language": "Language",
@@ -125,7 +124,7 @@
     "steps": {
       "submit": {
         "title": "Submit",
-        "who": "Design organization",
+        "who": "System participant",
         "text": "Document details, files and the area boundary (GeoJSON)"
       },
       "review": {
@@ -166,8 +165,8 @@
         "text": "Add employees and send them to the Center for approval"
       },
       "organizations": {
-        "title": "Organizations",
-        "text": "Design organizations and their admins"
+        "title": "System participants",
+        "text": "System participants and their admins"
       },
       "references": {
         "title": "References",
@@ -175,7 +174,7 @@
       },
       "employeeApprovals": {
         "title": "Approve employees",
-        "text": "Employees submitted by organizations"
+        "text": "Employees submitted by system participants"
       }
     }
   },
@@ -251,7 +250,7 @@
       "approvedAt": "Approval date",
       "decisionNumber": "Decision number"
     },
-    "organization": "Organization",
+    "organization": "System participant",
     "createdBy": "Created by",
     "history": "History",
     "notFound": "Application not found",
@@ -265,11 +264,11 @@
     "editAndSubmit": "Edit and submit",
     "returnReason": "Reason for return — {{who}}, {{org}}",
     "documentIdAssigned": "Document identifier:",
-    "blockedBanner": "The organization was blocked on {{date}} ({{who}}). The application is suspended.",
+    "blockedBanner": "The system participant was blocked on {{date}} ({{who}}). The application is suspended.",
     "blockedResume": "Once unblocked, the application returns to \"{{status}}\"."
   },
   "holder": {
-    "ORGANIZATION": "Now with the design organization",
+    "ORGANIZATION": "Now with the system participant",
     "CENTER": "Now with the Center",
     "GIS": "Now with the GIS specialist"
   },
@@ -383,12 +382,12 @@
     "CREATE": "Draft created",
     "SUBMIT": "Sent to the Center",
     "ACCEPT": "Accepted by the Center and sent for the GIS check",
-    "RETURN": "Returned to the organization",
+    "RETURN": "Returned to the system participant",
     "GIS_APPROVE": "Approved by the GIS specialist",
     "GIS_RETURN": "Returned to the Center by the GIS specialist",
     "PUBLISH": "Published to the database",
-    "BLOCK": "Organization blocked — application suspended",
-    "UNBLOCK": "Organization unblocked — application resumed"
+    "BLOCK": "System participant blocked — application suspended",
+    "UNBLOCK": "System participant unblocked — application resumed"
   },
   "actions": {
     "comment": "Comment",
@@ -406,8 +405,8 @@
       "confirm": "Accept"
     },
     "RETURN": {
-      "title": "Return to the organization",
-      "text": "Application {{number}} will be returned to the design organization for corrections.",
+      "title": "Return to the system participant",
+      "text": "Application {{number}} will be returned to the system participant for corrections.",
       "confirm": "Return"
     },
     "GIS_APPROVE": {
@@ -458,7 +457,7 @@
     "submittedAt": "Submitted: {{date}}",
     "checklist": {
       "title": "Checklist",
-      "hint": "Regulation, clause 29. Check each item against the files: if everything matches, the application is accepted; if there are shortcomings, it is returned to the organization."
+      "hint": "Regulation, clause 29. Check each item against the files: if everything matches, the application is accepted; if there are shortcomings, it is returned to the system participant."
     },
     "criteria": {
       "INCOMPLETE": {
@@ -489,10 +488,10 @@
     "decision": {
       "pending": "Mark every item to make a decision",
       "accept": "All items match — the application can be accepted",
-      "return": "Items with issues: {{n}}. The application will be returned to the organization"
+      "return": "Items with issues: {{n}}. The application will be returned to the system participant"
     },
     "gisRemarks": "GIS specialist's remark",
-    "gisHint": "If the organization must fix the issue, return the application to them (the GIS remark is added to the message and you can edit it). If the Center has resolved it, send it back to GIS.",
+    "gisHint": "If the system participant must fix the issue, return the application to them (the GIS remark is added to the message and you can edit it). If the Center has resolved it, send it back to GIS.",
     "publishTitle": "Upload to the database",
     "publishHint": "The GIS specialist approved the spatial data. After upload, the document data is written to the unified database.",
     "approvedBy": "Approved by {{who}}, {{date}}",
@@ -511,8 +510,8 @@
   },
   "employees": {
     "title": "Employees",
-    "subtitleManage": "Your organization's employees. A new employee can sign in after the Center approves them (within {{days}} working days).",
-    "subtitleApprove": "Employees submitted by project organizations. Under the Regulation they are approved or rejected within {{days}} working days.",
+    "subtitleManage": "Your employees. A new employee can sign in after the Center approves them (within {{days}} working days).",
+    "subtitleApprove": "Employees submitted by system participants. Under the Regulation they are approved or rejected within {{days}} working days.",
     "add": "Add employee",
     "searchPlaceholder": "Name, username or position",
     "tabs": {
@@ -530,7 +529,7 @@
     },
     "columns": {
       "employee": "Employee",
-      "organization": "Organization",
+      "organization": "System participant",
       "contacts": "Contacts",
       "status": "Status",
       "date": "Deadline / date"
@@ -560,7 +559,7 @@
       "passwordKeep": "Leave empty to keep the current password",
       "document": "PDF, JPG or PNG, up to 10 MB",
       "documentKeep": "If no new file is chosen, the previous document is kept",
-      "role": "Prepare applications and send them to the Center. No other role is given to organization employees."
+      "role": "Prepare applications and send them to the Center. No other role is given to system participant employees."
     },
     "form": {
       "createTitle": "New employee",
@@ -585,10 +584,10 @@
       "approve": "Approve",
       "reject": "Reject",
       "reasonLabel": "Rejection reason",
-      "reasonHint": "Explain what the organization needs to fix",
+      "reasonHint": "Explain what the system participant needs to fix",
       "confirmReject": "Reject",
       "approved": "Employee approved — they can now sign in",
-      "rejected": "Rejected — the reason will be shown to the organization"
+      "rejected": "Rejected — the reason will be shown to the system participant"
     }
   },
   "filters": {
@@ -596,15 +595,15 @@
     "titleActive": "Filter: {{n}} active",
     "reset": "Reset",
     "clear": "Clear selection",
-    "allOrganizations": "All organizations",
-    "searchOrganization": "Type an organization name..."
+    "allOrganizations": "All system participants",
+    "searchOrganization": "Type a system participant name..."
   },
   "organizations": {
-    "title": "Organizations",
-    "subtitle": "Registry of project organizations. The Center registers an organization and gives it one administrator.",
-    "add": "Add organization",
-    "empty": "No organizations registered yet",
-    "emptyHint": "Add an organization and create its administrator.",
+    "title": "System participants",
+    "subtitle": "Registry of system participants. The Center registers a system participant and gives it one administrator.",
+    "add": "Add system participant",
+    "empty": "No system participants registered yet",
+    "emptyHint": "Add a system participant and create its administrator.",
     "edit": "Edit",
     "noAdmin": "No administrator assigned",
     "blockedSince": "Blocked since {{date}}",
@@ -613,14 +612,14 @@
       "BLOCKED": "Blocked"
     },
     "columns": {
-      "organization": "Organization",
+      "organization": "System participant",
       "admin": "Administrator",
       "employees": "Employees",
       "applications": "Applications",
       "status": "Status"
     },
     "fields": {
-      "name": "Organization name",
+      "name": "Name",
       "tin": "TIN",
       "soatoCode": "Territory",
       "address": "Address",
@@ -629,57 +628,57 @@
     },
     "filters": {
       "search": "Name or TIN",
-      "searchPlaceholder": "Organization name or TIN",
+      "searchPlaceholder": "System participant name or TIN",
       "allRegions": "All territories",
       "searchRegion": "Type a territory name...",
       "allStatuses": "All statuses"
     },
     "form": {
-      "createTitle": "Register organization",
-      "createText": "Organization details and its administrator. The administrator can sign in right away.",
-      "editTitle": "Edit organization details",
-      "editText": "Replacing the administrator is a separate action in the organization's panel (based on the organization's letter).",
-      "orgSection": "Organization",
+      "createTitle": "Register system participant",
+      "createText": "System participant details and its administrator. The administrator can sign in right away.",
+      "editTitle": "Edit system participant details",
+      "editText": "Replacing the administrator is a separate action in the system participant's panel (based on its letter).",
+      "orgSection": "System participant",
       "adminSection": "Administrator",
-      "adminHint": "An organization has one administrator, who adds its employees.",
+      "adminHint": "A system participant has one administrator, who adds its employees.",
       "adminRoleHint": "Adds employees and sends them to the Center for approval; prepares and submits applications.",
       "save": "Save",
       "register": "Register",
-      "created": "Organization registered",
-      "updated": "Organization details saved"
+      "created": "System participant registered",
+      "updated": "System participant details saved"
     },
     "block": {
       "open": "Block",
-      "title": "Block organization",
+      "title": "Block system participant",
       "effects": {
-        "employees": "All of the organization's employees are signed out and cannot sign in.",
+        "employees": "All of its employees are signed out and cannot sign in.",
         "applications": "Applications in progress are suspended as \"Blocked\" (drafts and uploaded ones are not affected)."
       },
       "reason": "Reason for blocking",
       "reasonHint": "For example: the letter or decision it is based on",
       "confirm": "Block",
-      "done": "Organization blocked"
+      "done": "System participant blocked"
     },
     "unblock": {
       "open": "Unblock",
-      "title": "Unblock organization",
+      "title": "Unblock system participant",
       "effects": {
         "employees": "Employees can sign in again.",
         "applications": "Suspended applications return to their previous status, and the stage deadline restarts."
       },
       "confirm": "Unblock",
-      "done": "Organization unblocked"
+      "done": "System participant unblocked"
     },
     "replaceAdmin": {
       "open": "Replace",
       "title": "Replace administrator",
       "warning": "The current administrator's account ({{name}}) will be deactivated and they will not be able to sign in.",
-      "letter": "Organization's letter",
+      "letter": "System participant's letter",
       "newAdmin": "New administrator",
-      "modeExisting": "Organization employee",
+      "modeExisting": "Existing employee",
       "modeNew": "New person",
       "chooseEmployee": "Choose an employee",
-      "noCandidates": "The organization has no active employees — choose \"New person\"",
+      "noCandidates": "There are no active employees — choose \"New person\"",
       "existingHint": "The employee only gets the administrator role; their username and password stay the same.",
       "confirm": "Replace",
       "done": "Administrator replaced"
@@ -746,11 +745,11 @@
         "text": "{{employee}} — see the reason, fix and resubmit."
       },
       "ORGANIZATION_UNBLOCKED": {
-        "title": "Organization unblocked",
+        "title": "System participant unblocked",
         "text": "{{organization}} — suspended applications will continue."
       },
       "ADMIN_ASSIGNED": {
-        "title": "You are the organization administrator",
+        "title": "You are the system participant administrator",
         "text": "{{organization}}. You can add employees and send them to the Center for approval."
       },
       "DEADLINE_SOON": {
@@ -788,7 +787,7 @@
       "registered": "Registered",
       "registeredHint": "Documents accepted by the Center and given an ID (cl. 28)",
       "returned": "Returned",
-      "returnedHint": "Returns to organizations for correction (cl. 29)",
+      "returnedHint": "Returns to system participants for correction (cl. 29)",
       "onTime": "On time",
       "onTimeHint": "Share of stages completed within the Regulation deadline"
     },
@@ -825,9 +824,9 @@
       "region": "Region"
     },
     "organizations": {
-      "title": "By organization",
+      "title": "By system participant",
       "description": "Activity in the period and applications sent later than 10 working days (cl. 26)",
-      "organization": "Organization",
+      "organization": "System participant",
       "lateSubmissions": "Sent late"
     },
     "stages": {
@@ -947,7 +946,7 @@
       "overdueNow": "Overdue now",
       "reason": "Reason",
       "count": "Count",
-      "organization": "Organization",
+      "organization": "System participant",
       "lateSubmissions": "Submitted late",
       "application": "Application",
       "started": "Started",
@@ -981,9 +980,9 @@
         "note": "One return may list several reasons."
       },
       "organizations": {
-        "title": "6. By organization",
-        "sheet": "Organizations",
-        "note": "Organizations active in the period. Submitted late — more than 10 working days after approval (cl. 26).",
+        "title": "6. By system participant",
+        "sheet": "Participants",
+        "note": "System participants active in the period. Submitted late — more than 10 working days after approval (cl. 26).",
         "empty": "No activity in the period"
       },
       "violations": {

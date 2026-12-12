@@ -69,7 +69,7 @@ describe('ilova oqimi', () => {
 
   it("ruxsati yo'q bo'limda 'Ruxsat yo'q' ko'rinadi, menyuda esa u bo'lim yo'q", async () => {
     renderAt(paths.organizations)
-    await signIn('tashkilot', 'Tashkilot@2026')
+    await signIn('ishtirokchi', 'Ishtirokchi@2026')
 
     expect(await screen.findByText('errors.forbiddenTitle')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'nav.organizations' })).not.toBeInTheDocument()
@@ -236,7 +236,7 @@ describe('ilova oqimi', () => {
   it("tashkilot admini rad etilgan xodimning sababini ko'radi va tuzatish formasini ochadi", async () => {
     const user = userEvent.setup()
     renderAt(paths.employees)
-    await signIn('tashkilot', 'Tashkilot@2026')
+    await signIn('ishtirokchi', 'Ishtirokchi@2026')
 
     // Boshqa tashkilot xodimi ko'rinmaydi
     expect(await screen.findByRole('button', { name: 'Nodira Qosimova' })).toBeInTheDocument()
@@ -398,7 +398,7 @@ describe('ilova oqimi', () => {
 
   it("hisobotlar: tashkilot menyuda bo'limni ko'rmaydi, manzil orqali kirsa — ruxsat yo'q", async () => {
     renderAt(paths.reports)
-    await signIn('tashkilot', 'Tashkilot@2026')
+    await signIn('ishtirokchi', 'Ishtirokchi@2026')
     expect(await screen.findByText('errors.forbiddenTitle')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'nav.reports' })).not.toBeInTheDocument()
   })

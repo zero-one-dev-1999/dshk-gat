@@ -20,7 +20,7 @@
     "dashboard": "Bosh sahifa",
     "applications": "Arizalar",
     "employees": "Xodimlar",
-    "organizations": "Tashkilotlar",
+    "organizations": "Tizim ishtirokchilari",
     "references": "Ma'lumotnomalar",
     "notifications": "Bildirishnomalar",
     "collapse": "Menyuni yig'ish",
@@ -29,13 +29,12 @@
     "reports": "Hisobotlar"
   },
   "roles": {
-    "SYSTEM_ADMIN": "Tizim administratori",
-    "CENTER_SPECIALIST": "Markaz mutaxassisi",
-    "GIS_SPECIALIST": "GIS mutaxassisi",
-    "ORG_ADMIN": "Tashkilot administratori",
-    "ORG_EMPLOYEE": "Tashkilot xodimi",
-    "LEADER": "Rahbar",
-    "OBSERVER": "Kuzatuvchi"
+    "SYSTEM_ADMIN": "Markaz administratori",
+    "CENTER_SPECIALIST": "Hujjatlar bilan ishlash mutaxassisi",
+    "GIS_SPECIALIST": "GIS mutaxassisi (fazoviy ma'lumotlar)",
+    "ORG_ADMIN": "Tizim ishtirokchisi administratori",
+    "ORG_EMPLOYEE": "Tizim ishtirokchisi xodimi",
+    "LEADER": "Markaz rahbari"
   },
   "status": {
     "DRAFT": "Qoralama",
@@ -77,12 +76,12 @@
     "WEAK_PASSWORD": "Parol kamida 8 belgi, harf va raqamdan iborat bo'lsin",
     "USERNAME_TAKEN": "Bu login band",
     "INVALID_TIN": "STIR 9 ta raqamdan iborat bo'lishi kerak",
-    "TIN_TAKEN": "Bu STIR bilan tashkilot allaqachon ro'yxatda bor"
+    "TIN_TAKEN": "Bu STIR bilan tizim ishtirokchisi allaqachon ro'yxatda bor"
   },
   "errors": {
     "title": "Xatolik",
     "INVALID_CREDENTIALS": "Login yoki parol noto'g'ri",
-    "USER_BLOCKED": "Foydalanuvchi bloklangan. Tashkilot administratoriga murojaat qiling",
+    "USER_BLOCKED": "Foydalanuvchi bloklangan. Tizim ishtirokchisi administratoriga murojaat qiling",
     "VALIDATION_FAILED": "Ma'lumotlar noto'g'ri to'ldirilgan",
     "UNAUTHORIZED": "Sessiya tugagan, qaytadan kiring",
     "TOKEN_EXPIRED": "Sessiya tugagan, qaytadan kiring",
@@ -104,11 +103,11 @@
     "INVALID_TRANSITION": "Ariza holati o'zgargan. Sahifani yangilang",
     "REASON_REQUIRED": "Kamida bitta qaytarish sababini tanlang",
     "USER_PENDING": "Akkauntingiz hali Markaz tomonidan tasdiqlanmagan. Tasdiqlash 2 ish kuni ichida amalga oshiriladi",
-    "USER_REJECTED": "Akkauntingiz Markaz tomonidan rad etilgan. Tashkilot administratoriga murojaat qiling",
+    "USER_REJECTED": "Akkauntingiz Markaz tomonidan rad etilgan. Tizim ishtirokchisi administratoriga murojaat qiling",
     "USERNAME_TAKEN": "Bu login band",
     "EMPLOYEE_NOT_EDITABLE": "Faol xodim ma'lumotlarini bu yerda o'zgartirib bo'lmaydi",
-    "TIN_TAKEN": "Bu STIR bilan tashkilot allaqachon ro'yxatda bor",
-    "EMPLOYEE_NOT_ELIGIBLE": "Bu xodimni admin qilib bo'lmaydi: u tashkilotning faol xodimi emas"
+    "TIN_TAKEN": "Bu STIR bilan tizim ishtirokchisi allaqachon ro'yxatda bor",
+    "EMPLOYEE_NOT_ELIGIBLE": "Bu xodimni admin qilib bo'lmaydi: u tizim ishtirokchisining faol xodimi emas"
   },
   "header": {
     "language": "Til",
@@ -125,7 +124,7 @@
     "steps": {
       "submit": {
         "title": "Ariza yuborish",
-        "who": "Loyiha tashkiloti",
+        "who": "Tizim ishtirokchisi",
         "text": "Hujjat ma'lumotlari, fayllar va hudud chegarasi (GeoJSON)"
       },
       "review": {
@@ -166,8 +165,8 @@
         "text": "Xodim qo'shish va Markazga tasdiqqa yuborish"
       },
       "organizations": {
-        "title": "Tashkilotlar",
-        "text": "Loyiha tashkilotlari va ularning adminlari"
+        "title": "Tizim ishtirokchilari",
+        "text": "Tizim ishtirokchilari va ularning adminlari"
       },
       "references": {
         "title": "Ma'lumotnomalar",
@@ -175,7 +174,7 @@
       },
       "employeeApprovals": {
         "title": "Xodimlarni tasdiqlash",
-        "text": "Tashkilotlar yuborgan xodimlar"
+        "text": "Tizim ishtirokchilari yuborgan xodimlar"
       }
     }
   },
@@ -251,7 +250,7 @@
       "approvedAt": "Tasdiqlangan sana",
       "decisionNumber": "Qaror raqami"
     },
-    "organization": "Tashkilot",
+    "organization": "Tizim ishtirokchisi",
     "createdBy": "Yaratgan",
     "history": "Tarix",
     "notFound": "Ariza topilmadi",
@@ -265,11 +264,11 @@
     "editAndSubmit": "Tahrirlash va yuborish",
     "returnReason": "Qaytarish sababi — {{who}}, {{org}}",
     "documentIdAssigned": "Hujjat identifikatori:",
-    "blockedBanner": "{{date}} kuni tashkilot bloklangan ({{who}}). Ariza to'xtatilgan.",
+    "blockedBanner": "{{date}} kuni tizim ishtirokchisi bloklangan ({{who}}). Ariza to'xtatilgan.",
     "blockedResume": "Blokdan chiqarilgach ariza \"{{status}}\" holatiga qaytadi."
   },
   "holder": {
-    "ORGANIZATION": "Hozir loyiha tashkilotida",
+    "ORGANIZATION": "Hozir tizim ishtirokchisida",
     "CENTER": "Hozir Markazda",
     "GIS": "Hozir GIS mutaxassisida"
   },
@@ -383,12 +382,12 @@
     "CREATE": "Qoralama yaratildi",
     "SUBMIT": "Markazga yuborildi",
     "ACCEPT": "Markaz qabul qildi, GIS tekshiruviga yuborildi",
-    "RETURN": "Tashkilotga qaytarildi",
+    "RETURN": "Tizim ishtirokchisiga qaytarildi",
     "GIS_APPROVE": "GIS mutaxassisi tasdiqladi",
     "GIS_RETURN": "GIS mutaxassisi Markazga qaytardi",
     "PUBLISH": "Bazaga yuklandi",
-    "BLOCK": "Tashkilot bloklandi — ariza to'xtatildi",
-    "UNBLOCK": "Tashkilot blokdan chiqarildi — ariza davom etadi"
+    "BLOCK": "Tizim ishtirokchisi bloklandi — ariza to'xtatildi",
+    "UNBLOCK": "Tizim ishtirokchisi blokdan chiqarildi — ariza davom etadi"
   },
   "actions": {
     "comment": "Izoh",
@@ -406,8 +405,8 @@
       "confirm": "Qabul qilish"
     },
     "RETURN": {
-      "title": "Tashkilotga qaytarish",
-      "text": "{{number}} arizasi tuzatish uchun loyiha tashkilotiga qaytariladi.",
+      "title": "Tizim ishtirokchisiga qaytarish",
+      "text": "{{number}} arizasi tuzatish uchun tizim ishtirokchisiga qaytariladi.",
       "confirm": "Qaytarish"
     },
     "GIS_APPROVE": {
@@ -458,7 +457,7 @@
     "submittedAt": "Yuborilgan: {{date}}",
     "checklist": {
       "title": "Tekshiruv ro'yxati",
-      "hint": "Nizomning 29-bandi. Har bir bandni fayllar bilan solishtirib belgilang: hammasi mos bo'lsa — ariza qabul qilinadi, kamchilik bo'lsa — tashkilotga qaytariladi."
+      "hint": "Nizomning 29-bandi. Har bir bandni fayllar bilan solishtirib belgilang: hammasi mos bo'lsa — ariza qabul qilinadi, kamchilik bo'lsa — tizim ishtirokchisiga qaytariladi."
     },
     "criteria": {
       "INCOMPLETE": {
@@ -489,10 +488,10 @@
     "decision": {
       "pending": "Qaror uchun barcha bandlarni belgilang",
       "accept": "Barcha bandlar mos — arizani qabul qilish mumkin",
-      "return": "Kamchilik topilgan bandlar: {{n}}. Ariza tashkilotga qaytariladi"
+      "return": "Kamchilik topilgan bandlar: {{n}}. Ariza tizim ishtirokchisiga qaytariladi"
     },
     "gisRemarks": "GIS mutaxassisi izohi",
-    "gisHint": "Kamchilikni tashkilot tuzatishi kerak bo'lsa — tashkilotga qaytaring (GIS izohi xabarga qo'shiladi, uni tahrirlashingiz mumkin). Masala Markaz tomonidan hal qilingan bo'lsa — GIS'ga qayta yuboring.",
+    "gisHint": "Kamchilikni tizim ishtirokchisi tuzatishi kerak bo'lsa — unga qaytaring (GIS izohi xabarga qo'shiladi, uni tahrirlashingiz mumkin). Masala Markaz tomonidan hal qilingan bo'lsa — GIS'ga qayta yuboring.",
     "publishTitle": "Bazaga yuklash",
     "publishHint": "GIS mutaxassisi fazoviy ma'lumotlarni tasdiqladi. Yuklangach, hujjat ma'lumotlari yagona bazaga yoziladi.",
     "approvedBy": "Tasdiqladi: {{who}}, {{date}}",
@@ -511,8 +510,8 @@
   },
   "employees": {
     "title": "Xodimlar",
-    "subtitleManage": "Tashkilotingiz xodimlari. Yangi xodim Markaz tasdiqlagach ({{days}} ish kuni ichida) tizimga kira oladi.",
-    "subtitleApprove": "Loyiha tashkilotlari yuborgan xodimlar. Nizom bo'yicha {{days}} ish kuni ichida tasdiqlanadi yoki rad etiladi.",
+    "subtitleManage": "Xodimlaringiz. Yangi xodim Markaz tasdiqlagach ({{days}} ish kuni ichida) tizimga kira oladi.",
+    "subtitleApprove": "Tizim ishtirokchilari yuborgan xodimlar. Nizom bo'yicha {{days}} ish kuni ichida tasdiqlanadi yoki rad etiladi.",
     "add": "Xodim qo'shish",
     "searchPlaceholder": "F.I.Sh., login yoki lavozim",
     "tabs": {
@@ -530,7 +529,7 @@
     },
     "columns": {
       "employee": "Xodim",
-      "organization": "Tashkilot",
+      "organization": "Tizim ishtirokchisi",
       "contacts": "Aloqa",
       "status": "Holat",
       "date": "Muddat / sana"
@@ -560,7 +559,7 @@
       "passwordKeep": "Bo'sh qoldirilsa, parol o'zgarmaydi",
       "document": "PDF, JPG yoki PNG, 10 MB gacha",
       "documentKeep": "Yangi fayl tanlanmasa, avvalgi hujjat qoladi",
-      "role": "Ariza tayyorlash va Markazga yuborish. Tashkilot xodimiga boshqa rol berilmaydi."
+      "role": "Ariza tayyorlash va Markazga yuborish. Tizim ishtirokchisi xodimiga boshqa rol berilmaydi."
     },
     "form": {
       "createTitle": "Yangi xodim",
@@ -585,10 +584,10 @@
       "approve": "Tasdiqlash",
       "reject": "Rad etish",
       "reasonLabel": "Rad etish sababi",
-      "reasonHint": "Tashkilot nimani tuzatishi kerakligini yozing",
+      "reasonHint": "Tizim ishtirokchisi nimani tuzatishi kerakligini yozing",
       "confirmReject": "Rad etish",
       "approved": "Xodim tasdiqlandi — endi tizimga kira oladi",
-      "rejected": "Rad etildi — sabab tashkilotga ko'rsatiladi"
+      "rejected": "Rad etildi — sabab tizim ishtirokchisiga ko'rsatiladi"
     }
   },
   "filters": {
@@ -596,15 +595,15 @@
     "titleActive": "Filtr: {{n}} ta faol",
     "reset": "Tozalash",
     "clear": "Tanlovni bekor qilish",
-    "allOrganizations": "Barcha tashkilotlar",
-    "searchOrganization": "Tashkilot nomini yozing..."
+    "allOrganizations": "Barcha tizim ishtirokchilari",
+    "searchOrganization": "Tizim ishtirokchisi nomini yozing..."
   },
   "organizations": {
-    "title": "Tashkilotlar",
-    "subtitle": "Loyiha tashkilotlari reyestri. Markaz tashkilotni ro'yxatga oladi va unga bitta administrator beradi.",
-    "add": "Tashkilot qo'shish",
-    "empty": "Hali tashkilot ro'yxatga olinmagan",
-    "emptyHint": "Tashkilotni qo'shing va uning administratorini yarating.",
+    "title": "Tizim ishtirokchilari",
+    "subtitle": "Tizim ishtirokchilari reyestri. Markaz tizim ishtirokchisini ro'yxatga oladi va unga bitta administrator beradi.",
+    "add": "Tizim ishtirokchisini qo'shish",
+    "empty": "Hali tizim ishtirokchisi ro'yxatga olinmagan",
+    "emptyHint": "Tizim ishtirokchisini qo'shing va uning administratorini yarating.",
     "edit": "Tahrirlash",
     "noAdmin": "Administrator tayinlanmagan",
     "blockedSince": "{{date}} dan bloklangan",
@@ -613,14 +612,14 @@
       "BLOCKED": "Bloklangan"
     },
     "columns": {
-      "organization": "Tashkilot",
+      "organization": "Tizim ishtirokchisi",
       "admin": "Administrator",
       "employees": "Xodimlar",
       "applications": "Arizalar",
       "status": "Holat"
     },
     "fields": {
-      "name": "Tashkilot nomi",
+      "name": "Nomi",
       "tin": "STIR",
       "soatoCode": "Hudud",
       "address": "Manzil",
@@ -629,57 +628,57 @@
     },
     "filters": {
       "search": "Nomi yoki STIR",
-      "searchPlaceholder": "Tashkilot nomi yoki STIR",
+      "searchPlaceholder": "Tizim ishtirokchisi nomi yoki STIR",
       "allRegions": "Barcha hududlar",
       "searchRegion": "Hudud nomini yozing...",
       "allStatuses": "Barcha holatlar"
     },
     "form": {
-      "createTitle": "Tashkilotni ro'yxatga olish",
-      "createText": "Tashkilot ma'lumotlari va uning administratori. Administrator darhol tizimga kira oladi.",
-      "editTitle": "Tashkilot ma'lumotlarini tahrirlash",
-      "editText": "Administratorni almashtirish — tashkilot panelidagi alohida amal (tashkilot xati asosida).",
-      "orgSection": "Tashkilot",
+      "createTitle": "Tizim ishtirokchisini ro'yxatga olish",
+      "createText": "Tizim ishtirokchisi ma'lumotlari va uning administratori. Administrator darhol tizimga kira oladi.",
+      "editTitle": "Tizim ishtirokchisi ma'lumotlarini tahrirlash",
+      "editText": "Administratorni almashtirish — tizim ishtirokchisi panelidagi alohida amal (uning xati asosida).",
+      "orgSection": "Tizim ishtirokchisi",
       "adminSection": "Administrator",
-      "adminHint": "Tashkilotda bitta administrator bo'ladi. U o'z xodimlarini qo'shadi.",
+      "adminHint": "Tizim ishtirokchisida bitta administrator bo'ladi. U o'z xodimlarini qo'shadi.",
       "adminRoleHint": "Xodimlarni qo'shadi va Markazga tasdiqqa yuboradi, arizalar tayyorlaydi va yuboradi.",
       "save": "Saqlash",
       "register": "Ro'yxatga olish",
-      "created": "Tashkilot ro'yxatga olindi",
-      "updated": "Tashkilot ma'lumotlari saqlandi"
+      "created": "Tizim ishtirokchisi ro'yxatga olindi",
+      "updated": "Tizim ishtirokchisi ma'lumotlari saqlandi"
     },
     "block": {
       "open": "Bloklash",
-      "title": "Tashkilotni bloklash",
+      "title": "Tizim ishtirokchisini bloklash",
       "effects": {
-        "employees": "Tashkilotning barcha xodimlari tizimdan chiqariladi va kira olmaydi.",
+        "employees": "Uning barcha xodimlari tizimdan chiqariladi va kira olmaydi.",
         "applications": "Jarayondagi arizalari \"Bloklangan\" holatida to'xtab turadi (qoralama va yuklanganlariga ta'sir qilmaydi)."
       },
       "reason": "Bloklash sababi",
       "reasonHint": "Masalan: asos bo'lgan xat yoki qaror",
       "confirm": "Bloklash",
-      "done": "Tashkilot bloklandi"
+      "done": "Tizim ishtirokchisi bloklandi"
     },
     "unblock": {
       "open": "Blokdan chiqarish",
-      "title": "Tashkilotni blokdan chiqarish",
+      "title": "Tizim ishtirokchisini blokdan chiqarish",
       "effects": {
         "employees": "Xodimlar yana tizimga kira oladi.",
         "applications": "To'xtatilgan arizalar oldingi holatiga qaytadi, bosqich muddati yangidan boshlanadi."
       },
       "confirm": "Blokdan chiqarish",
-      "done": "Tashkilot blokdan chiqarildi"
+      "done": "Tizim ishtirokchisi blokdan chiqarildi"
     },
     "replaceAdmin": {
       "open": "Almashtirish",
       "title": "Administratorni almashtirish",
       "warning": "Hozirgi administrator ({{name}}) akkaunti o'chiriladi va u tizimga kira olmaydi.",
-      "letter": "Tashkilot xati",
+      "letter": "Tizim ishtirokchisi xati",
       "newAdmin": "Yangi administrator",
-      "modeExisting": "Tashkilot xodimi",
+      "modeExisting": "Mavjud xodim",
       "modeNew": "Yangi shaxs",
       "chooseEmployee": "Xodimni tanlang",
-      "noCandidates": "Tashkilotda faol xodim yo'q — \"Yangi shaxs\" ni tanlang",
+      "noCandidates": "Faol xodim yo'q — \"Yangi shaxs\" ni tanlang",
       "existingHint": "Xodim faqat administrator roliga o'tadi, login va paroli o'zgarmaydi.",
       "confirm": "Almashtirish",
       "done": "Administrator almashtirildi"
@@ -746,11 +745,11 @@
         "text": "{{employee}} — sababini ko'rib, tuzatib qayta yuboring."
       },
       "ORGANIZATION_UNBLOCKED": {
-        "title": "Tashkilot blokdan chiqarildi",
+        "title": "Tizim ishtirokchisi blokdan chiqarildi",
         "text": "{{organization}} — to'xtatilgan arizalar davom etadi."
       },
       "ADMIN_ASSIGNED": {
-        "title": "Siz tashkilot administratorisiz",
+        "title": "Siz tizim ishtirokchisi administratorisiz",
         "text": "{{organization}}. Xodimlarni qo'shib, Markazga tasdiqqa yuborishingiz mumkin."
       },
       "DEADLINE_SOON": {
@@ -788,7 +787,7 @@
       "registered": "Hisobga olingan",
       "registeredHint": "Markaz qabul qilib ID bergan hujjatlar (28-band)",
       "returned": "Qaytarilgan",
-      "returnedHint": "Tashkilotga tuzatish uchun qaytarishlar (29-band)",
+      "returnedHint": "Tizim ishtirokchisiga tuzatish uchun qaytarishlar (29-band)",
       "onTime": "Muddatida",
       "onTimeHint": "Nizomdagi muddatda yakunlangan bosqichlar ulushi"
     },
@@ -825,9 +824,9 @@
       "region": "Hudud"
     },
     "organizations": {
-      "title": "Tashkilotlar kesimi",
+      "title": "Tizim ishtirokchilari kesimi",
       "description": "Davrdagi faollik va 10 ish kunidan kech yuborilgan arizalar (26-band)",
-      "organization": "Tashkilot",
+      "organization": "Tizim ishtirokchisi",
       "lateSubmissions": "Kech yuborilgan"
     },
     "stages": {
@@ -947,7 +946,7 @@
       "overdueNow": "Hozir kechikayotgan",
       "reason": "Sabab",
       "count": "Soni",
-      "organization": "Tashkilot",
+      "organization": "Tizim ishtirokchisi",
       "lateSubmissions": "Kech yuborilgan",
       "application": "Ariza",
       "started": "Boshlangan",
@@ -981,9 +980,9 @@
         "note": "Bitta qaytarishda bir nechta sabab ko'rsatilishi mumkin."
       },
       "organizations": {
-        "title": "6. Tashkilotlar kesimi",
-        "sheet": "Tashkilotlar",
-        "note": "Davrda faoliyati bo'lgan tashkilotlar. Kech yuborilgan — tasdiqlangandan keyin 10 ish kunidan kech (26-band).",
+        "title": "6. Tizim ishtirokchilari kesimi",
+        "sheet": "Ishtirokchilar",
+        "note": "Davrda faoliyati bo'lgan tizim ishtirokchilari. Kech yuborilgan — tasdiqlangandan keyin 10 ish kunidan kech (26-band).",
         "empty": "Davrda faoliyat bo'lmagan"
       },
       "violations": {

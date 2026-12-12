@@ -1,11 +1,11 @@
 /**
  * Bosh sahifada kim qaysi tahliliy blokni ko'radi — ruxsatlarga qarab (rol nomlariga emas).
  *
- *  - Oqim (kartochkalar va trend) — arizalarni ko'ra oladigan hamma: tashkilot o'zinikini, Markaz hammasini.
+ *  - Oqim (kartochkalar va trend) — arizalarni ko'ra oladigan hamma: tizim ishtirokchisi o'zinikini, Markaz hammasini.
  *  - Muddatlar va qaytarish sabablari — jarayon ishtirokchilari va rahbar (Nizom 10-band: muddatlar monitoringi).
- *    Kuzatuvchi (TZ 4.1.3.2, 8-rol) faqat reyestrni ko'radi; GIS o'z tizimida ishlaydi (rahbar qarori 2026-12-11).
+ *    GIS faqat reyestrni ko'radi: u o'z tizimida ishlaydi (rahbar qarori 2026-12-11).
  *  - Hujjat turlari, hududlar va viloyat filtri — butun reyestrni ko'radiganlar.
- *  - Tashkilotlar kesimi — faqat rahbar (REPORT_READ).
+ *  - Tizim ishtirokchilari kesimi — faqat rahbar (REPORT_READ).
  */
 import { can, canAny } from '@/Api/auth/accessRules'
 import type { Access } from '@/Api/auth/types'

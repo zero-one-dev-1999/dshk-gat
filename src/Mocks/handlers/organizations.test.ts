@@ -68,7 +68,7 @@ describe('tashkilotlar API', () => {
       expect.arrayContaining(['org-hududloyiha', 'org-qurilish', 'org-shaharloyiha']),
     )
     const demo = all.find((o) => o.id === 'org-shaharloyiha')!
-    expect(demo.admin?.username).toBe('tashkilot')
+    expect(demo.admin?.username).toBe('ishtirokchi')
     expect(demo.employeeCount).toBe(2)
 
     expect((await getOrganizationsFn({ status: 'BLOCKED' })).map((o) => o.id)).toEqual(['org-qurilish'])
@@ -79,7 +79,7 @@ describe('tashkilotlar API', () => {
   })
 
   it("tashkilot admini boshqa tashkilotlar ro'yxatini ololmaydi; Markaz mutaxassisi tahrirlay olmaydi", async () => {
-    await as('tashkilot')
+    await as('ishtirokchi')
     expect(apiErrorCode(await fail(getOrganizationsFn({})))).toBe('FORBIDDEN')
     await as('markaz')
     expect((await getOrganizationsFn({})).length).toBeGreaterThan(0)
@@ -173,7 +173,7 @@ describe('tashkilotlar API', () => {
       letter: letter(),
     })
     expect(org.admin?.id).toBe('u-xodim')
-    expect(apiErrorCode(await fail(loginFn({ username: 'tashkilot', password: 'Tashkilot@2026' })))).toBe(
+    expect(apiErrorCode(await fail(loginFn({ username: 'ishtirokchi', password: 'Ishtirokchi@2026' })))).toBe(
       'USER_BLOCKED',
     )
 

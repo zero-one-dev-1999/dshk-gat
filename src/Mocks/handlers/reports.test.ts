@@ -39,8 +39,8 @@ const fail = (p: Promise<unknown>) =>
 const sum = <T>(rows: T[], pick: (r: T) => number) => rows.reduce((s, r) => s + pick(r), 0)
 
 describe('reports API', () => {
-  it("faqat REPORT_READ: rahbar va Markaz oladi, tashkilot va kuzatuvchi — yo'q", async () => {
-    for (const user of ['tashkilot', 'xodim', 'kuzatuvchi', 'gis']) {
+  it("faqat REPORT_READ: rahbar va Markaz oladi, tizim ishtirokchisi va GIS — yo'q", async () => {
+    for (const user of ['ishtirokchi', 'xodim', 'gis']) {
       await as(user)
       expect(apiErrorCode(await fail(getConsolidatedReportFn({ period: '2026-11' }))), user).toBe('FORBIDDEN')
     }

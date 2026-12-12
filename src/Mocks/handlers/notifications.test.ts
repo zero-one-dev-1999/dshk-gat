@@ -76,7 +76,7 @@ describe('bildirishnomalar API', () => {
     await applicationActionFn('app-0003', { action: 'RETURN', comment: 'Chizma yo‘q', reasons: ['INCOMPLETE'] })
     expect((await getNotificationsFn({ size: 100 })).total).toBe(before)
 
-    for (const u of ['tashkilot', 'xodim']) {
+    for (const u of ['ishtirokchi', 'xodim']) {
       await as(u)
       const { items } = await getNotificationsFn({ unread: true })
       expect(items[0]).toMatchObject({
@@ -89,7 +89,7 @@ describe('bildirishnomalar API', () => {
   })
 
   it('xodim yuborilsa tasdiqlovchiga, qaror qilinsa tashkilot adminiga xabar boradi', async () => {
-    await as('tashkilot')
+    await as('ishtirokchi')
     const created = await createEmployeeFn({
       fullName: 'Olim Yusupov',
       position: 'Muhandis',
@@ -106,7 +106,7 @@ describe('bildirishnomalar API', () => {
     })
     await decideEmployeeFn(created.id, { decision: 'APPROVE' })
 
-    await as('tashkilot')
+    await as('ishtirokchi')
     expect((await getNotificationsFn({})).items[0]).toMatchObject({
       type: 'EMPLOYEE_APPROVED',
       params: { employee: 'Olim Yusupov' },

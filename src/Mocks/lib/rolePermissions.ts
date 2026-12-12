@@ -31,7 +31,6 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'SPATIAL_UPLOAD',
   ],
   LEADER: ['REFERENCE_READ', 'APPLICATION_READ_ALL', 'REPORT_READ'],
-  OBSERVER: ['REFERENCE_READ', 'APPLICATION_READ_ALL'],
 }
 
 export function permissionsOf(roles: Role[]): Permission[] {

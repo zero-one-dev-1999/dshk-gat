@@ -119,7 +119,13 @@ export const SEED_ORGANIZATIONS: DbOrganization[] = [
   },
 ]
 
-/** Login sahifasidagi "Demo akkauntlar" ro'yxati ham shu yerdan olinadi */
+/**
+ * Login sahifasidagi "Demo akkauntlar" ro'yxati — har rolga bitta (rahbar qarori 2026-12-12: ortig'i chalg'itadi).
+ * Qolgan foydalanuvchilar faqat ma'lumot uchun: boshqa ishtirokchilarning arizalari, tasdiq kutayotgan xodimlar.
+ */
+export const DEMO_ACCOUNT_IDS = ['u-admin', 'u-rahbar', 'u-markaz', 'u-gis', 'u-tashkilot', 'u-xodim']
+
+/** Tizim ishga tushganda mavjud foydalanuvchilar */
 export const SEED_USERS: DbUser[] = [
   {
     id: 'u-admin',
@@ -128,7 +134,7 @@ export const SEED_USERS: DbUser[] = [
     email: 'r.karimov@markaz.uz',
     password: 'Admin@2026',
     fullName: 'Rustam Karimov',
-    position: 'Tizim administratori',
+    position: 'Markaz administratori',
     organizationId: CENTER_ORG_ID,
     roles: ['SYSTEM_ADMIN'],
     ...seeded,
@@ -140,7 +146,7 @@ export const SEED_USERS: DbUser[] = [
     email: 'd.ergasheva@markaz.uz',
     password: 'Markaz@2026',
     fullName: 'Dilnoza Ergasheva',
-    position: 'Bosh mutaxassis',
+    position: 'Hujjatlar bilan ishlash mutaxassisi',
     organizationId: CENTER_ORG_ID,
     roles: ['CENTER_SPECIALIST'],
     ...seeded,
@@ -157,7 +163,7 @@ export const SEED_USERS: DbUser[] = [
     roles: ['GIS_SPECIALIST'],
     ...seeded,
   },
-  // TZ 4.1.3.2: rahbar — hisobotlar va tahliliy ma'lumotlar; kuzatuvchi — faqat ko'rish
+  // Markaz rahbari — hisobotlar va tahliliy ma'lumotlar
   {
     id: 'u-rahbar',
     username: 'rahbar',
@@ -171,23 +177,11 @@ export const SEED_USERS: DbUser[] = [
     ...seeded,
   },
   {
-    id: 'u-kuzatuvchi',
-    username: 'kuzatuvchi',
-    phone: '+998712000005',
-    email: 'l.hamidova@markaz.uz',
-    password: 'Kuzatuvchi@2026',
-    fullName: 'Lola Hamidova',
-    position: 'Yetakchi mutaxassis',
-    organizationId: CENTER_ORG_ID,
-    roles: ['OBSERVER'],
-    ...seeded,
-  },
-  {
     id: 'u-tashkilot',
-    username: 'tashkilot',
+    username: 'ishtirokchi',
     phone: '+998901110001',
     email: 'b.alimov@shaharloyiha.uz',
-    password: 'Tashkilot@2026',
+    password: 'Ishtirokchi@2026',
     fullName: 'Bobur Alimov',
     position: "Mas'ul xodim",
     organizationId: DEMO_ORG_ID,
