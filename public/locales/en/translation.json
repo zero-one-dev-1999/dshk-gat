@@ -60,7 +60,9 @@
     "demoTitle": "Demo accounts",
     "demoHint": "No backend yet — data is stored in your browser. Pick an account to fill the form.",
     "resetDemo": "Reset demo data",
-    "resetDemoDone": "Demo data has been reset"
+    "resetDemoDone": "Demo data has been reset",
+    "or": "or",
+    "oneIdButton": "Sign in with OneID"
   },
   "validation": {
     "required": "Required field",

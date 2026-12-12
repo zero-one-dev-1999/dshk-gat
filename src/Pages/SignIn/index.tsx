@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CircleAlert, LoaderCircle, ShieldCheck } from 'lucide-react'
+import { CircleAlert, Fingerprint, LoaderCircle, ShieldCheck } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -10,7 +10,7 @@ import { useLogin } from '@/Api/auth/useAuth'
 import RHFInput from '@/Components/common/rhf-elements/RHFInput'
 import RHFPassword from '@/Components/common/rhf-elements/RHFPassword'
 import { Button } from '@/Components/ui/button'
-import { MOCKS_ENABLED } from '@/Lib/env'
+import { MOCKS_ENABLED, ONEID_URL } from '@/Lib/env'
 import { errorMessage } from '@/Lib/errorMessage'
 import { safeRedirect } from '@/Lib/safeRedirect'
 
@@ -76,6 +76,17 @@ export default function SignInPage() {
         <Button type="submit" size="lg" className="mt-2" disabled={form.formState.isSubmitting}>
           {form.formState.isSubmitting && <LoaderCircle className="animate-spin" />}
           {t('auth.submit')}
+        </Button>
+        <div className="flex items-center gap-3 text-xs text-muted-foreground uppercase">
+          <span className="h-px flex-1 bg-border" />
+          {t('auth.or')}
+          <span className="h-px flex-1 bg-border" />
+        </div>
+        <Button asChild variant="outline" size="lg">
+          <a href={ONEID_URL}>
+            <Fingerprint />
+            {t('auth.oneIdButton')}
+          </a>
         </Button>
         <p className="flex items-start gap-2 text-xs text-muted-foreground">
           <ShieldCheck className="size-4 shrink-0" />

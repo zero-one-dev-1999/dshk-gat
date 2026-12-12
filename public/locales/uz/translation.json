@@ -60,7 +60,9 @@
     "demoTitle": "Demo akkauntlar",
     "demoHint": "Backend hali ulanmagan — ma'lumotlar brauzerda saqlanadi. Akkauntni tanlang, forma to'ldiriladi.",
     "resetDemo": "Demo ma'lumotlarni tiklash",
-    "resetDemoDone": "Demo ma'lumotlar boshlang'ich holatga qaytarildi"
+    "resetDemoDone": "Demo ma'lumotlar boshlang'ich holatga qaytarildi",
+    "or": "yoki",
+    "oneIdButton": "OneID orqali kirish"
   },
   "validation": {
     "required": "Majburiy maydon",
