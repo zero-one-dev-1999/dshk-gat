@@ -21,7 +21,7 @@ export default function AppSidebar() {
       )}
     >
       <div className={cn('flex h-16 items-center', collapsed ? 'justify-center' : 'px-4')}>
-        <Brand compact={collapsed} />
+        <Brand compact={collapsed} link />
       </div>
       <div className="flex-1 overflow-y-auto px-3 py-4">
         <SidebarNav collapsed={collapsed} />

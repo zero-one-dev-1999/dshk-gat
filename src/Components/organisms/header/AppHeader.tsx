@@ -26,7 +26,7 @@ export default function AppHeader() {
         <SheetContent side="left" className="w-72 border-none bg-sidebar p-0 text-sidebar-foreground">
           <SheetTitle className="sr-only">{t('app.name')}</SheetTitle>
           <div className="flex h-16 items-center px-4">
-            <Brand />
+            <Brand link onNavigate={() => setMobileOpen(false)} />
           </div>
           <div className="px-3 py-4">
             <SidebarNav onNavigate={() => setMobileOpen(false)} />
