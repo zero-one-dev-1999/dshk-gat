@@ -6,6 +6,7 @@ import type { Application } from '@/Api/applications/types'
 import PageHeader from '@/Components/common/PageHeader'
 import { applicationEditPath } from '@/Routes/paths'
 
+import DeleteDraftButton from '../DeleteDraftButton'
 import StatusBadge from '../StatusBadge'
 import { clampStep } from './steps'
 import StepBoundary from './StepBoundary'
@@ -32,6 +33,7 @@ export default function ApplicationWizard({ app }: { app?: Application }) {
       <PageHeader
         title={app ? t('wizard.editTitle', { number: app.number }) : t('applications.new')}
         description={app ? <StatusBadge status={app.status} /> : t('wizard.newHint')}
+        actions={app?.status === 'DRAFT' && <DeleteDraftButton app={app} />}
       />
       <div className="mb-6">
         <WizardStepper current={step} app={app} onSelect={goTo} />

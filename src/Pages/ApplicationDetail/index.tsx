@@ -1,43 +1,24 @@
-import {
-  ArrowLeft,
-  ClipboardCheck,
-  FileX2,
-  Fingerprint,
-  MessageSquareWarning,
-  Pencil,
-  ShieldAlert,
-  Trash2,
-} from 'lucide-react'
+import { ArrowLeft, ClipboardCheck, FileX2, Fingerprint, MessageSquareWarning, Pencil, ShieldAlert } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
 
 import { availableActions, canEdit, currentHolder } from '@/Api/applications/applicationRules'
 import { centerQueuesFor } from '@/Api/applications/reviewRules'
 import { missingForSubmit } from '@/Api/applications/submissionRules'
 import type { ApplicationAction } from '@/Api/applications/types'
-import { useApplication, useDeleteApplication } from '@/Api/applications/useApplications'
+import { useApplication } from '@/Api/applications/useApplications'
 import { useAccess, useMe } from '@/Api/auth/useAuth'
 import EmptyState from '@/Components/common/EmptyState'
 import PageLoader from '@/Components/common/PageLoader'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/Components/ui/alert-dialog'
 import { Button } from '@/Components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/Components/ui/card'
 import ActionDialog from '@/Features/applications/ActionDialog'
 import { actionLabelKey, isReturnAction } from '@/Features/applications/actionLabel'
 import ApplicationSummary from '@/Features/applications/ApplicationSummary'
 import DeadlineChip from '@/Features/applications/DeadlineChip'
+import DeleteDraftButton from '@/Features/applications/DeleteDraftButton'
 import FilesList from '@/Features/applications/FilesList'
 import HistoryTimeline from '@/Features/applications/HistoryTimeline'
 import ReturnReasonList from '@/Features/applications/ReturnReasonList'
@@ -49,12 +30,10 @@ const BoundaryMap = lazy(() => import('@/Features/map/BoundaryMap'))
 
 export default function ApplicationDetailPage() {
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const { id } = useParams()
   const { data: app, isPending, isError } = useApplication(id)
   const { data: me } = useMe()
   const { data: access } = useAccess()
-  const remove = useDeleteApplication()
   const [action, setAction] = useState<ApplicationAction | null>(null)
 
   if (isPending) return <PageLoader />
@@ -85,14 +64,6 @@ export default function ApplicationDetailPage() {
   const missingCount = missingForSubmit(app).length
   const lastBlock = app.status === 'BLOCKED' ? [...app.history].reverse().find((h) => h.action === 'BLOCK') : undefined
 
-  const onDelete = () =>
-    remove.mutate(app.id, {
-      onSuccess: () => {
-        toast.success(t('applications.deleted', { number: app.number }))
-        navigate(paths.applications, { replace: true })
-      },
-    })
-
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-2 -ml-2 text-muted-foreground">
@@ -113,28 +84,7 @@ export default function ApplicationDetailPage() {
           {holder && <p className="text-xs text-muted-foreground">{t(`holder.${holder}`)}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {editable && app.status === 'DRAFT' && (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button variant="ghost" className="text-destructive hover:text-destructive">
-                  <Trash2 />
-                  {t('applications.delete')}
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>{t('applications.deleteTitle')}</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    {t('applications.deleteText', { number: app.number })}
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
-                  <AlertDialogAction onClick={onDelete}>{t('applications.delete')}</AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          )}
+          {editable && app.status === 'DRAFT' && <DeleteDraftButton app={app} />}
           {editable && (
             <Button asChild variant={missingCount ? 'default' : 'outline'}>
               <Link to={applicationEditPath(app.id, missingCount ? 1 : 4)}>

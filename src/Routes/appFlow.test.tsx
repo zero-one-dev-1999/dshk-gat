@@ -13,7 +13,7 @@ import { TooltipProvider } from '@/Components/ui/tooltip'
 import { db } from '@/Mocks/db'
 import { handlers } from '@/Mocks/handlers'
 
-import { paths } from './paths'
+import { applicationEditPath, applicationPath, paths } from './paths'
 import { appRoutes } from './router'
 
 // ArcGIS jsdom'da ishlamaydi (WebGL) va og'ir — xarita bu testlarning mavzusi emas
@@ -95,6 +95,26 @@ describe('ilova oqimi', () => {
 
     await userEvent.setup().click(await screen.findByRole('button', { name: 'wizard.createAndNext' }))
     expect(await screen.findAllByText('validation.required')).toHaveLength(5)
+  })
+
+  it("xodim qoralamani ustada o'chiradi — u ro'yxatdan yo'qoladi; qaytarilgan arizada tugma yo'q", async () => {
+    const router = renderAt(applicationEditPath('app-0004', 2))
+    await signIn('xodim', 'Xodim@2026')
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('button', { name: 'applications.delete' }))
+    await user.click(
+      within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'applications.delete' }),
+    )
+
+    await waitFor(() => expect(router.state.location.pathname).toBe(paths.applications))
+    expect(await screen.findByText('A-2026-0002')).toBeInTheDocument()
+    expect(screen.queryByText('A-2026-0004')).not.toBeInTheDocument()
+
+    // Qaytarilgan ariza tarixi bor — o'chirilmaydi
+    await router.navigate(applicationPath('app-0002'))
+    expect(await screen.findAllByText(/312-Q/)).toHaveLength(2)
+    expect(screen.queryByRole('button', { name: 'applications.delete' })).not.toBeInTheDocument()
   })
 
   it('Markaz yangi ariza yarata olmaydi', async () => {
